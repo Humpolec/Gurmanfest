@@ -1,6 +1,6 @@
-# Gurmánfest – web (3. milník a další vývoj)
+# Gurmánfest – web (4. milník a další vývoj)
 
-**Stav:** Pracovní funkční implementace; UX úpravy a technický audit jsou plánované, nikoli již dokončené.
+**Stav:** Pracovní funkční implementace po 3. milníku. Aktuální úkoly pro review-ready verzi jsou v oddílu 12. Oddíly věnované 3. milníku jsou ponechány jako historický plán, nikoli aktuální checklist. Dřívější individuální odpovědnosti z oddílů 7–10 pro milník 4 neplatí.
 
 ## 1. Účel složky
 
@@ -108,3 +108,86 @@ Před odevzdáním musí být v `web/` **skutečně funkční** úvodní stránk
 ## 11. Pravidla spolupráce
 
 Vývoj probíhá na větvích `feature/*` nebo `fix/*` založených z `develop`. Hotové změny se předávají přes Pull Request s krátkým popisem. `prototype/` zůstává nedotčený; offline export vznikne samostatně až z ověřené verze `web/`. Stav projektu sledujeme také v [hlavním README](../README.md).
+
+
+## 12. Milník 4 – Review-ready verze
+
+### Cíl a rozdělení práce
+
+Dokončit tři obsahové stránky tak, aby jiný tým mohl nezávisle projít web, jeho obsah a klíčové scénáře. Všichni čtyři členové týmu pracují společně na všech třech stránkách a nesou společnou odpovědnost za jejich dokončení, integraci, testování, dokumentaci a přípravu odevzdání. Konkrétní organizaci práce, případné dílčí rozdělení úkolů a pořadí realizace si tým určí sám. Žádná stránka není předem přiřazena konkrétnímu členovi. Autoři změn dokumentují a testují vlastní práci a tým společně ověřuje výsledný web.
+
+| Úkol | Navržené soubory | Odpovědnost | Stav |
+|---|---|---|---|
+| Účinkující | `ucinkujici.html`, `js/ucinkujici.js` | Celý tým | K realizaci |
+| Degustace a regiony | `degustace.html`, `js/degustace.js` | Celý tým | K realizaci |
+| Scény | `sceny.html`, `js/sceny.js` | Celý tým | K realizaci |
+| Integrace, testování a dokumentace | společné soubory, `../docs/` | Celý tým | K realizaci |
+
+### Vizuální návrhy
+
+| Stránka | Desktop (1440 px) | Mobil (390 px) |
+|---|---|---|
+| Účinkující | [Mockup](../docs/design/ucinkujici-desktop.png) | [Mockup](../docs/design/ucinkujici-mobil.png) |
+| Degustace a regiony | [Mockup](../docs/design/degustace-a-regiony-desktop.png) | [Mockup](../docs/design/degustace-a-regiony-mobil.png) |
+| Scény | [Mockup](../docs/design/sceny-desktop.png) | [Mockup](../docs/design/sceny-mobil.png) |
+
+Návrhy jsou orientační, vycházejí ze současného HTML/CSS, dostupných obrázků a skutečných dat. Zobrazují jen vzorek obsahu. Ovládací prvky v obrázcích nejsou funkční; jde o návrh, nikoli implementaci. Chybějící fotografie jsou zastoupeny gradienty nebo označenými ilustračními obrázky. Externí webfonty nejsou v náhledech načteny, používají se náhradní fonty. Finální web zachová aktuální fonty a jednotný styl. Rozložení lze upravit po dohodě, pokud zůstane použitelné.
+
+### 12.1 Účinkující
+
+- [ ] Vytvořit stránku se všemi 60 účinkujícími z `data.ucinkujici`.
+- [ ] Použít styl dlaždic z homepage (`.tile`, `.artist`, `.tile-text`, `.tiles-3`).
+- [ ] Doplnit reprezentativní obrázek každého účinkujícího (`images/artist-XX.jpg` dle ID; využít již existující 3 obrázky).
+- [ ] Uvést jméno, žánr, den, čas a scénu podle vazby `program[].ucinkujiciIds` a `scenaId`; zobrazit všechny relevantní termíny, pokud jich je více.
+- [ ] Umožnit přechod na odpovídající událost nebo vyfiltrovaný program; ověřit cílový odkaz.
+- [ ] Implementovat vyhledávání podle jména (scénář 2 ve specifikaci); filtry podle žánru a dne a stránkování jsou volitelné, všechny položky musí zůstat dostupné.
+- [ ] Zpřístupnit základní informace o interpretovi v detailu (např. rozbalovací karta, samostatný detail nebo jiná přístupná forma); nepřidávat neověřené biografické údaje.
+
+### 12.2 Degustace a regiony (jedna stránka)
+
+- [ ] Vytvořit dvě logicky propojené sekce s navigací mezi nimi: regiony a degustace.
+- [ ] Zobrazit všech 10 regionů z `data.regiony`, jejich zemi, charakteristiku, víno, sýr a důvod párování.
+- [ ] Zobrazit všech 30 degustačních událostí z `data.program` podle typu `degustace_s_zivou_hudbou`; uvést region, datum, začátek/konec, scénu a hudební doprovod.
+- [ ] Propojit `parovaniId`, `regionId`, `vinoId`, `syrId` a `ucinkujiciIds`; neopakovat datový obsah ručně v HTML.
+- [ ] Použít regionální karty z homepage (`.tile`, `.tiles-4`) a navazující informační bloky; degustace vizuálně sladit s kartami programu.
+- [ ] Doplnit obrázky všech 10 regionů (`region-<id>.jpg`) a reprezentativní obrázky degustací. U opakovaného párování lze použít stejný obrázek, např. `par-01.jpg`, s jasnou vazbou na ID a zachováním existujících `event-XX.jpg`.
+- [ ] Umožnit přechod z regionu na související degustace a z degustace do programu. Zpřístupnit detail regionu a degustace podle scénáře 1 (forma detailu je na týmu). Doporučené filtry: region a den.
+- [ ] Nezaměnit opakované degustace stejného regionu za jednu událost: rozhoduje ID události.
+
+### 12.3 Scény
+
+- [ ] Zobrazit obě scény z `data.sceny` (Hlavní hudební scéna a Degustační scéna).
+- [ ] Doplnit reprezentativní obrázky `stage-hlavni.jpg` a `stage-degustacni.jpg` (navržené názvy).
+- [ ] Uvést název, popis a umístění podle JSON; případný počet událostí vypočítat z `data.program`.
+- [ ] Použít větší prezentační bloky: desktop obrázek vedle textu, mobil obrázek nad textem.
+- [ ] Doplnit funkční odkaz na program příslušné scény. Areál je fiktivní, nevydávat vizualizace za reálné fotografie.
+
+### 12.4 Společná pravidla
+
+- [ ] Zachovat společné barvy, typografii, navigaci, patičku, tlačítka a mobilní menu z `index.html`; opakovaně využívat `css/style.css`.
+- [ ] Zachovat mobile-first přístup; žádné vodorovné přetékání ani nečitelné texty. Zkontrolovat minimálně šířky 320, 390, 768 a 1440 px.
+- [ ] Používat sémantické HTML, jeden hlavní nadpis, logickou hierarchii nadpisů, viditelný focus, ovládání klávesnicí, vhodné alt texty a kontrast odpovídající WCAG 2.0 AA.
+- [ ] Využívat `nactiData()` a existující sdílené funkce; změny společného JS/CSS koordinovat. Zachovat shodu `web/data.json` s kořenovým `data.json`.
+- [ ] Obrázky ukládat lokálně do `images/`, optimalizovat velikost, používat konzistentní poměry stran a ořez. Existující obrázky znovu nevytvářet bez důvodu. Každá položka musí mít reprezentativní obrazový podklad a bezpečný fallback při chybě načtení.
+- [ ] Evidovat zdroj, autora a licenci externích obrázků; u AI uvést nástroj, prompt, úpravy a ověření v `../docs/ai-usage.md`. AI ilustrace konkrétních interpretů nesmí být vydávány za jejich autentické fotografie. Nejasná licence není oprávnění k použití.
+- [ ] Aktualizovat navigaci na všech aktivních stránkách, odkazy z homepage a aktivní označení stránky; zajistit také zpětné odkazy z programu na účinkující, regiony/degustace a scény a z doporučovače na regionální produkty podle oddílu 4.4 specifikace. Ověřit a případně doplnit podporu parametrů URL či kotev v cílových stránkách; odstranit „brzy“ až po dokončení. Zachovat `prototype/`.
+- [ ] Nezavádět backend ani build proces; neměnit klíče localStorage nebo funkce osobního programu bez koordinace.
+
+### 12.5 Kontrola před předáním
+
+- [ ] Každá nová stránka funguje přes Live Server, nevykazuje chyby v konzoli, chybějící data nebo rozbité odkazy.
+- [ ] Ověřit počty a vazby zobrazených položek proti JSON, funkčnost navigace, filtrů a nulové výsledky, pokud jsou filtry implementovány.
+- [ ] Ověřit mobil i desktop, klávesnici, kontrast, obrázky a případné dlouhé názvy.
+- [ ] Ověřit všechny čtyři klíčové scénáře ze specifikace: vyhledání degustace podle regionu (např. Burgundsko), vyhledání interpreta (např. Wohnout), osobní program a doporučovač. Minimum zadání jsou dva scénáře. Ověřit také synchronizaci srdíček, uložené preference, stav po F5 a filtrování programu.
+- [ ] Aktualizovat `../docs/testing.md` s jednoznačnými, dosud nepoužitými ID testů; nové ID přidělit až po kontrole existujících záznamů.
+- [ ] Zapsat rozhodnutí do `../docs/decisions.md`, AI do `../docs/ai-usage.md`; doložit zdroje obrázků a skutečné ověření výstupů.
+- [ ] Každý autor vytvoří PR do `develop`, popíše změny, provedené testy a zbývající nedostatky; jiný člen jej zkontroluje.
+- [ ] Po integraci znovu otestovat celý web; připravit aktualizovaný offline export a ověřit spuštění dvojklikem, pokud je požadován. Vývojovou verzi nadále testovat přes HTTP.
+
+### 12.6 Odevzdání cvičení 5
+
+- Review-ready složka `web/`; druhému týmu ji předat spolu s `project-specification.md`.
+- `../docs/progress-04.md`: aktuální stav, známé nedostatky, co a jak bylo testováno, použití AI a ověření jejích výstupů.
+- Případně prezentace.
+
+Web musí obsahovat všechny hlavní části, umožnit projít alespoň dva klíčové scénáře, mít funkční požadovanou interaktivitu, být použitelný na mobilu i desktopu, mít dostatečně kompletní obsah a data a nemít známé blokující chyby. Úkoly označujeme jako hotové až po skutečné implementaci a kontrole.

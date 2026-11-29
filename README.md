@@ -39,15 +39,14 @@ Aktuální vývojová verze webu je ve složce `web/`. Spouští se přes **Live
 
 ## 2. Členové týmu
 
-| Člen | Jméno a příjmení | GitHub | Odpovědnost |
+| Člen | Jméno a příjmení | GitHub | Odpovědnost v milníku 4 |
 |---|---|---|---|
-| Člen 1 | Daniel Bartoníček | [@Humpolec](https://github.com/Humpolec) | Koordinace projektu, konzultace nápadů a připomínek, vše co vás napadne :d, rád pomůžu |
-| Člen 2 | Filip Talián | [@TalosF](https://github.com/TalosF) | implementace UX úprav a technické doladění webu společně s [@polearp] |
-| Člen 3 | Vladislav Zahrabailau | [@Polearp](https://github.com/Polearp) | implementace UX úprav a technické doladění webu společně s [@TalosF]|
-| Člen 4 | Josef Kovář | [@PePa24](https://github.com/PePa24) | testování, dokumentace a příprava progress-03.md.|
+| Člen 1 | Daniel Bartoníček | [@Humpolec](https://github.com/Humpolec) | Společná týmová práce |
+| Člen 2 | Filip Talián | [@TalosF](https://github.com/TalosF) | Společná týmová práce |
+| Člen 3 | Vladislav Zahrabailau | [@Polearp](https://github.com/Polearp) | Společná týmová práce |
+| Člen 4 | Josef Kovář | [@PePa24](https://github.com/PePa24) | Společná týmová práce |
 
-Konkrétní úkoly a odpovědnosti jednotlivých členů týmu budou rozdělovány podle aktuálních milníků prostřednictvím GitHub Issues.
-Za koordinaci projektu, kontrolu plnění milníků a organizaci týmové spolupráce odpovídá Daniel Bartoníček.
+V milníku 4 odpovídají všichni členové společně za dokončení všech tří stránek, integraci, testování a dokumentaci. Způsob interního rozdělení práce si tým stanoví sám; jednotlivé stránky nejsou předem přiřazeny konkrétním členům. GitHub Issues slouží ke koordinaci práce podle dohody týmu.
 
 ## 3. Harmonogram projektu
 
@@ -57,8 +56,8 @@ Projekt bude postupně realizován podle milníků stanovených v zadání před
 |---|---|---|
 | Cvičení 2 | Projektová specifikace a datová základna | Hotovo |
 | Cvičení 3 | Interaktivní prototyp | Hotovo |
-| Cvičení 4 | Implementace webu | Rozpracováno |
-| Cvičení 5 | Review-ready verze | Čeká |
+| Cvičení 4 | Implementace webu | Hotovo |
+| Cvičení 5 | Review-ready verze | Rozpracováno |
 | Cross-review | Oponentura a vyhodnocení | Čeká |
 | Finální odevzdání | Web a závěrečná dokumentace | Čeká |
 
@@ -102,6 +101,25 @@ Přesné termíny odevzdání se řídí oficiálním zadáním a pokyny vyučuj
 - [x] Příprava ukázky mobilní a desktopové verze, navigace a interaktivity (případně souboru prezentace).
 - [x] Odevzdání třetího milníku.
 
+### Milník 4 – Review-ready verze (Cross Review)
+
+- [x] Analýza aktuálního stavu a požadavků cvičení 5.
+- [x] Příprava orientačních mockupů tří zbývajících stránek pro mobil a desktop.
+- [ ] Společná týmová dohoda o postupu a organizaci práce.
+- [ ] Dokončení stránky Účinkující.
+- [ ] Dokončení stránky Degustace a regiony.
+- [ ] Dokončení stránky Scény.
+- [ ] Doplnění reprezentativních obrázků a evidence jejich původu.
+- [ ] Sjednocení navigace, obsahu, dat a vzhledu všech stránek.
+- [ ] Ověření mobilní a desktopové verze, přístupnosti a interaktivity.
+- [ ] Ověření všech čtyř klíčových scénářů podle specifikace (minimum zadání: dva) a odstranění blokujících chyb.
+- [ ] Aktualizace dokumentace a vytvoření `docs/progress-04.md`.
+- [ ] Týmová kontrola a příprava review-ready verze.
+- [ ] Předání `web/` a `project-specification.md` druhému týmu na review.
+- [ ] Odevzdání čtvrtého milníku (případně prezentace).
+
+Podrobné zadání práce je v [`web/README.md`](web/README.md). Vizuální návrhy jsou v [`docs/design/`](docs/design/).
+
 ## 5. Struktura projektu
 
 Pracovní repozitář bude obsahovat povinné výstupy i pomocnou dokumentaci.
@@ -123,7 +141,9 @@ Gurmánfest/
 │   ├── decisions.md
 │   ├── testing.md
 │   ├── progress-02.md
-│   └── progress-03.md      # vzniká ve 3. milníku
+│   ├── progress-03.md
+│   ├── progress-04.md      # vzniká ve 4. milníku
+│   └── design/            # mockupy 4. milníku
 │
 └── .github/
 ```
@@ -145,7 +165,7 @@ Projekt používá následující systém větví:
 
 1. Vybrat nebo vytvořit GitHub Issue.
 2. Vytvořit vlastní větev z `develop`.
-3. Zpracovat přidělený úkol.
+3. Zpracovat úkol podle společné dohody týmu.
 4. Průběžně dokumentovat práci, použití AI a důležitá rozhodnutí.
 5. Provést commit se smysluplným popisem změn.
 6. Vytvořit Pull Request do `develop`.
@@ -154,7 +174,7 @@ Projekt používá následující systém větví:
 
 Autor Pull Requestu nesmí být jediným kontrolorem svých vlastních změn.
 
-Za koordinaci a dohled nad plněním milníků odpovídá koordinátor projektu.
+V milníku 4 koordinaci práce a kontrolu plnění zajišťuje tým společně.
 
 Větev `main` slouží pouze pro připravené odevzdávané výstupy. Ty se do ní přenášejí výběrově, nikoliv automatickým sloučením celé pracovní větve.
 
@@ -164,7 +184,7 @@ Všichni členové týmu jsou povinni průběžně zaznamenávat použití AI a 
 
 Dokumentace musí vznikat současně s řešením jednotlivých úkolů, nikoliv až zpětně před odevzdáním milníku.
 
-### Evidence AI – `docs/ai-log.md`
+### Evidence AI – `docs/ai-usage.md`
 
 U každého významného použití AI zaznamenat:
 
@@ -209,6 +229,6 @@ Povinné výstupy se odevzdávají podle aktuálního milníku a oficiálního z
 
 **GitHub `main`:** Pouze soubory určené k odevzdání.
 
-**Moodle:** Požadované výstupy konkrétního milníku. Pro cvičení 4 jde o aktuální složku `web/`, dokument `progress-03.md` a případně prezentaci. Dokument průběžně vedeme v `docs/`; při odevzdání ověříme požadované umístění a formát podle pokynů vyučujícího.
+**Moodle:** Požadované výstupy konkrétního milníku. Pro cvičení 5 jde o review-ready složku `web/`, dokument `progress-04.md` a případně prezentaci. Druhému týmu se předává `web/` společně s `project-specification.md`. Dokument průběžně vedeme v `docs/`; při odevzdání ověříme požadované umístění a formát podle pokynů vyučujícího.
 
 Pomocné soubory v pracovním repozitáři nejsou automaticky součástí finálního odevzdání.

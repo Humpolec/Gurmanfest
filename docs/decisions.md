@@ -258,8 +258,31 @@
 - **Důvod:** Reakce na zpětnou vazbu vyučujícího a snaha o osobitější festivalové rozhraní.
 - **Dopad:** Návrh a implementace proběhnou odděleně od již dokončených filtrů; změna není součástí TEST-009 ani TEST-010. Příprava samotného 4. milníku bude následovat až po těchto úpravách.
 
+## Rozhodnutí pro čtvrtý milník – 29. 11. 2026
+
+### DEC-036 – Rozsah review-ready verze a společná odpovědnost týmu
+- **Datum:** 29. 11. 2026
+- **Stav:** Přijato pro plán práce; implementace čeká na realizaci
+- **Rozhodnutí:** Dokončit tři obsahové stránky: Účinkující, Degustace a regiony (společná stránka) a Scény. Všichni čtyři členové společně odpovídají za realizaci, integraci, testování, dokumentaci a odevzdání. Dílčí rozdělení a pořadí práce si tým stanoví sám; žádná stránka není předem přiřazena jednotlivci.
+- **Důvod:** Splnit požadavky cvičení 5 a umožnit nezávislé hodnocení jiným týmem.
+- **Dopad:** Hlavní `README.md` obsahuje harmonogram a checklist; podrobné zadání je v `web/README.md`. Plán navazuje na DEC-026 a pro tento milník mění organizaci práce oproti DEC-028. Redesign karet dle DEC-035 zůstává samostatnou týmovou prací; jeho dokončení zatím není potvrzeno.
+
+### DEC-037 – Jednotný vzhled obsahových stránek a obrazové podklady
+- **Datum:** 29. 11. 2026
+- **Stav:** Návrh připraven; implementace a doplnění obrázků čekají na realizaci
+- **Rozhodnutí:** Navázat na existující homepage, společné CSS, typografii, navigaci a styl dlaždic. Připravit šest orientačních mockupů (desktop 1440 px a mobil 390 px pro každou stránku) v `docs/design/`. Doplnit reprezentativní obrázky všech 60 účinkujících, 10 regionů, 30 degustací a 2 scén; u opakovaného párování lze obrazový podklad sdílet. Evidovat původ a licence, AI ilustrace nevydávat za autentické fotografie.
+- **Důvod:** Jednotný vizuální jazyk, omezení duplicit a srozumitelná předloha pro tým.
+- **Dopad:** Mockupy používají vzorek dat, dostupné obrázky, náhradní obrazové plochy a fallback fonty; nejsou funkční implementací. Tým může návrh přizpůsobit v souladu se specifikací a DEC-035.
+
+### DEC-038 – Datové vazby, navigace a ověření review-ready verze
+- **Datum:** 29. 11. 2026
+- **Stav:** Přijato jako požadavek; funkční ověření nových stránek dosud neprovedeno
+- **Rozhodnutí:** Načítat obsah z existujícího JSON pomocí sdílených funkcí, zachovat shodu obou kopií dat a rozlišovat události podle ID. Zajistit vyhledávání účinkujících, dostupnost detailů interpretů, regionů a degustací, obousměrné propojení s programem a relevantní odkazy z doporučovače. Aktualizovat navigaci a odstranit odkazy na rozpracované sekce až po jejich dokončení.
+- **Důvod:** Naplnit uživatelské scénáře specifikace a předejít nefunkčním odkazům a duplicitám.
+- **Dopad:** Ověřit podporu parametrů URL a kotev, všechny čtyři scénáře, mobilní i desktopové zobrazení, přístupnost a regresní chování filtrů, oblíbených a localStorage. Nová ID testů přidělit až po kontrole `docs/testing.md`. Skutečné výsledky a známé nedostatky zaznamenat do `docs/progress-04.md`; pro cross review předat `web/` s `project-specification.md`. Offline export aktualizovat a ověřit, pokud je požadován.
+
 ## Pravidla další evidence
 
-Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-036`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
+Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-039`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
 
 **Související soubory:** `project-specification.md`, `data.json`, `README.md`.

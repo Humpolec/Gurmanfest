@@ -457,6 +457,35 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Výstup AI:** Testovací kroky TEST-009 a TEST-010, průběžné vyhodnocování odpovědí a sestavení výsledného zápisu (13/13 a 16/16 OK).
 - **Ověření a limity:** Skutečné klikání ve webu a označení výsledků provedl koordinátor; ChatGPT testy vedl a zapisoval, nikoli nezávisle vykonával v prohlížeči. Starší TEST-003 až TEST-008 zůstávají evidované jako Josefovy.
 
+## AI-028 – Analýza zadání a příprava vizuálních návrhů čtvrtého milníku
+
+- **Datum:** 29. 11. 2026
+- **Autor zadání:** Daniel Bartoníček
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** analýza zadání, UX/UI a návrh obsahových stránek
+- **Účel:** Připravit podklady pro dokončení review-ready webu na základě aktuálního ZIP projektu a zadání cvičení 5.
+- **Prompt (doslovné zadání):** „tak jo, jdeme na milník 4. ze zadání máme prakticky vše, jen nám chybí dodělat stránky učinkující, degustace a regiony a scény. Bude to dělat tým. Jen chci aby věděli co mají dělat. navrhuji aby se na vše použil styl co máme na uvodní stránce jako náhled těch účinkujících apod. Tým si bude muset udělat ke každému účinkujícímu orbrázky které reprezentují toho účinkujícího a to stejné i u degustací a regionů a scén. Zároveň bych jim pak vytvořil nějaký náhled jak by ty jendotlivé stránky asi mohli vypadat“
+- **Upřesnění uživatele:** „degustace a regiony jsou na jedné stránce“; následně předán `Gurmánfest(4).zip`.
+- **Výstup AI:** Analýza struktury, dat a existujících komponent; šest PNG mockupů v `docs/design/` pro tři stránky na mobilu a desktopu, vytvořených s využitím stávajícího CSS, dostupných obrázků a vzorku JSON dat.
+- **Převzato / upraveno:** Jednotný styl homepage, propojení regionů s degustacemi, větší bloky scén, vyhledávání interpretů. Původní návrh čtyř samostatných stránek upraven na tři podle uživatele.
+- **Ověření a limity:** AI provedla následnou obsahovou a vizuální kontrolu proti předané specifikaci a aktuálnímu projektu. Mockupy obsahují náhradní obrazové plochy a fallback fonty; nejde o funkční stránky ani důkaz funkčnosti či souladu s WCAG. Nové fotografie a implementace jsou úkolem týmu; jejich původ a ověření budou evidovány samostatně.
+
+## AI-029 – Příprava a revize týmového zadání a dokumentace milníku 4
+
+- **Datum:** 29. 11. 2026
+- **Autor zadání:** Daniel Bartoníček
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** organizace práce, dokumentace a plán testování
+- **Prompty (doslovně):**
+  - „yes, udělej ty mockupy a potom mi připrav co se má udělat do hlavního readme“
+  - „nebo možná bych do halvního readme udělal podobně jako to máme u předešlých milníků a to hlavní by se hodilo do web/readme“
+  - „tak a teď si to po sobě zkontroluj a řekni jestli vše dává smysl. Rozdělení práce udělej tak, že to má každý člen týmu společně, takže na všem dělají spolu. pak je na nich jak si to udělají“
+  - „tak to ještě douprav ty readme podle toho a pak mi je pošli“
+  - „Ještě tedy dopln decisions a asi usage“
+- **Výstup AI:** Aktualizace hlavního `README.md` a `web/README.md`, checklisty, odkazy na mockupy, pravidla obrazových podkladů, datových vazeb, integrace a plán ověření. Doplnění DEC-036 až DEC-038 a této evidence AI.
+- **Převzato / upraveno:** Individuální přiřazení stránek nahrazeno společnou odpovědností všech čtyř členů podle uživatele. Po kontrole specifikace upřesněno povinné vyhledávání účinkujících, dostupnost detailů, obousměrná navigace a ověření všech čtyř scénářů. Historické záznamy a předchozí milníky zachovány.
+- **Ověření a limity:** Kontrola návaznosti zadání na projektovou specifikaci, předaný ZIP, aktualizované README a číslování existujících záznamů. Nejde o potvrzení dokončení implementace ani provedení nových funkčních testů. Tým musí výsledky ověřit, zaznamenat do `docs/testing.md` a následně do `docs/progress-04.md`.
+
 ## 3. Souhrn dosavadní práce
 
 | Oblast | Dosavadní výsledek |
@@ -478,6 +507,7 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 | Interaktivní funkce | Navrženo filtrování programu, vyhledávání účinkujících a osobní program |
 | Dokumentace prototypu | Připraveny podklady pro `prototype/README.md` a `prototype/wireframe.md` |
 | Implementace funkčního prototypu (z evidence týmu) | Tým deklaruje HTML/CSS/JS stránky, dynamické načítání JSON, program, osobní program a doporučovač; formální výsledky testů se doplní |
+| Příprava čtvrtého milníku | Šest orientačních mockupů, společné týmové zadání a plán kontroly review-ready verze |
 
 ## 4. Zhodnocení využití AI
 
