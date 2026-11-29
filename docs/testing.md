@@ -154,3 +154,45 @@ Pro úplnost evidence lze tento krok doplnit také jako nový záznam do `docs/a
 ### 9.5 Souhrn
 
 Scénáře `TEST-003` až `TEST-008` jsou **OK podle testování Josefa (Pepy)**. Ochrana proti poškozeným datům v `localStorage` byla následně opravena v kódu; závěrečnou kontrolu provede koordinátor projektu.
+
+
+## 10. Testování úprav filtrů před 4. milníkem (29. 11. 2026)
+
+**Testovaná část:** vývojový web `web/` (program a doporučovač, VS Code Live Server).  
+**Tester:** koordinátor projektu; jednotlivé výsledky potvrzeny při ručním průchodu webem.  
+**Metoda:** ChatGPT navrhl testovací kroky a sestavil zápis; ovládání webu a hodnocení „OK“ provedl tester. Nejde o nezávislý automatizovaný test prohlížeče.
+
+### 10.1 TEST-009 – Zjednodušené filtry programu
+
+**Výsledek: 13/13 OK – uzavřeno.**
+
+| Krok | Ověřené chování | Výsledek |
+|---|---|---|
+| 1 – Základní kontrola | Odstraněný filtr Typ; přítomné Den, Scéna, Žánr a hledání; šest kategorií žánrů; načtené programové události (4 kontroly). | **4/4 OK** |
+| 2 – Dynamické filtrování | Správné výsledky pro den a degustační scénu; nedostupné žánry nelze zvolit; dostupnost se mění při přepnutí scény; žádné nesouvisející události (4 kontroly). | **4/4 OK** |
+| 3 – Perzistence a hledání | Zachování výběru po F5 a po navigaci; reset filtrů; nalezení existujícího interpreta; informace o nenalezeném výrazu (5 kontrol). | **5/5 OK** |
+
+**Závěr:** Ve všech ručně provedených scénářích se program choval podle očekávání. Neexistující textové dotazy nadále mohou legitimně vrátit prázdný výsledek; dynamické omezení se týká nabídek filtrů.
+
+### 10.2 TEST-010 – Zjednodušený doporučovač a nejbližší shoda
+
+**Výsledek: 16/16 OK – uzavřeno.**
+
+| Krok | Ověřené chování | Výsledek |
+|---|---|---|
+| 1 – Základní funkce | Čtyři skupiny preferencí; čtyři nálady; šest společných kategorií žánrů; nápoje a cílové skupiny; automatický přepočet; výsledek po výběru preferencí (6 kontrol). | **6/6 OK** |
+| 2 – Doporučení podle preferencí | Jedna preference; více preferencí; obtížná kombinace s nejbližší shodou; automatické přepočítání při změně žánru (4 kontroly). | **4/4 OK** |
+| 3 – Perzistence a osobní program | Zachování čtyř voleb po F5 i po navigaci; uložení doporučené události; zobrazení v osobním programu; synchronizace srdíček; reset (6 kontrol). | **6/6 OK** |
+
+**Závěr:** Všechny vyzkoušené kombinace zobrazily doporučení. Při nepřítomnosti přesné shody doporučovač nabízí nejbližší tipy. Ruční průchod sám o sobě neprokazuje vyčerpávající prověření všech teoretických kombinací.
+
+### 10.3 Souhrn a návaznost číslování
+
+| Rozsah ID | Milník / oblast | Výsledek | Původ výsledků |
+|---|---|---|---|
+| TEST-001–002 | 2. milník | **14/14 OK** | Dřívější ruční testování koordinátora |
+| TEST-003–008 | 3. milník | **OK dle evidence Josefa** | Josef (Pepa); podrobnosti v oddílu 9 |
+| TEST-009 | Před 4. milníkem – program | **13/13 OK** | Ruční průchod koordinátora, 29. 11. 2026 |
+| TEST-010 | Před 4. milníkem – doporučovač | **16/16 OK** | Ruční průchod koordinátora, 29. 11. 2026 |
+
+**Nově provedené kontroly: 29/29 OK.** Původní čísla TEST-001 až TEST-008 zůstávají beze změny. Redesign karet koncertů a degustací není součástí tohoto testování; je předán týmu jako samostatný návrhový úkol.

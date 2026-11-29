@@ -425,6 +425,38 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Převzato / upraveno / odmítnuto:** Připraveny změny pro aktuální `web/` bez zásahu do historického `prototype/`, ostatního kódu nebo dokumentace. Způsob ukládání vycházel z požadavku koordinátora.
 - **Ověření a limity:** Zkontrolována syntaxe JavaScriptu; ruční funkční a regresní testy nebyly provedeny. Testování a milníkový `progress-03.md` zpracuje jiný člen týmu.
 
+## AI-025 – Analýza připomínek a návrh jednodušších filtrů
+
+- **Datum:** 29. 11. 2026
+- **Autor zadání:** koordinátor projektu
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** informační architektura, UX a návrh interakcí
+- **Účel:** Zohlednit zpětnou vazbu vyučujícího: duplicitní Typ/Scéna, nadměrné množství žánrů a časté prázdné výsledky doporučovače.
+- **Výstup AI:** Návrh šesti společných hudebních kategorií, dynamicky dostupných možností programu a váženého výběru nejbližších tipů místo požadavku na stoprocentní shodu.
+- **Rozhodnutí týmu:** Návrh filtrů přijat; redesign karet delegován na tým bez okamžité implementace (DEC-033 až DEC-035).
+- **Ověření:** Funkčnost navazujících změn ověřena následnými ručními scénáři TEST-009 a TEST-010.
+
+## AI-026 – Implementace a oprava sjednocených filtrů
+
+- **Datum:** 29. 11. 2026
+- **Autor zadání:** koordinátor projektu
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** HTML a JavaScript
+- **Související soubory:** `web/program.html`, `web/doporucovac.html`, `web/js/program.js`, `web/js/doporucovac.js`, `web/js/zanry.js`
+- **Výstup AI:** Návrh a úprava kódu pro odstranění filtru Typ, sjednocení žánrových kategorií přes nový sdílený modul, omezení neplatných kombinací a přibližné doporučování. Zůstalo zachováno ukládání výběru pomocí `localStorage`.
+- **Oprava po uživatelské kontrole:** První předaná úprava stále generovala nabídku žánrů doporučovače z původních hodnot JSON. Na upozornění koordinátora byla aktualizována i logika vytváření nabídky v `doporucovac.js`.
+- **Ověření:** Po opravě byly aktualizované nabídky a chování obou filtrů ručně potvrzeny v TEST-009 a TEST-010. Samostatný audit celého webu není tímto potvrzen.
+
+## AI-027 – Příprava testovacích scénářů a evidence výsledků
+
+- **Datum:** 29. 11. 2026
+- **Autor zadání:** koordinátor projektu
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** testování a dokumentace
+- **Účel:** Připravit kontrolu nových filtrů programu a doporučovače a aktualizovat `docs/testing.md`, `docs/decisions.md` a `docs/ai-usage.md` bez změny historických záznamů.
+- **Výstup AI:** Testovací kroky TEST-009 a TEST-010, průběžné vyhodnocování odpovědí a sestavení výsledného zápisu (13/13 a 16/16 OK).
+- **Ověření a limity:** Skutečné klikání ve webu a označení výsledků provedl koordinátor; ChatGPT testy vedl a zapisoval, nikoli nezávisle vykonával v prohlížeči. Starší TEST-003 až TEST-008 zůstávají evidované jako Josefovy.
+
 ## 3. Souhrn dosavadní práce
 
 | Oblast | Dosavadní výsledek |

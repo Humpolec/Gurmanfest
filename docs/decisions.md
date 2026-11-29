@@ -237,8 +237,29 @@
 - **Důvod:** Uživatel při přechodu mezi stránkami ani po obnovení stránky nemusí znovu nastavovat výběr. Oddělené klíče zabraňují vzájemnému přepisování filtrů.
 - **Dopad:** Úpravy pouze v `web/js/program.js` a `web/js/doporucovac.js`, bez zásahu do `prototype/` a ukládání oblíbených událostí. Parametr `hledat` v URL programu přepisuje uložený vyhledávací text. Neplatné uložené volby se ignorují; při nedostupném úložišti zůstává filtrování funkční. Funkční testy provede člen týmu samostatně.
 
+### DEC-033 – Zjednodušení filtrů programu a sjednocení žánrů
+- **Datum:** 29. 11. 2026
+- **Stav:** Implementováno; ručně ověřeno v TEST-009
+- **Rozhodnutí:** Z filtru programu odstranit položku „Typ“, jejíž význam v aktuálních datech odpovídá scéně. Zavést šest obecnějších hudebních kategorií společných s doporučovačem prostřednictvím `web/js/zanry.js`. Originální žánry v `data.json` zachovat. Dostupné možnosti filtru přizpůsobovat již vybranému dni a scéně a nepoužitelné kombinace nenabízet.
+- **Důvod:** Omezit duplicity, nepřehledný počet žánrů a výběry vedoucí k prázdným výsledkům.
+- **Dopad:** Změny `web/program.html`, `web/js/program.js`, nový `web/js/zanry.js` a navázané úpravy doporučovače. Neexistující textový dotaz může vrátit nulový počet událostí; jde o očekávané chování.
+
+### DEC-034 – Doporučovač s váženou nejbližší shodou
+- **Datum:** 29. 11. 2026
+- **Stav:** Implementováno; ručně ověřeno v TEST-010
+- **Rozhodnutí:** Doporučovač využívá stejných šest žánrových kategorií jako program a čtyři obecnější nálady. Při chybějící úplné shodě vyhodnotí připravené tipy pomocí bodového pořadí podle vybraných preferencí (žánr 40, nálada 30, nápoj 20, cílová skupina 10) a nabídne až tři nejbližší výsledky; přepočet probíhá při změně výběru bez odesílacího tlačítka.
+- **Důvod:** I neobvyklé kombinace mají vést k použitelnému doporučení místo prázdné obrazovky.
+- **Dopad:** Změny `web/js/doporucovac.js`, `web/doporucovac.html` a společné mapování v `web/js/zanry.js`. Doporučovač musí uživateli odlišit úplnou shodu od přibližné; existující festivalové události a data se nevymýšlejí. Zachováno ukládání uživatelských voleb z DEC-032.
+
+### DEC-035 – Redesign karet jako samostatná práce týmu
+- **Datum:** 29. 11. 2026
+- **Stav:** Zadáno k návrhu; dosud neimplementováno
+- **Rozhodnutí:** Vzhled karet koncertů a degustací ponechat ke zpracování dalším členům týmu. Omezit generické vizuální prvky a odlišit hudební a degustační události, ale zachovat čitelnost, responzivitu, údaje a ovládání oblíbených.
+- **Důvod:** Reakce na zpětnou vazbu vyučujícího a snaha o osobitější festivalové rozhraní.
+- **Dopad:** Návrh a implementace proběhnou odděleně od již dokončených filtrů; změna není součástí TEST-009 ani TEST-010. Příprava samotného 4. milníku bude následovat až po těchto úpravách.
+
 ## Pravidla další evidence
 
-Při významné změně konceptu, datového modelu, navigace nebo funkce přidat nový záznam s ID `DEC-013` a dále. Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
+Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-036`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
 
 **Související soubory:** `project-specification.md`, `data.json`, `README.md`.

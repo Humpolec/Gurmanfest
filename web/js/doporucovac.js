@@ -33,11 +33,19 @@ nactiData().then(function (d) {
 function naplnVolby() {
   let filtry = data.doporucovac.filtry;
 
-  for (let i = 0; i < filtry.nalady.length; i++) {
-    volbaNalada.innerHTML += '<option value="' + filtry.nalady[i].id + '">' + filtry.nalady[i].nazev + '</option>';
+  // Stejne ctyri obecne nalady pro vsechny typy doporuceni.
+  const nalady = [
+    { id: 'klid', nazev: 'Klid a pohoda' },
+    { id: 'romantika', nazev: 'Romantická atmosféra' },
+    { id: 'energie', nazev: 'Zábava a energie' },
+    { id: 'tradice', nazev: 'Tradiční atmosféra' }
+  ];
+  for (const nalada of nalady) {
+    volbaNalada.add(new Option(nalada.nazev, nalada.id));
   }
-  for (let i = 0; i < filtry.hudebniZanry.length; i++) {
-    volbaZanr.innerHTML += '<option value="' + filtry.hudebniZanry[i] + '">' + filtry.hudebniZanry[i] + '</option>';
+  // Kategorie jsou sdilene s programem (js/zanry.js).
+  for (const zanr of HUDEBNI_KATEGORIE) {
+    volbaZanr.add(new Option(zanr.nazev, zanr.id));
   }
   for (let i = 0; i < filtry.napoje.length; i++) {
     volbaNapoj.innerHTML += '<option value="' + filtry.napoje[i] + '">' + nazvyNapoju[filtry.napoje[i]] + '</option>';
@@ -67,7 +75,7 @@ function obnovVolby() {
     const stav = JSON.parse(localStorage.getItem(KLIC_DOPORUCOVACE));
     if (!stav || typeof stav !== 'object') return;
     for (const pole of polickaVoleb) {
-      const hodnota = stav[pole.id];
+      const hodnota = pole === volbaNalada && stav[pole.id] === 'party' ? 'energie' : stav[pole.id];
       if (typeof hodnota !== 'string') continue;
       if (!Array.from(pole.options).some(o => o.value === hodnota)) continue;
       pole.value = hodnota;
@@ -96,13 +104,32 @@ formular.onreset = function () {
 };
 
 
-/* KONTROLA TIPU */
-function sediTip(tip) {
-  if (volbaNalada.value != '' && !tip.nalady.includes(volbaNalada.value)) return false;
-  if (volbaZanr.value != '' && !tip.hudebniZanry.includes(volbaZanr.value)) return false;
-  if (volbaNapoj.value != '' && !tip.napoje.includes(volbaNapoj.value)) return false;
-  if (volbaSkupina.value != '' && !tip.ciloveSkupiny.includes(volbaSkupina.value)) return false;
-  return true;
+/* Nejprve hledame presnou shodu, jinak tri nejblizsi tipy.
+   Hodnotime jen preference, ktere navstevnik zvolil. */
+function hodnoceniTipu(tip) {
+  const zanry = new Set(tip.hudebniZanry.flatMap(kategorieZanru));
+  // Hudebni kategorie overujeme i podle vystupujicich na obou akcich tipu.
+  for (const id of [tip.degustaceEventId, tip.koncertEventId]) {
+    const akce = najdi(data.program, id);
+    if (!akce) continue;
+    for (const umelecId of akce.ucinkujiciIds) {
+      const umelec = najdi(data.ucinkujici, umelecId);
+      if (umelec) for (const k of kategorieZanru(umelec.zanr)) zanry.add(k);
+    }
+  }
+  const kontroly = [
+    [volbaZanr.value, 40, zanry.has(volbaZanr.value)],
+    [volbaNalada.value, 30, tip.nalady.includes(volbaNalada.value) || (volbaNalada.value === 'energie' && tip.nalady.includes('party'))],
+    [volbaNapoj.value, 20, tip.napoje.includes(volbaNapoj.value)],
+    [volbaSkupina.value, 10, tip.ciloveSkupiny.includes(volbaSkupina.value)]
+  ];
+  let body = 0, maximum = 0, shody = 0;
+  for (const [vyber, vaha, odpovida] of kontroly) {
+    if (!vyber) continue;
+    maximum += vaha;
+    if (odpovida) { body += vaha; shody++; }
+  }
+  return { body, maximum, shody, presna: body === maximum };
 }
 
 
@@ -110,13 +137,20 @@ function sediTip(tip) {
 function vykresli() {
   if (data == null) return;
 
-  let tipy = data.doporucovac.doporuceni;
-  let html = '';
+  const vse = data.doporucovac.doporuceni.map((tip, index) => ({
+    tip, index, skore: hodnoceniTipu(tip)
+  }));
+  const vybrano = polickaVoleb.some(p => p.value);
+  const presne = vybrano ? vse.filter(x => x.skore.presna) : vse;
+  const zaloha = vybrano && presne.length === 0;
+  const vybrane = zaloha
+    ? vse.sort((a, b) => b.skore.body - a.skore.body || b.skore.shody - a.skore.shody || a.index - b.index).slice(0, 3)
+    : presne;
+  let html = zaloha ? '<p class="zprava">Přesnou shodu jsme nenašli. Tady jsou tři nejbližší doporučení podle tvých preferencí.</p>' : '';
   let nalezeno = 0;
 
-  for (let i = 0; i < tipy.length; i++) {
-    let tip = tipy[i];
-    if (!sediTip(tip)) continue;
+  for (const zaznam of vybrane) {
+    let tip = zaznam.tip;
     nalezeno++;
 
     let parovani = najdi(data.parovani, tip.parovaniId);
@@ -128,6 +162,7 @@ function vykresli() {
 
     html += '<article class="tip">';
     html += '<h2>' + tip.nazev + '</h2>';
+    if (zaloha) html += '<p class="tip-proc">Shoda preferencí: ' + zaznam.skore.shody + ' z ' + polickaVoleb.filter(p => p.value).length + '. Některé tvoje požadavky se liší.</p>';
     html += '<p class="tip-proc">' + tip.proc + '</p>';
     html += '<div class="tip-parovani">';
     html += '<strong>' + region.nazev + ' (' + region.zeme + ')</strong>';
@@ -146,7 +181,7 @@ function vykresli() {
   }
 
   vysledky.innerHTML = html;
-  pocet.textContent = 'Našli jsme ' + nalezeno + ' ' + slovoTip(nalezeno);
+  pocet.textContent = (zaloha ? 'Nejbližší doporučení: ' : 'Našli jsme ') + nalezeno + ' ' + slovoTip(nalezeno);
   nastavSrdicka();
 }
 

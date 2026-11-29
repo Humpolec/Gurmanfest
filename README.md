@@ -95,12 +95,12 @@ Přesné termíny odevzdání se řídí oficiálním zadáním a pokyny vyučuj
 ### Milník 3 – První funkční implementace webu
 
 - [x] Založení pracovní verze ve složce `web/` z dokončeného prototypu.
-- [ ] Dokončení úprav navigace, doporučovače a oblíbených položek.
-- [ ] Kontrola responzivity, sémantiky a přístupnosti.
-- [ ] Otestování klíčových uživatelských scénářů v aktuální verzi.
-- [ ] Zpracování `docs/progress-03.md` včetně konkrétních UX/designových best practices a trendů, změn proti prototypu, testů a ověření výstupů AI.
-- [ ] Příprava ukázky mobilní a desktopové verze, navigace a interaktivity (případně souboru prezentace).
-- [ ] Odevzdání třetího milníku.
+- [x] Dokončení úprav navigace, doporučovače a oblíbených položek.
+- [x] Kontrola responzivity, sémantiky a přístupnosti.
+- [x] Otestování klíčových uživatelských scénářů v aktuální verzi.
+- [x] Zpracování `docs/progress-03.md` včetně konkrétních UX/designových best practices a trendů, změn proti prototypu, testů a ověření výstupů AI.
+- [x] Příprava ukázky mobilní a desktopové verze, navigace a interaktivity (případně souboru prezentace).
+- [x] Odevzdání třetího milníku.
 
 ## 5. Struktura projektu
 

@@ -4,7 +4,6 @@ let data = null;
 let filtr = document.getElementById('filtr');
 let filtrDen = document.getElementById('filtr-den');
 let filtrScena = document.getElementById('filtr-scena');
-let filtrTyp = document.getElementById('filtr-typ');
 let filtrZanr = document.getElementById('filtr-zanr');
 let filtrHledat = document.getElementById('filtr-hledat');
 let seznam = document.getElementById('program-seznam');
@@ -24,6 +23,7 @@ nactiData().then(function (d) {
     ulozFiltr();
   }
 
+  aktualizujMoznosti();
   vykresli();
 }).catch(function () {
   seznam.innerHTML = '<ul>' + chybaDat() + '</ul>';
@@ -41,24 +41,14 @@ function naplnFiltry() {
     filtrScena.innerHTML += '<option value="' + data.sceny[i].id + '">' + data.sceny[i].nazev + '</option>';
   }
 
-  let zanry = [];
-  for (let i = 0; i < data.ucinkujici.length; i++) {
-    let zanr = data.ucinkujici[i].zanr;
-    if (!zanry.includes(zanr)) {
-      zanry.push(zanr);
-    }
-  }
-  zanry.sort(function (a, b) {
-    return a.localeCompare(b, 'cs');
-  });
-  for (let i = 0; i < zanry.length; i++) {
-    filtrZanr.innerHTML += '<option value="' + zanry[i] + '">' + zanry[i] + '</option>';
+  for (const zanr of HUDEBNI_KATEGORIE) {
+    filtrZanr.add(new Option(zanr.nazev, zanr.id));
   }
 }
 
 /* ULOZENI A OBNOVENI FILTRU */
 const KLIC_FILTRU = 'gurmanfest-filtr-program';
-const polickaFiltru = [filtrDen, filtrScena, filtrTyp, filtrZanr, filtrHledat];
+const polickaFiltru = [filtrDen, filtrScena, filtrZanr, filtrHledat];
 
 function ulozFiltr() {
   const stav = {};
@@ -87,13 +77,13 @@ function obnovFiltr() {
 
 /* FILTR */
 function aktualizujFiltr() {
+  aktualizujMoznosti();
   ulozFiltr();
   vykresli();
 }
 
 filtrDen.onchange = aktualizujFiltr;
 filtrScena.onchange = aktualizujFiltr;
-filtrTyp.onchange = aktualizujFiltr;
 filtrZanr.onchange = aktualizujFiltr;
 filtrHledat.oninput = aktualizujFiltr;
 
@@ -107,19 +97,18 @@ filtr.onreset = function () {
 
 
 /* KONTROLA FILTRU */
-function odpovidaFiltru(akce) {
-  if (filtrDen.value != '' && akce.den != filtrDen.value) return false;
-  if (filtrScena.value != '' && akce.scenaId != filtrScena.value) return false;
-  if (filtrTyp.value != '' && akce.typ != filtrTyp.value) return false;
+function odpovidaFiltru(akce, vynechat = '') {
+  if (vynechat !== 'filtr-den' && filtrDen.value != '' && akce.den != filtrDen.value) return false;
+  if (vynechat !== 'filtr-scena' && filtrScena.value != '' && akce.scenaId != filtrScena.value) return false;
 
   let text = akce.nazev;
   let maZanr = false;
   for (let i = 0; i < akce.ucinkujiciIds.length; i++) {
     let u = najdi(data.ucinkujici, akce.ucinkujiciIds[i]);
     text += ' ' + u.nazev;
-    if (u.zanr == filtrZanr.value) maZanr = true;
+    if (u && kategorieZanru(u.zanr).includes(filtrZanr.value)) maZanr = true;
   }
-  if (filtrZanr.value != '' && !maZanr) return false;
+  if (vynechat !== 'filtr-zanr' && filtrZanr.value != '' && !maZanr) return false;
 
   if (akce.parovaniId && akce.typ != 'koncert') {
     let parovani = najdi(data.parovani, akce.parovaniId);
@@ -129,11 +118,34 @@ function odpovidaFiltru(akce) {
   }
 
   let hledam = filtrHledat.value.trim().toLowerCase();
-  if (hledam != '' && !text.toLowerCase().includes(hledam)) return false;
+  if (vynechat !== 'filtr-hledat' && hledam != '' && !text.toLowerCase().includes(hledam)) return false;
 
   return true;
 }
 
+
+/* Dostupne hodnoty se meni podle ostatnich vybranych filtru. */
+function aktualizujMoznosti() {
+  if (!data) return;
+  const pole = [filtrDen, filtrScena, filtrZanr];
+  // Starsi nebo neplatnou kombinaci ulozenou pred aktualizaci opravime.
+  if (!data.program.some(a => odpovidaFiltru(a, 'filtr-hledat'))) {
+    for (const opravovane of [filtrZanr, filtrScena, filtrDen]) {
+      if (!opravovane.value) continue;
+      opravovane.value = '';
+      if (data.program.some(a => odpovidaFiltru(a, 'filtr-hledat'))) break;
+    }
+  }
+  for (const select of pole) {
+    for (const opt of select.options) {
+      if (!opt.value) { opt.disabled = false; continue; }
+      const puvodni = select.value;
+      select.value = opt.value;
+      opt.disabled = !data.program.some(a => odpovidaFiltru(a));
+      select.value = puvodni;
+    }
+  }
+}
 
 /* VYPIS */
 function vykresli() {
