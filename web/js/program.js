@@ -28,6 +28,8 @@ nactiData().then(function (d) {
     if (parametry.get('scena')) filtrScena.value = parametry.get('scena');
     if (parametry.get('den')) filtrDen.value = parametry.get('den');
     ulozFiltr();
+    /* parametr z adresy uz nepotrebujeme, dal plati ulozeny filtr */
+    history.replaceState(null, '', location.pathname + location.hash);
   }
 
   aktualizujMoznosti();

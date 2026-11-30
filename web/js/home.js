@@ -51,16 +51,6 @@ function vypisFestival(data) {
 }
 
 
-/* SKOK NA KOTVU */
-function skocNaKotvu() {
-  if (location.hash == '') return;
-  let cil = document.querySelector(location.hash);
-  if (cil) {
-    cil.scrollIntoView();
-  }
-}
-
-
 /* CO VAS CEKA */
 function vypisPocty(data) {
   let koncerty = 0;
@@ -96,7 +86,13 @@ function vypisAkce(data) {
     } else {
       html += '<div class="event-photo grad-wine">';
     }
-    html += '<img class="foto" src="images/' + akce.id + '.jpg" alt="" onerror="this.remove()"></div>';
+    /* koncert ma fotku ucinkujiciho, degustace fotku sveho regionu */
+    if (akce.typ == 'koncert') {
+      html += fotka(umelec.nazev);
+    } else {
+      html += fotka(najdi(data.regiony, najdi(data.parovani, akce.parovaniId).regionId).nazev);
+    }
+    html += '</div>';
 
     html += '<div class="event-text">';
     if (akce.typ == 'koncert') {
@@ -153,7 +149,7 @@ function vypisRegiony(data) {
     }
 
     html += '<li><a href="degustace.html#region-' + region.id + '" class="tile ' + barvyRegionu[i] + '">';
-    html += '<img class="foto" src="images/region-' + region.id + '.jpg" alt="" onerror="this.remove()">';
+    html += fotka(region.nazev);
     html += '<span class="tile-text"><strong>' + region.nazev + '</strong>';
     html += '<span>' + vino + ' + ' + syr + '</span></span>';
     html += '</a></li>';
@@ -179,7 +175,7 @@ function vypisUcinkujici(data) {
     let scena = najdi(data.sceny, koncert.scenaId);
 
     html += '<li><a href="ucinkujici.html#' + umelec.id + '" class="tile artist ' + barvyKapel[i] + '">';
-    html += '<img class="foto" src="images/' + umelec.id + '.jpg" alt="" onerror="this.remove()">';
+    html += fotka(umelec.nazev);
     html += '<span class="tile-text"><strong>' + umelec.nazev + '</strong>';
     html += '<span>' + hezkyDen(koncert.den) + ' · ' + koncert.zacatek + ' · ' + scena.nazev + '</span>';
     html += '<span>' + umelec.zanr + '</span></span>';

@@ -53,10 +53,7 @@ function vypisSceny(data) {
 
     html += '<article class="scena" id="' + scena.id + '">';
     html += '<div class="scena-foto ' + barvySceny[scena.id] + '">';
-    if (maFotku('stage-' + scena.id)) {
-      html += '<img class="foto" src="images/stage-' + scena.id + '.jpg" alt="" onerror="this.remove()">';
-    }
-    html += '<span class="tile-text"><strong>Ilustrační záběr</strong><span>Budoucí fotografie scény</span></span>';
+    html += fotka(scena.nazev);
     html += '</div>';
     html += '<div class="scena-text">';
     html += '<h2>' + scena.nazev + '</h2>';

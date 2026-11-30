@@ -19,16 +19,22 @@ nactiData().then(function (d) {
   vypisPerex();
   naplnFiltry();
 
+  obnovFiltr();
+
+  /* parametry z odkazu maji prednost pred ulozenym filtrem */
   let parametry = new URLSearchParams(location.search);
-  if (parametry.get('region')) filtrRegion.value = parametry.get('region');
-  if (parametry.get('den')) filtrDen.value = parametry.get('den');
+  if (parametry.get('region') || parametry.get('den')) {
+    filtrRegion.value = '';
+    filtrDen.value = '';
+    if (parametry.get('region')) nastavVyber(filtrRegion, parametry.get('region'));
+    if (parametry.get('den')) nastavVyber(filtrDen, parametry.get('den'));
+    /* parametr z adresy uz nepotrebujeme, dal plati ulozeny filtr */
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
 
   vypisRegiony();
   vykresliDegustace();
   ukazDetail();
-  if (location.hash == '#degustace-seznam' || location.hash == '#regiony') {
-    document.querySelector(location.hash).scrollIntoView();
-  }
 }).catch(function () {
   regionySeznam.innerHTML = chybaDat();
   karty.innerHTML = chybaDat();
@@ -61,17 +67,6 @@ function regionAkce(akce) {
 function kratkeDatum(datum) {
   let d = new Date(datum + 'T12:00');
   return d.getDate() + '. ' + (d.getMonth() + 1) + '.';
-}
-
-/* FOTKA DEGUSTACE – fotka akce, jinak fotka regionu, jinak barevny prechod */
-function fotkaDegustace(akce, region) {
-  if (maFotku(akce.id)) {
-    return '<img class="foto" src="images/' + akce.id + '.jpg" alt="" onerror="this.remove()">';
-  }
-  if (maFotku('region-' + region.id)) {
-    return '<img class="foto" src="images/region-' + region.id + '.jpg" alt="" onerror="this.remove()">';
-  }
-  return '';
 }
 
 function slovoDegustace(n) {
@@ -107,8 +102,34 @@ function naplnFiltry() {
   }
 }
 
+/* ULOZENI FILTRU */
+let klicFiltru = 'gurmanfest-filtr-degustace';
+
+function ulozFiltr() {
+  ulozStav(klicFiltru, {
+    region: filtrRegion.value,
+    den: filtrDen.value
+  });
+}
+
+function obnovFiltr() {
+  let stav = nactiStav(klicFiltru);
+  nastavVyber(filtrRegion, stav.region);
+  nastavVyber(filtrDen, stav.den);
+}
+
+/* FILTR */
+let zrusit = document.getElementById('zrusit');
+
 filtrRegion.onchange = vykresliDegustace;
 filtrDen.onchange = vykresliDegustace;
+
+zrusit.onclick = function () {
+  filtrRegion.value = '';
+  filtrDen.value = '';
+  vykresliDegustace();
+  filtrRegion.focus();
+};
 
 filtr.onsubmit = function (e) {
   e.preventDefault();
@@ -127,9 +148,7 @@ function vypisRegiony() {
 
     html += '<li class="region-karta">';
     html += '<a href="#region-' + region.id + '" class="tile ' + barvyRegionu[i % 4] + '">';
-    if (maFotku('region-' + region.id)) {
-      html += '<img class="foto" src="images/region-' + region.id + '.jpg" alt="" onerror="this.remove()">';
-    }
+    html += fotka(region.nazev);
     html += '<span class="tile-text"><h3>' + region.nazev + '</h3><span>' + region.zeme + '</span></span>';
     html += '<span class="sr-only">, detail regionu</span>';
     html += '</a>';
@@ -144,12 +163,11 @@ function vypisRegiony() {
 
   let tlacitka = document.querySelectorAll('.degustace-regionu');
   for (let i = 0; i < tlacitka.length; i++) {
-    tlacitka[i].onclick = function (e) {
-      e.preventDefault();
+    /* nastavi filtr, na seznam degustaci pak doskroluje nastavKotvy */
+    tlacitka[i].onclick = function () {
       filtrRegion.value = this.dataset.region;
       filtrDen.value = '';
       vykresliDegustace();
-      document.getElementById('degustace-seznam').scrollIntoView();
     };
   }
 }
@@ -172,7 +190,8 @@ function htmlDegustace(akce) {
 
   let html = '<li class="event degustace-karta">';
   html += '<div class="event-photo grad-wine">';
-  html += fotkaDegustace(akce, region);
+  /* degustace ma fotku sveho regionu */
+  html += fotka(region.nazev);
   html += '<span class="tile-text"><strong>' + region.nazev + '</strong><span>' + kratkeDatum(akce.den) + ' · ' + akce.zacatek + '</span></span>';
   html += '</div>';
 
@@ -211,6 +230,8 @@ function vykresliDegustace() {
 
   karty.innerHTML = html;
   pocet.textContent = 'Nalezeno: ' + nalezeno + ' ' + slovoDegustace(nalezeno);
+  zrusit.hidden = filtrRegion.value == '' && filtrDen.value == '';
+  ulozFiltr();
   nastavSrdicka();
 }
 
@@ -226,9 +247,7 @@ function ukazDetail() {
   if (region == null) {
     detail.hidden = true;
     detail.innerHTML = '';
-    if (location.hash == '#regiony') {
-      document.getElementById('regiony').scrollIntoView();
-    }
+    skocNaKotvu();
     return;
   }
 
@@ -267,8 +286,8 @@ function ukazDetail() {
   detail.innerHTML = html;
   detail.hidden = false;
   nastavSrdicka();
-  document.getElementById('detail-nadpis').focus();
+  document.getElementById('detail-nadpis').focus({ preventScroll: true });
   detail.scrollIntoView();
 }
 
-window.addEventListener('hashchange', ukazDetail);
+nastavKotvy(ukazDetail);

@@ -15,42 +15,6 @@ let detail = document.getElementById('detail');
 /* PORADI – prvnich sest jako v mockupu, ostatni podle prvniho vystoupeni */
 let naZacatku = ['artist-01', 'artist-23', 'artist-50', 'artist-11', 'artist-02', 'artist-03'];
 
-/* NAHRADNI FOTKY – kdo nema vlastni fotku, dostane fotku podobneho vystoupeni (stejna scena, cas a zanr) */
-let nahradniFotky = {
-  'artist-34': 'artist-14',
-  'artist-35': 'artist-15',
-  'artist-36': 'artist-17',
-  'artist-37': 'artist-18',
-  'artist-38': 'artist-20',
-  'artist-39': 'artist-19',
-  'artist-40': 'artist-20',
-  'artist-41': 'artist-01',
-  'artist-42': 'artist-02',
-  'artist-43': 'artist-03',
-  'artist-44': 'artist-23',
-  'artist-45': 'artist-05',
-  'artist-46': 'artist-07',
-  'artist-47': 'artist-27',
-  'artist-48': 'artist-08',
-  'artist-49': 'artist-09',
-  'artist-51': 'artist-11',
-  'artist-52': 'artist-13',
-  'artist-53': 'artist-33',
-  'artist-54': 'artist-14',
-  'artist-55': 'artist-16',
-  'artist-56': 'artist-17',
-  'artist-57': 'artist-15',
-  'artist-58': 'artist-19',
-  'artist-59': 'artist-19',
-  'artist-60': 'artist-20'
-};
-
-function fotkaUmelce(id) {
-  if (maFotku(id)) return id;
-  if (nahradniFotky[id] && maFotku(nahradniFotky[id])) return nahradniFotky[id];
-  return '';
-}
-
 /* PLACEHOLDER – barvy misto fotek */
 let barvyKapel = ['grad-concert', 'grad-concert2', 'grad-concert3'];
 
@@ -61,10 +25,21 @@ nactiData().then(function (d) {
   seradUcinkujici();
   naplnFiltry();
 
+  obnovFiltr();
+
+  /* parametry z odkazu maji prednost pred ulozenym filtrem */
   let parametry = new URLSearchParams(location.search);
-  if (parametry.get('hledat')) hledatJmeno.value = parametry.get('hledat');
-  if (parametry.get('zanr')) filtrZanr.value = parametry.get('zanr');
-  if (parametry.get('den')) filtrDen.value = parametry.get('den');
+  if (parametry.get('hledat') || parametry.get('zanr') || parametry.get('den')) {
+    hledatJmeno.value = '';
+    filtrZanr.value = '';
+    filtrDen.value = '';
+    strana = 1;
+    if (parametry.get('hledat')) hledatJmeno.value = parametry.get('hledat');
+    if (parametry.get('zanr')) nastavVyber(filtrZanr, parametry.get('zanr'));
+    if (parametry.get('den')) nastavVyber(filtrDen, parametry.get('den'));
+    /* parametr z adresy uz nepotrebujeme, dal plati ulozeny filtr */
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
 
   vykresli();
   ukazDetail();
@@ -105,11 +80,41 @@ function naplnFiltry() {
   }
 }
 
+/* ULOZENI FILTRU */
+let klicFiltru = 'gurmanfest-filtr-ucinkujici';
+
+function ulozFiltr() {
+  ulozStav(klicFiltru, {
+    hledat: hledatJmeno.value,
+    zanr: filtrZanr.value,
+    den: filtrDen.value,
+    strana: strana
+  });
+}
+
+function obnovFiltr() {
+  let stav = nactiStav(klicFiltru);
+  if (typeof stav.hledat == 'string') hledatJmeno.value = stav.hledat;
+  nastavVyber(filtrZanr, stav.zanr);
+  nastavVyber(filtrDen, stav.den);
+  if (Number(stav.strana) > 0) strana = Number(stav.strana);
+}
+
 /* FILTR */
+let zrusit = document.getElementById('zrusit');
+
 function zmenaFiltru() {
   strana = 1;
   vykresli();
 }
+
+zrusit.onclick = function () {
+  hledatJmeno.value = '';
+  filtrZanr.value = '';
+  filtrDen.value = '';
+  zmenaFiltru();
+  hledatJmeno.focus();
+};
 
 hledatJmeno.oninput = zmenaFiltru;
 filtrZanr.onchange = zmenaFiltru;
@@ -184,8 +189,11 @@ function vykresli() {
     }
   }
 
+  zrusit.hidden = hledatJmeno.value == '' && filtrZanr.value == '' && filtrDen.value == '';
+
   let pocetStran = Math.ceil(nalezeni.length / naStranku);
   if (strana > pocetStran) strana = 1;
+  ulozFiltr();
   let od = (strana - 1) * naStranku;
   let doKonce = Math.min(od + naStranku, nalezeni.length);
 
@@ -202,10 +210,7 @@ function vykresli() {
     let cislo = data.ucinkujici.indexOf(umelec);
 
     html += '<li><a href="#' + umelec.id + '" class="tile artist ' + barvyKapel[cislo % 3] + '">';
-    let fotka = fotkaUmelce(umelec.id);
-    if (fotka != '') {
-      html += '<img class="foto" src="images/' + fotka + '.jpg" alt="" onerror="this.remove()">';
-    }
+    html += fotka(umelec.nazev);
     html += '<span class="tile-text"><strong>' + umelec.nazev + '</strong>';
     html += '<span>' + umelec.zanr + ' · ' + terminy(umelec) + '</span></span>';
     html += '<span class="sr-only">, zobrazit detail</span>';
@@ -278,9 +283,7 @@ function ukazDetail() {
   if (umelec == null) {
     detail.hidden = true;
     detail.innerHTML = '';
-    if (location.hash == '#seznam') {
-      document.getElementById('seznam').scrollIntoView();
-    }
+    skocNaKotvu();
     return;
   }
 
@@ -311,8 +314,8 @@ function ukazDetail() {
   detail.innerHTML = html;
   detail.hidden = false;
   nastavSrdicka();
-  document.getElementById('detail-nadpis').focus();
+  document.getElementById('detail-nadpis').focus({ preventScroll: true });
   detail.scrollIntoView();
 }
 
-window.addEventListener('hashchange', ukazDetail);
+nastavKotvy(ukazDetail);

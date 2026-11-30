@@ -99,21 +99,67 @@ function chybaDat() {
   return '<li class="zprava">Data se nepodařilo načíst. Spusť web přes Live Server.</li>';
 }
 
-/* FOTKY KTERE MAME – kdyz pribude fotka v images/, staci ji pridat sem */
-let fotky = [
-  'artist-01', 'artist-02', 'artist-03', 'artist-04', 'artist-05', 'artist-06', 'artist-07', 'artist-08',
-  'artist-09', 'artist-10', 'artist-11', 'artist-12', 'artist-13', 'artist-14', 'artist-15', 'artist-16',
-  'artist-17', 'artist-18', 'artist-19', 'artist-20', 'artist-21', 'artist-22', 'artist-23', 'artist-24',
-  'artist-25', 'artist-26', 'artist-27', 'artist-28', 'artist-29', 'artist-30', 'artist-31', 'artist-32',
-  'artist-33', 'artist-50',
-  'event-01', 'event-15', 'event-23', 'event-51',
-  'region-morava', 'region-bourgogne', 'region-toscana', 'region-champagne',
-  'region-loire', 'region-piemonte', 'region-alsasko', 'region-rioja', 'region-la_mancha', 'region-veneto',
-  'stage-hlavni', 'stage-degustacni'
-];
+/* FOTKA PODLE NAZVU KARTY
+   fotka se jmenuje stejne jako karta, napr. "Mňága a Žďorp" -> images/mnaga-a-zdorp.jpg
+   kdyz fotka chybi, zustane videt barevny prechod */
+function fotka(nazev) {
+  let soubor = nazev.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  soubor = soubor.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return '<img class="foto" src="images/' + soubor + '.jpg" alt="" onerror="this.remove()">';
+}
 
-function maFotku(nazev) {
-  return fotky.includes(nazev);
+
+/* KOTVY NA STRANCE (ucinkujici, degustace)
+   stranka se nejdriv prekresli (detail) a az potom se na misto doskroluje */
+function nastavKotvy(ukaz) {
+  document.addEventListener('click', function (e) {
+    let odkaz = e.target.closest('a[href^="#"]');
+    if (odkaz == null || odkaz.classList.contains('skip-link')) return;
+    e.preventDefault();
+    let kotva = odkaz.getAttribute('href');
+    if (location.hash != kotva) {
+      history.pushState(null, '', kotva);
+    }
+    ukaz();
+  });
+  window.addEventListener('popstate', ukaz);
+}
+
+function skocNaKotvu() {
+  if (location.hash == '') return;
+  let cil = document.getElementById(location.hash.replace('#', ''));
+  if (cil) {
+    cil.scrollIntoView();
+  }
+}
+
+
+/* ULOZENI FILTRU */
+function ulozStav(klic, stav) {
+  try {
+    localStorage.setItem(klic, JSON.stringify(stav));
+  } catch (e) {
+    /* ukladani muze byt vypnute */
+  }
+}
+
+function nactiStav(klic) {
+  try {
+    let stav = JSON.parse(localStorage.getItem(klic));
+    if (stav != null && typeof stav == 'object') return stav;
+  } catch (e) {
+    /* poskozeny zaznam */
+  }
+  return {};
+}
+
+/* nastavi select jen na hodnotu, ktera v nem opravdu je */
+function nastavVyber(select, hodnota) {
+  for (let i = 0; i < select.options.length; i++) {
+    if (select.options[i].value == hodnota) {
+      select.value = hodnota;
+    }
+  }
 }
 
 /* HLEDANI PODLE ID */
