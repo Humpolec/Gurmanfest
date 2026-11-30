@@ -1077,6 +1077,266 @@ main:focus {
 }
 
 
+/* FILTR V RADKU (ucinkujici, degustace) */
+
+.filtr-radek {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.filtr-radek select,
+.filtr-radek input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #8a7766;
+  border-radius: 4px;
+  background: #fffaf3;
+  color: #2b1d17;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.pocet-maly {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #6b5a4e;
+}
+
+.page-top-tlacitka {
+  margin-top: 20px;
+}
+
+
+/* STRANKOVANI */
+
+.strankovani {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.strankovani button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: #2b1d17;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.strankovani button:hover {
+  background: #efe5d6;
+}
+
+.strankovani button[aria-current="page"] {
+  color: #7a1f2b;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.strankovani span {
+  padding: 0 6px;
+  color: #6b5a4e;
+}
+
+
+/* DETAIL (ucinkujici, region) */
+
+.detail {
+  padding-bottom: 0;
+}
+
+.detail-box {
+  padding: 20px;
+  background: #fffaf3;
+  border: 1px solid #e4d6c1;
+  border-left: 4px solid #7a1f2b;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(43, 29, 23, 0.08);
+}
+
+.detail-hlava {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.detail-hlava h2 {
+  font-size: 26px;
+}
+
+.detail-hlava h2:focus {
+  outline: none;
+}
+
+.detail-text {
+  margin-bottom: 8px;
+  color: #6b5a4e;
+}
+
+.detail-fakta li {
+  margin-top: 4px;
+}
+
+.detail-box .akce-seznam {
+  margin: 16px 0 4px;
+}
+
+
+/* ODKAZY V KARTACH */
+
+.akce-text a,
+.event-info a,
+.tip-parovani a,
+.detail-fakta a {
+  color: #7a1f2b;
+  text-underline-offset: 2px;
+}
+
+.akce-text h3 a {
+  color: inherit;
+}
+
+
+/* REGIONY */
+
+.regiony-mrizka {
+  display: grid;
+  gap: 16px;
+}
+
+.region-karta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fffaf3;
+  border: 1px solid #e4d6c1;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(43, 29, 23, 0.08);
+}
+
+.region-karta .tile {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.region-karta .tile:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.tile-text h3 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.region-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 10px;
+  padding: 16px;
+}
+
+.region-proc {
+  color: #6b5a4e;
+}
+
+.region-info .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+
+/* KARTY DEGUSTACI */
+
+.degustace-karta {
+  display: flex;
+  flex-direction: column;
+}
+
+.degustace-karta .event-photo {
+  min-height: 0;
+  aspect-ratio: 2 / 1;
+  color: white;
+}
+
+.degustace-karta .event-text {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 10px;
+  padding: 14px 64px 16px 16px;
+}
+
+.degustace-karta .event-text h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.degustace-karta .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.degustace-karta .heart {
+  top: 12px;
+  right: 12px;
+}
+
+
+/* SCENY */
+
+.sceny {
+  display: grid;
+  gap: 24px;
+}
+
+.scena {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fffaf3;
+  border: 1px solid #e4d6c1;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(43, 29, 23, 0.08);
+}
+
+.scena-foto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  color: white;
+}
+
+.scena-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.scena-text h2 {
+  font-size: 24px;
+}
+
+.scena-text .btn {
+  align-self: flex-start;
+}
+
+
 /* MALY MOBIL – do 399px */
 
 @media (max-width: 399px) {
@@ -1393,6 +1653,51 @@ main:focus {
     color: #2b1d17;
     border-bottom-color: #7a1f2b;
     text-decoration: none;
+  }
+}
+
+
+/* NOVE STRANKY – TABLET */
+
+@media (min-width: 768px) {
+
+  .filtr-radek {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 16px;
+  }
+
+  .regiony-mrizka {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scena {
+    flex-direction: row;
+  }
+
+  .scena-foto {
+    flex: 0 0 50%;
+    min-height: 260px;
+    aspect-ratio: auto;
+  }
+
+  .scena-text {
+    justify-content: center;
+    padding: 24px;
+  }
+}
+
+
+/* NOVE STRANKY – POCITAC */
+
+@media (min-width: 1024px) {
+
+  .regiony-mrizka {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  .events.degustace-mrizka {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }
 

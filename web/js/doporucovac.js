@@ -165,7 +165,7 @@ function vykresli() {
     if (zaloha) html += '<p class="tip-proc">Shoda preferencí: ' + zaznam.skore.shody + ' z ' + polickaVoleb.filter(p => p.value).length + '. Některé tvoje požadavky se liší.</p>';
     html += '<p class="tip-proc">' + tip.proc + '</p>';
     html += '<div class="tip-parovani">';
-    html += '<strong>' + region.nazev + ' (' + region.zeme + ')</strong>';
+    html += '<strong><a href="degustace.html#region-' + region.id + '">' + region.nazev + '</a> (' + region.zeme + ')</strong>';
     html += vino.nazev + ' (' + vino.odruda + ') + ' + syr.nazev + '<br>';
     html += parovani.procFunguje;
     html += '</div>';

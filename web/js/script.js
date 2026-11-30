@@ -99,6 +99,23 @@ function chybaDat() {
   return '<li class="zprava">Data se nepodařilo načíst. Spusť web přes Live Server.</li>';
 }
 
+/* FOTKY KTERE MAME – kdyz pribude fotka v images/, staci ji pridat sem */
+let fotky = [
+  'artist-01', 'artist-02', 'artist-03', 'artist-04', 'artist-05', 'artist-06', 'artist-07', 'artist-08',
+  'artist-09', 'artist-10', 'artist-11', 'artist-12', 'artist-13', 'artist-14', 'artist-15', 'artist-16',
+  'artist-17', 'artist-18', 'artist-19', 'artist-20', 'artist-21', 'artist-22', 'artist-23', 'artist-24',
+  'artist-25', 'artist-26', 'artist-27', 'artist-28', 'artist-29', 'artist-30', 'artist-31', 'artist-32',
+  'artist-33', 'artist-50',
+  'event-01', 'event-15', 'event-23', 'event-51',
+  'region-morava', 'region-bourgogne', 'region-toscana', 'region-champagne',
+  'region-loire', 'region-piemonte', 'region-alsasko', 'region-rioja', 'region-la_mancha', 'region-veneto',
+  'stage-hlavni', 'stage-degustacni'
+];
+
+function maFotku(nazev) {
+  return fotky.includes(nazev);
+}
+
 /* HLEDANI PODLE ID */
 function najdi(seznam, id) {
   for (let i = 0; i < seznam.length; i++) {
@@ -238,6 +255,7 @@ function nastavSrdicka() {
 /* KARTA AKCE */
 function htmlAkce(data, akce, tlacitko) {
   let scena = najdi(data.sceny, akce.scenaId);
+  let odkazSceny = '<a href="sceny.html#' + scena.id + '">' + scena.nazev + '</a>';
   let html = '';
 
   if (akce.typ == 'koncert') {
@@ -253,22 +271,22 @@ function htmlAkce(data, akce, tlacitko) {
   let ucinkujici = [];
   for (let i = 0; i < akce.ucinkujiciIds.length; i++) {
     let u = najdi(data.ucinkujici, akce.ucinkujiciIds[i]);
-    ucinkujici.push(u.nazev + ' (' + u.zanr + ')');
+    ucinkujici.push('<a href="ucinkujici.html#' + u.id + '">' + u.nazev + '</a> (' + u.zanr + ')');
   }
 
   if (akce.typ == 'koncert') {
     html += '<span class="label label-red">Koncert</span>';
     html += '<h3>' + akce.nazev.replace('Koncert: ', '') + '</h3>';
-    html += '<p>' + scena.nazev + ' · ' + ucinkujici.join(', ') + '</p>';
+    html += '<p>' + odkazSceny + ' · ' + ucinkujici.join(', ') + '</p>';
   } else {
     let parovani = najdi(data.parovani, akce.parovaniId);
     let region = najdi(data.regiony, parovani.regionId);
     let vino = najdi(data.vina, parovani.vinoId);
     let syr = najdi(data.syry, parovani.syrId);
     html += '<span class="label label-gold">Degustace</span>';
-    html += '<h3>' + region.nazev + ' (' + region.zeme + ')</h3>';
+    html += '<h3><a href="degustace.html#region-' + region.id + '">' + region.nazev + '</a> (' + region.zeme + ')</h3>';
     html += '<p>' + vino.nazev + ' + ' + syr.nazev + '</p>';
-    html += '<p>' + scena.nazev + ' · hraje ' + ucinkujici.join(', ') + '</p>';
+    html += '<p>' + odkazSceny + ' · hraje ' + ucinkujici.join(', ') + '</p>';
   }
   html += '</div>';
 

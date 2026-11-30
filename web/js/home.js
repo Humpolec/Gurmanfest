@@ -152,7 +152,7 @@ function vypisRegiony(data) {
       if (data.syry[j].regionId == region.id) syr = data.syry[j].nazev;
     }
 
-    html += '<li><a href="program.html?hledat=' + region.nazev + '" class="tile ' + barvyRegionu[i] + '">';
+    html += '<li><a href="degustace.html#region-' + region.id + '" class="tile ' + barvyRegionu[i] + '">';
     html += '<img class="foto" src="images/region-' + region.id + '.jpg" alt="" onerror="this.remove()">';
     html += '<span class="tile-text"><strong>' + region.nazev + '</strong>';
     html += '<span>' + vino + ' + ' + syr + '</span></span>';
@@ -178,7 +178,7 @@ function vypisUcinkujici(data) {
     }
     let scena = najdi(data.sceny, koncert.scenaId);
 
-    html += '<li><a href="program.html?hledat=' + umelec.nazev + '" class="tile artist ' + barvyKapel[i] + '">';
+    html += '<li><a href="ucinkujici.html#' + umelec.id + '" class="tile artist ' + barvyKapel[i] + '">';
     html += '<img class="foto" src="images/' + umelec.id + '.jpg" alt="" onerror="this.remove()">';
     html += '<span class="tile-text"><strong>' + umelec.nazev + '</strong>';
     html += '<span>' + hezkyDen(koncert.den) + ' · ' + koncert.zacatek + ' · ' + scena.nazev + '</span>';
