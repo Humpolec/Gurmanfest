@@ -486,6 +486,48 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Převzato / upraveno:** Individuální přiřazení stránek nahrazeno společnou odpovědností všech čtyř členů podle uživatele. Po kontrole specifikace upřesněno povinné vyhledávání účinkujících, dostupnost detailů, obousměrná navigace a ověření všech čtyř scénářů. Historické záznamy a předchozí milníky zachovány.
 - **Ověření a limity:** Kontrola návaznosti zadání na projektovou specifikaci, předaný ZIP, aktualizované README a číslování existujících záznamů. Nejde o potvrzení dokončení implementace ani provedení nových funkčních testů. Tým musí výsledky ověřit, zaznamenat do `docs/testing.md` a následně do `docs/progress-04.md`.
 
+## AI-030 – Kontrola implementace a oprav čtvrtého milníku
+
+- **Období:** 30. 11.–1. 12. 2026
+- **Autor zadání:** Daniel Bartoníček
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** PR review, UX, kontrola zdrojového kódu a evidence rozhodnutí
+- **Prompty (doslovně):**
+  - „tady pull request od polearpa“
+  - „tady fix od polearp, zatím to vypadá dobře, jen nás napadlo odstranit to listování jako na porhubu u učínkujících, protože nikde jinde to není“
+- **Výstup AI:** Kontrola předaných verzí, identifikace připomínek k filtrům, kotvám, popiskům a obrazovým podkladům, doporučení odstranit stránkování a retrospektivní evidence DEC-039 až DEC-041 na základě kódu a týmové komunikace.
+- **Převzato / upraveno:** Připomínky k filtrům, kotvám a obrázkům byly předány autorovi implementace; opravená verze byla poskytnuta k další kontrole. Odstranění stránkování vychází z rozhodnutí týmu.
+- **Ověření a limity:** Kontrola commitů `1b21fd4`, `8cdb46d` a předaných souborů; nejde o potvrzení všech funkčních testů. Původní využití AI Polearpem při implementaci ani tvorbě obrazových podkladů není z dodaných materiálů doloženo. Autor musí případné použití AI, nástroje, prompty, převzaté výstupy a způsob ověření doplnit sám; tento záznam je nenahrazuje.
+
+## AI-031 – Odstranění stránkování a aktualizace dokumentace
+
+- **Datum:** 1. 12. 2026
+- **Autor zadání:** Daniel Bartoníček
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** implementace UX změny a dokumentace
+- **Prompt (doslovně):** „hele tak mi prosím odstraň to stránkování a potom mi prosím zkus domyslet decision a ai usage co tam klasicky nedal týpek....“
+- **Výstup AI:** Úprava čtyř souborů ve `web/`: odstranění stránkování, vykreslení všech filtrovaných účinkujících, odstranění ukládání čísla stránky, zjednodušení počitadla a odložené načítání fotografií v katalogu. Doplnění DEC-039 až DEC-042 a AI-030 až AI-031.
+- **Převzato / upraveno:** Zachována původní datová struktura, řazení, detail, filtry a jejich perzistence. Ostatní volání společné funkce `fotka()` mají původní chování.
+- **Ověření a limity:** `node --check` všech JavaScriptových souborů ve `web/js/`; izolovaný test vykreslovací logiky nad skutečným `web/data.json` se simulovanými prvky DOM a úložištěm ověřil 60 karet, atribut lazy loading, ignorování starého čísla stránky, hledání, prázdný výsledek, reset, filtr dne a ukládání hodnot. Nejde o test v reálném prohlížeči ani potvrzení přístupnosti a výkonu. Tým provede ruční regresní testy a doplní jejich výsledky do `docs/testing.md`.
+
+### AI-032 – Sjednocení typografie karet degustací
+
+- **Datum:** 1. 12. 2026
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** Vizuální konzistence webu
+- **Zadání:** Sjednotit font názvů degustací s kartami regionů: ozdobný font na fotografii, běžný font v textové části.
+- **Výstup AI:** Cílená úprava selektoru `.degustace-karta .event-text h3` ve `web/css/style.css` a doplnění DEC-043.
+- **Ověření a limity:** Kontrola existujících selektorů a dědičnosti fontu; vizuální ověření v prohlížeči zbývá.
+
+### AI-033 – Návrh a implementace festivalových vstupenek
+
+- **Datum:** 1. 12. 2026
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** UX/UI a implementace CSS
+- **Zadání:** Rozpracovat variantu vstupenky, zachovat všechny informace, původní oválné tlačítko se srdíčkem, levé zarovnání a výkusy mezi barevnými částmi; následně implementovat.
+- **Výstup AI:** Varianty vizuálního návrhu, úprava společné komponenty `.akce` ve `web/css/style.css`, změna pořadí data a času v `htmlAkce()` ve `web/js/script.js` a evidence DEC-044. Výkusy využívají CSS masky, nikoli obrázky.
+- **Ověření a limity:** Kontrola syntaxe všech JS souborů pomocí `node --check`; kontrola volání společné komponenty. Pokus o test v Chromium zablokovala politika prostředí (ERR_BLOCKED_BY_ADMINISTRATOR), proto není potvrzen vizuální výsledek ani regresní funkčnost v prohlížeči. Tým ověří v Live Serveru.
+
 ## 3. Souhrn dosavadní práce
 
 | Oblast | Dosavadní výsledek |
@@ -508,6 +550,7 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 | Dokumentace prototypu | Připraveny podklady pro `prototype/README.md` a `prototype/wireframe.md` |
 | Implementace funkčního prototypu (z evidence týmu) | Tým deklaruje HTML/CSS/JS stránky, dynamické načítání JSON, program, osobní program a doporučovač; formální výsledky testů se doplní |
 | Příprava čtvrtého milníku | Šest orientačních mockupů, společné týmové zadání a plán kontroly review-ready verze |
+| PR review a úprava katalogu | Kontrola předané implementace, odstranění stránkování a aktualizace evidence; ruční regresní testy zbývají |
 
 ## 4. Zhodnocení využití AI
 

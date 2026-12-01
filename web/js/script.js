@@ -102,10 +102,10 @@ function chybaDat() {
 /* FOTKA PODLE NAZVU KARTY
    fotka se jmenuje stejne jako karta, napr. "Mňága a Žďorp" -> images/mnaga-a-zdorp.jpg
    kdyz fotka chybi, zustane videt barevny prechod */
-function fotka(nazev) {
+function fotka(nazev, lazy = false) {
   let soubor = nazev.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   soubor = soubor.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  return '<img class="foto" src="images/' + soubor + '.jpg" alt="" onerror="this.remove()">';
+  return '<img class="foto" src="images/' + soubor + '.jpg" alt=""' + (lazy ? ' loading="lazy"' : '') + ' onerror="this.remove()">';
 }
 
 
@@ -310,8 +310,9 @@ function htmlAkce(data, akce, tlacitko) {
     html += '<li class="akce degustace">';
   }
 
-  html += '<div class="akce-cas"><strong><time datetime="' + akce.den + 'T' + akce.zacatek + '">' + akce.zacatek + '</time></strong>';
-  html += '<span>' + hezkyDen(akce.den) + '<br>do ' + akce.konec + '</span></div>';
+  html += '<div class="akce-cas"><span>' + hezkyDen(akce.den) + '</span>';
+  html += '<strong><time datetime="' + akce.den + 'T' + akce.zacatek + '">' + akce.zacatek + '</time></strong>';
+  html += '<span>do ' + akce.konec + '</span></div>';
   html += '<div class="akce-text">';
 
   let ucinkujici = [];

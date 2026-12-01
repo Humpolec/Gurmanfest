@@ -1,14 +1,11 @@
 /* UCINKUJICI */
 let data = null;
-let strana = 1;
-let naStranku = 6;
 
 let filtr = document.getElementById('filtr');
 let hledatJmeno = document.getElementById('hledat-jmeno');
 let filtrZanr = document.getElementById('filtr-zanr');
 let filtrDen = document.getElementById('filtr-den');
 let seznam = document.getElementById('ucinkujici-seznam');
-let strankovani = document.getElementById('strankovani');
 let pocet = document.getElementById('pocet');
 let detail = document.getElementById('detail');
 
@@ -33,7 +30,6 @@ nactiData().then(function (d) {
     hledatJmeno.value = '';
     filtrZanr.value = '';
     filtrDen.value = '';
-    strana = 1;
     if (parametry.get('hledat')) hledatJmeno.value = parametry.get('hledat');
     if (parametry.get('zanr')) nastavVyber(filtrZanr, parametry.get('zanr'));
     if (parametry.get('den')) nastavVyber(filtrDen, parametry.get('den'));
@@ -87,8 +83,7 @@ function ulozFiltr() {
   ulozStav(klicFiltru, {
     hledat: hledatJmeno.value,
     zanr: filtrZanr.value,
-    den: filtrDen.value,
-    strana: strana
+    den: filtrDen.value
   });
 }
 
@@ -97,14 +92,12 @@ function obnovFiltr() {
   if (typeof stav.hledat == 'string') hledatJmeno.value = stav.hledat;
   nastavVyber(filtrZanr, stav.zanr);
   nastavVyber(filtrDen, stav.den);
-  if (Number(stav.strana) > 0) strana = Number(stav.strana);
 }
 
 /* FILTR */
 let zrusit = document.getElementById('zrusit');
 
 function zmenaFiltru() {
-  strana = 1;
   vykresli();
 }
 
@@ -191,26 +184,21 @@ function vykresli() {
 
   zrusit.hidden = hledatJmeno.value == '' && filtrZanr.value == '' && filtrDen.value == '';
 
-  let pocetStran = Math.ceil(nalezeni.length / naStranku);
-  if (strana > pocetStran) strana = 1;
   ulozFiltr();
-  let od = (strana - 1) * naStranku;
-  let doKonce = Math.min(od + naStranku, nalezeni.length);
 
   if (nalezeni.length == 0) {
     seznam.innerHTML = '<li class="zprava">Nikoho jsme nenašli. Zkus jiné jméno nebo zruš filtr.</li>';
     pocet.textContent = 'Nalezeno: 0 účinkujících';
-    strankovani.innerHTML = '';
     return;
   }
 
   let html = '';
-  for (let i = od; i < doKonce; i++) {
+  for (let i = 0; i < nalezeni.length; i++) {
     let umelec = nalezeni[i];
     let cislo = data.ucinkujici.indexOf(umelec);
 
     html += '<li><a href="#' + umelec.id + '" class="tile artist ' + barvyKapel[cislo % 3] + '">';
-    html += fotka(umelec.nazev);
+    html += fotka(umelec.nazev, true);
     html += '<span class="tile-text"><strong>' + umelec.nazev + '</strong>';
     html += '<span>' + umelec.zanr + ' · ' + terminy(umelec) + '</span></span>';
     html += '<span class="sr-only">, zobrazit detail</span>';
@@ -218,60 +206,13 @@ function vykresli() {
   }
   seznam.innerHTML = html;
 
-  pocet.textContent = nalezeni.length + ' ' + slovoUcinkujici(nalezeni.length) + ' · zobrazeno ' + (od + 1) + '–' + doKonce;
-  vykresliStrankovani(pocetStran);
+  pocet.textContent = nalezeni.length + ' ' + slovoUcinkujici(nalezeni.length);
 }
 
 /* SKLONOVANI */
 function slovoUcinkujici(n) {
   if (n >= 1 && n <= 4) return 'účinkující';
   return 'účinkujících';
-}
-
-
-/* STRANKOVANI */
-function vykresliStrankovani(pocetStran) {
-  if (pocetStran <= 1) {
-    strankovani.innerHTML = '';
-    return;
-  }
-
-  let html = '';
-  if (strana > 1) {
-    html += '<button type="button" data-strana="' + (strana - 1) + '">← Předchozí</button>';
-  }
-
-  let teckyPred = false;
-  let teckyPo = false;
-  for (let i = 1; i <= pocetStran; i++) {
-    if (i == 1 || i == pocetStran || Math.abs(i - strana) <= 2) {
-      if (i == strana) {
-        html += '<button type="button" data-strana="' + i + '" aria-current="page" aria-label="Strana ' + i + ', aktuální">' + i + '</button>';
-      } else {
-        html += '<button type="button" data-strana="' + i + '" aria-label="Strana ' + i + '">' + i + '</button>';
-      }
-    } else if (i < strana && !teckyPred) {
-      html += '<span aria-hidden="true">…</span>';
-      teckyPred = true;
-    } else if (i > strana && !teckyPo) {
-      html += '<span aria-hidden="true">…</span>';
-      teckyPo = true;
-    }
-  }
-
-  if (strana < pocetStran) {
-    html += '<button type="button" data-strana="' + (strana + 1) + '">Další →</button>';
-  }
-  strankovani.innerHTML = html;
-
-  let tlacitka = strankovani.querySelectorAll('button');
-  for (let i = 0; i < tlacitka.length; i++) {
-    tlacitka[i].onclick = function () {
-      strana = Number(this.dataset.strana);
-      vykresli();
-      document.getElementById('seznam-nadpis').scrollIntoView();
-    };
-  }
 }
 
 
