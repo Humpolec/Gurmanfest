@@ -118,10 +118,10 @@ Dokončit tři obsahové stránky tak, aby jiný tým mohl nezávisle projít we
 
 | Úkol | Navržené soubory | Odpovědnost | Stav |
 |---|---|---|---|
-| Účinkující | `ucinkujici.html`, `js/ucinkujici.js` | Celý tým | K realizaci |
-| Degustace a regiony | `degustace.html`, `js/degustace.js` | Celý tým | K realizaci |
-| Scény | `sceny.html`, `js/sceny.js` | Celý tým | K realizaci |
-| Integrace, testování a dokumentace | společné soubory, `../docs/` | Celý tým | K realizaci |
+| Účinkující | `ucinkujici.html`, `js/ucinkujici.js` | Celý tým | Implementováno |
+| Degustace a regiony | `degustace.html`, `js/degustace.js` | Celý tým | Implementováno |
+| Scény | `sceny.html`, `js/sceny.js` | Celý tým | Implementováno |
+| Integrace, testování a dokumentace | společné soubory, `../docs/` | Celý tým | TEST-011–015 OK; TEST-016 92/92 OK; merge zbývá |
 
 ### Vizuální návrhy
 
@@ -135,54 +135,58 @@ Návrhy jsou orientační, vycházejí ze současného HTML/CSS, dostupných obr
 
 ### 12.1 Účinkující
 
-- [ ] Vytvořit stránku se všemi 60 účinkujícími z `data.ucinkujici`.
-- [ ] Použít styl dlaždic z homepage (`.tile`, `.artist`, `.tile-text`, `.tiles-3`).
-- [ ] Doplnit reprezentativní obrázek každého účinkujícího (`images/artist-XX.jpg` dle ID; využít již existující 3 obrázky).
-- [ ] Uvést jméno, žánr, den, čas a scénu podle vazby `program[].ucinkujiciIds` a `scenaId`; zobrazit všechny relevantní termíny, pokud jich je více.
-- [ ] Umožnit přechod na odpovídající událost nebo vyfiltrovaný program; ověřit cílový odkaz.
-- [ ] Implementovat vyhledávání podle jména (scénář 2 ve specifikaci); filtry podle žánru a dne a stránkování jsou volitelné, všechny položky musí zůstat dostupné.
-- [ ] Zpřístupnit základní informace o interpretovi v detailu (např. rozbalovací karta, samostatný detail nebo jiná přístupná forma); nepřidávat neověřené biografické údaje.
+- [x] Vytvořit stránku se všemi 60 účinkujícími z `data.ucinkujici`.
+- [x] Použít styl dlaždic z homepage (`.tile`, `.artist`, `.tile-text`, `.tiles-3`).
+- [x] Doplnit reprezentativní obrázek každého účinkujícího (soubor podle normalizovaného názvu interpreta).
+- [x] Uvést jméno, žánr, den, čas a scénu podle vazby `program[].ucinkujiciIds` a `scenaId`; zobrazit všechny relevantní termíny, pokud jich je více.
+- [x] Umožnit přechod na odpovídající událost nebo vyfiltrovaný program; ověřit cílový odkaz.
+- [x] Implementovat vyhledávání podle jména (scénář 2 ve specifikaci); filtry podle žánru a dne; všechny výsledky bez stránkování.
+- [x] Zpřístupnit základní informace o interpretovi v detailu (např. rozbalovací karta, samostatný detail nebo jiná přístupná forma); nepřidávat neověřené biografické údaje.
 
 ### 12.2 Degustace a regiony (jedna stránka)
 
-- [ ] Vytvořit dvě logicky propojené sekce s navigací mezi nimi: regiony a degustace.
-- [ ] Zobrazit všech 10 regionů z `data.regiony`, jejich zemi, charakteristiku, víno, sýr a důvod párování.
-- [ ] Zobrazit všech 30 degustačních událostí z `data.program` podle typu `degustace_s_zivou_hudbou`; uvést region, datum, začátek/konec, scénu a hudební doprovod.
-- [ ] Propojit `parovaniId`, `regionId`, `vinoId`, `syrId` a `ucinkujiciIds`; neopakovat datový obsah ručně v HTML.
-- [ ] Použít regionální karty z homepage (`.tile`, `.tiles-4`) a navazující informační bloky; degustace vizuálně sladit s kartami programu.
-- [ ] Doplnit obrázky všech 10 regionů (`region-<id>.jpg`) a reprezentativní obrázky degustací. U opakovaného párování lze použít stejný obrázek, např. `par-01.jpg`, s jasnou vazbou na ID a zachováním existujících `event-XX.jpg`.
-- [ ] Umožnit přechod z regionu na související degustace a z degustace do programu. Zpřístupnit detail regionu a degustace podle scénáře 1 (forma detailu je na týmu). Doporučené filtry: region a den.
-- [ ] Nezaměnit opakované degustace stejného regionu za jednu událost: rozhoduje ID události.
+- [x] Vytvořit dvě logicky propojené sekce s navigací mezi nimi: regiony a degustace.
+- [x] Zobrazit všech 10 regionů z `data.regiony`, jejich zemi, charakteristiku, víno, sýr a důvod párování.
+- [x] Zobrazit všech 30 degustačních událostí z `data.program` podle typu `degustace_s_zivou_hudbou`; uvést region, datum, začátek/konec, scénu a hudební doprovod.
+- [x] Propojit `parovaniId`, `regionId`, `vinoId`, `syrId` a `ucinkujiciIds`; neopakovat datový obsah ručně v HTML.
+- [x] Použít regionální karty z homepage (`.tile`, `.tiles-4`) a navazující informační bloky; degustace vizuálně sladit s kartami programu.
+- [x] Doplnit obrázky všech 10 regionů (soubor podle názvu regionu) a reprezentativní obrázky degustací. U opakovaného párování lze použít stejný obrázek, např. `par-01.jpg`, s jasnou vazbou na ID a zachováním existujících `event-XX.jpg`.
+- [x] Umožnit přechod z regionu na související degustace a z degustace do programu. Zpřístupnit detail regionu a degustace podle scénáře 1 (forma detailu je na týmu). Doporučené filtry: region a den.
+- [x] Nezaměnit opakované degustace stejného regionu za jednu událost: rozhoduje ID události.
 
 ### 12.3 Scény
 
-- [ ] Zobrazit obě scény z `data.sceny` (Hlavní hudební scéna a Degustační scéna).
-- [ ] Doplnit reprezentativní obrázky `stage-hlavni.jpg` a `stage-degustacni.jpg` (navržené názvy).
-- [ ] Uvést název, popis a umístění podle JSON; případný počet událostí vypočítat z `data.program`.
-- [ ] Použít větší prezentační bloky: desktop obrázek vedle textu, mobil obrázek nad textem.
-- [ ] Doplnit funkční odkaz na program příslušné scény. Areál je fiktivní, nevydávat vizualizace za reálné fotografie.
+- [x] Zobrazit obě scény z `data.sceny` (Hlavní hudební scéna a Degustační scéna).
+- [x] Doplnit reprezentativní obrázky `hlavni-hudebni-scena.jpg` a `degustacni-scena.jpg`.
+- [x] Uvést název, popis a umístění podle JSON; případný počet událostí vypočítat z `data.program`.
+- [x] Použít větší prezentační bloky: desktop obrázek vedle textu, mobil obrázek nad textem.
+- [x] Doplnit funkční odkaz na program příslušné scény. Areál je fiktivní, nevydávat vizualizace za reálné fotografie.
 
 ### 12.4 Společná pravidla
 
-- [ ] Zachovat společné barvy, typografii, navigaci, patičku, tlačítka a mobilní menu z `index.html`; opakovaně využívat `css/style.css`.
-- [ ] Zachovat mobile-first přístup; žádné vodorovné přetékání ani nečitelné texty. Zkontrolovat minimálně šířky 320, 390, 768 a 1440 px.
+- [x] Zachovat společné barvy, typografii, navigaci, patičku, tlačítka a mobilní menu z `index.html`; opakovaně využívat `css/style.css`.
+- [x] Zachovat mobile-first přístup; žádné vodorovné přetékání ani nečitelné texty. Zkontrolovat minimálně šířky 320, 390, 768 a 1440 px.
 - [ ] Používat sémantické HTML, jeden hlavní nadpis, logickou hierarchii nadpisů, viditelný focus, ovládání klávesnicí, vhodné alt texty a kontrast odpovídající WCAG 2.0 AA.
-- [ ] Využívat `nactiData()` a existující sdílené funkce; změny společného JS/CSS koordinovat. Zachovat shodu `web/data.json` s kořenovým `data.json`.
+- [x] Využívat `nactiData()` a existující sdílené funkce; změny společného JS/CSS koordinovat. Zachovat shodu `web/data.json` s kořenovým `data.json`.
 - [ ] Obrázky ukládat lokálně do `images/`, optimalizovat velikost, používat konzistentní poměry stran a ořez. Existující obrázky znovu nevytvářet bez důvodu. Každá položka musí mít reprezentativní obrazový podklad a bezpečný fallback při chybě načtení.
 - [ ] Evidovat zdroj, autora a licenci externích obrázků; u AI uvést nástroj, prompt, úpravy a ověření v `../docs/ai-usage.md`. AI ilustrace konkrétních interpretů nesmí být vydávány za jejich autentické fotografie. Nejasná licence není oprávnění k použití.
-- [ ] Aktualizovat navigaci na všech aktivních stránkách, odkazy z homepage a aktivní označení stránky; zajistit také zpětné odkazy z programu na účinkující, regiony/degustace a scény a z doporučovače na regionální produkty podle oddílu 4.4 specifikace. Ověřit a případně doplnit podporu parametrů URL či kotev v cílových stránkách; odstranit „brzy“ až po dokončení. Zachovat `prototype/`.
-- [ ] Nezavádět backend ani build proces; neměnit klíče localStorage nebo funkce osobního programu bez koordinace.
+- [x] Aktualizovat navigaci na všech aktivních stránkách, odkazy z homepage a aktivní označení stránky; zajistit také zpětné odkazy z programu na účinkující, regiony/degustace a scény a z doporučovače na regionální produkty podle oddílu 4.4 specifikace. Ověřit a případně doplnit podporu parametrů URL či kotev v cílových stránkách; odstranit „brzy“ až po dokončení. Zachovat `prototype/`.
+- [x] Nezavádět backend ani build proces; neměnit klíče localStorage nebo funkce osobního programu bez koordinace.
 
 ### 12.5 Kontrola před předáním
 
 - [ ] Každá nová stránka funguje přes Live Server, nevykazuje chyby v konzoli, chybějící data nebo rozbité odkazy.
-- [ ] Ověřit počty a vazby zobrazených položek proti JSON, funkčnost navigace, filtrů a nulové výsledky, pokud jsou filtry implementovány.
+- [x] Ověřit počty a vazby zobrazených položek proti JSON, funkčnost navigace, filtrů a nulové výsledky, pokud jsou filtry implementovány.
 - [ ] Ověřit mobil i desktop, klávesnici, kontrast, obrázky a případné dlouhé názvy.
-- [ ] Ověřit všechny čtyři klíčové scénáře ze specifikace: vyhledání degustace podle regionu (např. Burgundsko), vyhledání interpreta (např. Wohnout), osobní program a doporučovač. Minimum zadání jsou dva scénáře. Ověřit také synchronizaci srdíček, uložené preference, stav po F5 a filtrování programu.
-- [ ] Aktualizovat `../docs/testing.md` s jednoznačnými, dosud nepoužitými ID testů; nové ID přidělit až po kontrole existujících záznamů.
-- [ ] Zapsat rozhodnutí do `../docs/decisions.md`, AI do `../docs/ai-usage.md`; doložit zdroje obrázků a skutečné ověření výstupů.
+- [x] Ověřit všechny čtyři klíčové scénáře ze specifikace: vyhledání degustace podle regionu (např. Burgundsko), vyhledání interpreta (např. Wohnout), osobní program a doporučovač. Minimum zadání jsou dva scénáře. Ověřit také synchronizaci srdíček, uložené preference, stav po F5 a filtrování programu.
+- [x] Aktualizovat `../docs/testing.md` s jednoznačnými, dosud nepoužitými ID testů; nové ID přidělit až po kontrole existujících záznamů.
+- [x] Zapsat rozhodnutí a AI evidenci.
+- [x] Dokončit regresní ověření TEST-016 (92/92 OK, UX-007 a UX-008 uzavřeny).
+- [ ] Doložit zdroje obrázků.
 - [ ] Každý autor vytvoří PR do `develop`, popíše změny, provedené testy a zbývající nedostatky; jiný člen jej zkontroluje.
 - [ ] Po integraci znovu otestovat celý web; připravit aktualizovaný offline export a ověřit spuštění dvojklikem, pokud je požadován. Vývojovou verzi nadále testovat přes HTTP.
+
+**Stav k 1. 12. 2026:** TEST-011–015 prošly podle týmového protokolu. TEST-016 uzavřen 92/92 OK po opravě UX-008; UX-007 i UX-008 ověřeny. Kontrast posouzen vizuálně, úplné měření WCAG zbývá. Nezaškrtnuté kontroly nejsou prohlášeny za dokončené.
 
 ### 12.6 Odevzdání cvičení 5
 

@@ -281,8 +281,68 @@
 - **Důvod:** Naplnit uživatelské scénáře specifikace a předejít nefunkčním odkazům a duplicitám.
 - **Dopad:** Ověřit podporu parametrů URL a kotev, všechny čtyři scénáře, mobilní i desktopové zobrazení, přístupnost a regresní chování filtrů, oblíbených a localStorage. Nová ID testů přidělit až po kontrole `docs/testing.md`. Skutečné výsledky a známé nedostatky zaznamenat do `docs/progress-04.md`; pro cross review předat `web/` s `project-specification.md`. Offline export aktualizovat a ověřit, pokud je požadován.
 
+## Doplnění evidence implementace a PR review – 1. 12. 2026
+
+### DEC-039 – Dokončení obsahových stránek a propojení katalogů
+- **Datum evidence:** 1. 12. 2026
+- **Původ:** Commity `1b21fd4` a `8cdb46d` (Polearp); návaznost na DEC-036 až DEC-038.
+- **Stav:** Implementováno; interní ověření TEST-011–016 dokončeno, merge nepotvrzen.
+- **Rozhodnutí / realizace:** Nahradit rozpracované sekce samostatnými stránkami `ucinkujici.html`, `degustace.html` a `sceny.html`. Obsah generovat z JSON pomocí společných funkcí; nabídnout hledání podle jména, filtry účinkujících podle žánru a dne, filtry degustací podle regionu a dne, detaily účinkujících a regionů a odkazy mezi programem a katalogy. Scény zobrazují údaje a odkaz na příslušný filtrovaný program.
+- **Důvod:** Umožnit přístup k festivalovému obsahu z více vstupních bodů a realizovat plán čtvrtého milníku.
+- **Dopad:** Aktualizace navigace, karet a sdílených funkcí. Ověřit všechny datové vazby, odkazy, detaily a oblíbené události.
+
+### DEC-040 – Sjednocení perzistence filtrů a obsluhy kotev
+- **Datum evidence:** 1. 12. 2026
+- **Původ:** Týmové PR review a commit `8cdb46d`.
+- **Stav:** Implementováno; ověřeno v TEST-016, krocích 6–8.
+- **Rozhodnutí:** Uchovávat hledaný text, žánr a den účinkujících pod klíčem `gurmanfest-filtr-ucinkujici` a region a den degustací pod `gurmanfest-filtr-degustace`. Parametry URL mají při příchodu přednost před uloženým výběrem. Pro detaily účinkujících a regionů použít společnou obsluhu kotev, která nejdříve aktualizuje obsah a následně provede posun na cíl; reagovat i na historii prohlížeče.
+- **Důvod:** Reakce na připomínky k chybějícímu ukládání filtrů a občas nefunkčním kotvám; sjednocení s dřívějším řešením DEC-032.
+- **Dopad:** Ověřit F5, reset, přechody mezi stránkami, přímé odkazy a tlačítka Zpět/Vpřed. Ojedinělé zaseknutí mobilního zoomu nebylo potvrzeno jako chyba webu.
+
+### DEC-041 – Ilustrační obrazové podklady a transparentní popisky
+- **Datum evidence:** 1. 12. 2026
+- **Stav:** Obrazové soubory a upravené popisky jsou v předané verzi; původ a licence jednotlivých podkladů zatím nepotvrzeny.
+- **Rozhodnutí / realizace:** Používat obrazové podklady přiřazené podle normalizovaného názvu karty, při chybějícím obrázku ponechat barevné pozadí. V katalogu účinkujících jasně uvést, že nejde o autentické fotografie uvedených interpretů. V PR review bylo požadováno omezení duplicit a odstranění zavádějících popisků.
+- **Důvod:** Vizuální rozlišení položek a transparentnost fiktivního projektu; návaznost na DEC-037.
+- **Dopad:** Autor podkladů musí doložit jejich původ, případné využití AI a licenční podmínky; samotná existence souborů není dokladem jejich původu.
+
+### DEC-042 – Odstranění stránkování katalogu účinkujících
+- **Datum:** 1. 12. 2026
+- **Stav:** Implementováno; ověřeno izolovaným JS testem a TEST-011 a TEST-016, krokem 6.
+- **Rozhodnutí:** Zobrazit všechny výsledky odpovídající filtrům v jednom seznamu namísto šesti položek na stránku. Odstranit navigaci stránkování, její CSS a stav čísla stránky z localStorage; starý údaj při obnově ignorovat. Zachovat řazení, vyhledávání, filtry, počet výsledků a detaily. Obrázkům v katalogu přidat `loading="lazy"` prostřednictvím volitelného parametru společné funkce `fotka()`.
+- **Důvod:** Sjednotit chování katalogu s ostatními stránkami a omezit zbytečné klikání; vyhledávání a filtry již umožňují zúžit výsledky.
+- **Dopad:** Změny v `web/ucinkujici.html`, `web/js/ucinkujici.js`, `web/js/script.js` a `web/css/style.css`. Ověřit mobilní rozložení, výkon, detaily a zachování filtrů v prohlížeči. Datový soubor ani prototyp se nemění.
+
+### DEC-043 – Sjednocení typografie karet degustací
+- **Datum:** 1. 12. 2026
+- **Stav:** Implementováno a ověřeno v TEST-016, kroku 9.
+- **Rozhodnutí:** Zachovat Playfair Display na fotografii a použít Source Sans 3 s tučným řezem pro název degustace v textové části karty.
+- **Důvod:** Sjednocení vizuální hierarchie se sekcí regionů a lepší čitelnost.
+- **Dopad:** Pouze cílená úprava CSS karet degustací; ostatní nadpisy a funkce beze změny.
+
+### DEC-044 – Programové karty ve stylu festivalové vstupenky
+- **Datum:** 1. 12. 2026
+- **Stav:** Implementováno a ověřeno v TEST-016, krocích 1–5, po opravě DEC-046.
+- **Rozhodnutí:** Použít společný vzhled vstupenky pro programové karty: vínový časový ústřižek koncertů, zlatý ústřižek degustací, perforaci a skutečně průhledné kruhové výkusy nahoře a dole na rozhraní. Obsah zarovnat vlevo, zachovat typografii, oválná tlačítka a všechny údaje i odkazy. Na úzkém mobilu zmenšit šířku ústřižku.
+- **Důvod:** Nahradit generický vzhled karet tematickým vizuálem odpovídajícím festivalu; tým vybral motiv vstupenky z variant návrhu.
+- **Dopad:** Společné CSS a změna pořadí data a času v `htmlAkce()`; Program, Můj program, doporučovač a detaily účinkujících a regionů používají stejnou komponentu. Logika filtrů, localStorage a tlačítek se nemění. Ověřit zalamování, výkusy, kontrast, fokus a funkce na mobilu a desktopu.
+
+### DEC-045 – Upřesnění názvu společné žánrové kategorie (UX-007)
+- **Datum:** 1. 12. 2026
+- **Stav:** Implementováno a ověřeno v TEST-016, kroku 10.
+- **Rozhodnutí:** Přejmenovat „Jazz, soul a blues“ na „Jazz, soul, blues a R&B“ ve společném modulu `web/js/zanry.js`.
+- **Důvod:** TEST-011 odhalil matoucí název kategorie zahrnující také R&B.
+- **Dopad:** Program, Účinkující a Doporučovač přebírají stejný název. ID `jazz`, mapování, data a uložené preference se nemění.
+
+### DEC-046 – Oprava ohraničení festivalových vstupenek (UX-008)
+- **Datum:** 1. 12. 2026
+- **Stav:** Implementováno a ověřeno v TEST-016, krocích 3 a 4.
+- **Rozhodnutí:** Upravit CSS maskování výkusů v `web/css/style.css` tak, aby obě masky pokrývaly celou kartu.
+- **Důvod:** V doporučovači chyběl spodní okraj u koncertů Sofian Medjmedj a Sto zvířat; pravděpodobnou příčinou bylo maskování při určitých rozměrech.
+- **Dopad:** Zachování průhledných výkusů, perforace a funkcionality bez zásahu do JavaScriptu. Tester potvrdil opravu i responzivitu.
+
 ## Pravidla další evidence
 
-Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-039`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
+Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-047`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
 
 **Související soubory:** `project-specification.md`, `data.json`, `README.md`.

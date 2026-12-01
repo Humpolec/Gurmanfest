@@ -17,10 +17,19 @@ nactiData().then(function (d) {
   naplnFiltry();
   obnovFiltr();
 
-  let hledat = new URLSearchParams(location.search).get('hledat');
-  if (hledat) {
-    filtrHledat.value = hledat;
+  /* PARAMETRY Z ODKAZU */
+  let parametry = new URLSearchParams(location.search);
+  if (parametry.get('hledat') || parametry.get('scena') || parametry.get('den')) {
+    filtrDen.value = '';
+    filtrScena.value = '';
+    filtrZanr.value = '';
+    filtrHledat.value = '';
+    if (parametry.get('hledat')) filtrHledat.value = parametry.get('hledat');
+    if (parametry.get('scena')) filtrScena.value = parametry.get('scena');
+    if (parametry.get('den')) filtrDen.value = parametry.get('den');
     ulozFiltr();
+    /* parametr z adresy uz nepotrebujeme, dal plati ulozeny filtr */
+    history.replaceState(null, '', location.pathname + location.hash);
   }
 
   aktualizujMoznosti();

@@ -99,6 +99,69 @@ function chybaDat() {
   return '<li class="zprava">Data se nepodařilo načíst. Spusť web přes Live Server.</li>';
 }
 
+/* FOTKA PODLE NAZVU KARTY
+   fotka se jmenuje stejne jako karta, napr. "Mňága a Žďorp" -> images/mnaga-a-zdorp.jpg
+   kdyz fotka chybi, zustane videt barevny prechod */
+function fotka(nazev, lazy = false) {
+  let soubor = nazev.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  soubor = soubor.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return '<img class="foto" src="images/' + soubor + '.jpg" alt=""' + (lazy ? ' loading="lazy"' : '') + ' onerror="this.remove()">';
+}
+
+
+/* KOTVY NA STRANCE (ucinkujici, degustace)
+   stranka se nejdriv prekresli (detail) a az potom se na misto doskroluje */
+function nastavKotvy(ukaz) {
+  document.addEventListener('click', function (e) {
+    let odkaz = e.target.closest('a[href^="#"]');
+    if (odkaz == null || odkaz.classList.contains('skip-link')) return;
+    e.preventDefault();
+    let kotva = odkaz.getAttribute('href');
+    if (location.hash != kotva) {
+      history.pushState(null, '', kotva);
+    }
+    ukaz();
+  });
+  window.addEventListener('popstate', ukaz);
+}
+
+function skocNaKotvu() {
+  if (location.hash == '') return;
+  let cil = document.getElementById(location.hash.replace('#', ''));
+  if (cil) {
+    cil.scrollIntoView();
+  }
+}
+
+
+/* ULOZENI FILTRU */
+function ulozStav(klic, stav) {
+  try {
+    localStorage.setItem(klic, JSON.stringify(stav));
+  } catch (e) {
+    /* ukladani muze byt vypnute */
+  }
+}
+
+function nactiStav(klic) {
+  try {
+    let stav = JSON.parse(localStorage.getItem(klic));
+    if (stav != null && typeof stav == 'object') return stav;
+  } catch (e) {
+    /* poskozeny zaznam */
+  }
+  return {};
+}
+
+/* nastavi select jen na hodnotu, ktera v nem opravdu je */
+function nastavVyber(select, hodnota) {
+  for (let i = 0; i < select.options.length; i++) {
+    if (select.options[i].value == hodnota) {
+      select.value = hodnota;
+    }
+  }
+}
+
 /* HLEDANI PODLE ID */
 function najdi(seznam, id) {
   for (let i = 0; i < seznam.length; i++) {
@@ -238,6 +301,7 @@ function nastavSrdicka() {
 /* KARTA AKCE */
 function htmlAkce(data, akce, tlacitko) {
   let scena = najdi(data.sceny, akce.scenaId);
+  let odkazSceny = '<a href="sceny.html#' + scena.id + '">' + scena.nazev + '</a>';
   let html = '';
 
   if (akce.typ == 'koncert') {
@@ -246,29 +310,30 @@ function htmlAkce(data, akce, tlacitko) {
     html += '<li class="akce degustace">';
   }
 
-  html += '<div class="akce-cas"><strong><time datetime="' + akce.den + 'T' + akce.zacatek + '">' + akce.zacatek + '</time></strong>';
-  html += '<span>' + hezkyDen(akce.den) + '<br>do ' + akce.konec + '</span></div>';
+  html += '<div class="akce-cas"><span>' + hezkyDen(akce.den) + '</span>';
+  html += '<strong><time datetime="' + akce.den + 'T' + akce.zacatek + '">' + akce.zacatek + '</time></strong>';
+  html += '<span>do ' + akce.konec + '</span></div>';
   html += '<div class="akce-text">';
 
   let ucinkujici = [];
   for (let i = 0; i < akce.ucinkujiciIds.length; i++) {
     let u = najdi(data.ucinkujici, akce.ucinkujiciIds[i]);
-    ucinkujici.push(u.nazev + ' (' + u.zanr + ')');
+    ucinkujici.push('<a href="ucinkujici.html#' + u.id + '">' + u.nazev + '</a> (' + u.zanr + ')');
   }
 
   if (akce.typ == 'koncert') {
     html += '<span class="label label-red">Koncert</span>';
     html += '<h3>' + akce.nazev.replace('Koncert: ', '') + '</h3>';
-    html += '<p>' + scena.nazev + ' · ' + ucinkujici.join(', ') + '</p>';
+    html += '<p>' + odkazSceny + ' · ' + ucinkujici.join(', ') + '</p>';
   } else {
     let parovani = najdi(data.parovani, akce.parovaniId);
     let region = najdi(data.regiony, parovani.regionId);
     let vino = najdi(data.vina, parovani.vinoId);
     let syr = najdi(data.syry, parovani.syrId);
     html += '<span class="label label-gold">Degustace</span>';
-    html += '<h3>' + region.nazev + ' (' + region.zeme + ')</h3>';
+    html += '<h3><a href="degustace.html#region-' + region.id + '">' + region.nazev + '</a> (' + region.zeme + ')</h3>';
     html += '<p>' + vino.nazev + ' + ' + syr.nazev + '</p>';
-    html += '<p>' + scena.nazev + ' · hraje ' + ucinkujici.join(', ') + '</p>';
+    html += '<p>' + odkazSceny + ' · hraje ' + ucinkujici.join(', ') + '</p>';
   }
   html += '</div>';
 

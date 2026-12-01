@@ -486,6 +486,87 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Převzato / upraveno:** Individuální přiřazení stránek nahrazeno společnou odpovědností všech čtyř členů podle uživatele. Po kontrole specifikace upřesněno povinné vyhledávání účinkujících, dostupnost detailů, obousměrná navigace a ověření všech čtyř scénářů. Historické záznamy a předchozí milníky zachovány.
 - **Ověření a limity:** Kontrola návaznosti zadání na projektovou specifikaci, předaný ZIP, aktualizované README a číslování existujících záznamů. Nejde o potvrzení dokončení implementace ani provedení nových funkčních testů. Tým musí výsledky ověřit, zaznamenat do `docs/testing.md` a následně do `docs/progress-04.md`.
 
+## AI-030 – Kontrola implementace a oprav čtvrtého milníku
+
+- **Období:** 30. 11.–1. 12. 2026
+- **Autor zadání:** Daniel Bartoníček
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** PR review, UX, kontrola zdrojového kódu a evidence rozhodnutí
+- **Prompty (doslovně):**
+  - „tady pull request od polearpa“
+  - „tady fix od polearp, zatím to vypadá dobře, jen nás napadlo odstranit to listování jako na porhubu u učínkujících, protože nikde jinde to není“
+- **Výstup AI:** Kontrola předaných verzí, identifikace připomínek k filtrům, kotvám, popiskům a obrazovým podkladům, doporučení odstranit stránkování a retrospektivní evidence DEC-039 až DEC-041 na základě kódu a týmové komunikace.
+- **Převzato / upraveno:** Připomínky k filtrům, kotvám a obrázkům byly předány autorovi implementace; opravená verze byla poskytnuta k další kontrole. Odstranění stránkování vychází z rozhodnutí týmu.
+- **Ověření a limity:** Kontrola commitů `1b21fd4`, `8cdb46d` a předaných souborů; nejde o potvrzení všech funkčních testů. Původní využití AI Polearpem při implementaci ani tvorbě obrazových podkladů není z dodaných materiálů doloženo. Autor musí případné použití AI, nástroje, prompty, převzaté výstupy a způsob ověření doplnit sám; tento záznam je nenahrazuje.
+
+## AI-031 – Odstranění stránkování a aktualizace dokumentace
+
+- **Datum:** 1. 12. 2026
+- **Autor zadání:** Daniel Bartoníček
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** implementace UX změny a dokumentace
+- **Prompt (doslovně):** „hele tak mi prosím odstraň to stránkování a potom mi prosím zkus domyslet decision a ai usage co tam klasicky nedal týpek....“
+- **Výstup AI:** Úprava čtyř souborů ve `web/`: odstranění stránkování, vykreslení všech filtrovaných účinkujících, odstranění ukládání čísla stránky, zjednodušení počitadla a odložené načítání fotografií v katalogu. Doplnění DEC-039 až DEC-042 a AI-030 až AI-031.
+- **Převzato / upraveno:** Zachována původní datová struktura, řazení, detail, filtry a jejich perzistence. Ostatní volání společné funkce `fotka()` mají původní chování.
+- **Ověření a limity:** `node --check` všech JavaScriptových souborů ve `web/js/`; izolovaný test vykreslovací logiky nad skutečným `web/data.json` se simulovanými prvky DOM a úložištěm ověřil 60 karet, atribut lazy loading, ignorování starého čísla stránky, hledání, prázdný výsledek, reset, filtr dne a ukládání hodnot. Nejde o test v reálném prohlížeči ani potvrzení přístupnosti a výkonu. Tým provede ruční regresní testy a doplní jejich výsledky do `docs/testing.md`.
+
+### AI-032 – Sjednocení typografie karet degustací
+
+- **Datum:** 1. 12. 2026
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** Vizuální konzistence webu
+- **Zadání:** Sjednotit font názvů degustací s kartami regionů: ozdobný font na fotografii, běžný font v textové části.
+- **Výstup AI:** Cílená úprava selektoru `.degustace-karta .event-text h3` ve `web/css/style.css` a doplnění DEC-043.
+- **Ověření a limity:** Kontrola existujících selektorů a dědičnosti fontu; vizuální ověření v prohlížeči zbývá.
+
+### AI-033 – Návrh a implementace festivalových vstupenek
+
+- **Datum:** 1. 12. 2026
+- **Nástroj:** ChatGPT (OpenAI)
+- **Oblast:** UX/UI a implementace CSS
+- **Zadání:** Rozpracovat variantu vstupenky, zachovat všechny informace, původní oválné tlačítko se srdíčkem, levé zarovnání a výkusy mezi barevnými částmi; následně implementovat.
+- **Výstup AI:** Varianty vizuálního návrhu, úprava společné komponenty `.akce` ve `web/css/style.css`, změna pořadí data a času v `htmlAkce()` ve `web/js/script.js` a evidence DEC-044. Výkusy využívají CSS masky, nikoli obrázky.
+- **Ověření a limity:** Kontrola syntaxe všech JS souborů pomocí `node --check`; kontrola volání společné komponenty. Pokus o test v Chromium zablokovala politika prostředí (ERR_BLOCKED_BY_ADMINISTRATOR), proto není potvrzen vizuální výsledek ani regresní funkčnost v prohlížeči. Tým ověří v Live Serveru.
+
+### AI-034 – Konzolový audit, diagnostika lazy loadingu a kontrola logiky filtrů ve 4. milníku
+
+- **Datum:** 1. 12. 2026
+- **Autor:** Josef (testování a dokumentace)
+- **Nástroj:** Gemini (Google)
+- **Oblast:** Testování review-ready verze, diagnostika DOM a analýza JS logiky
+- **Zadání / účel:** Připravit testovací plán pro 4. milník podle README, vytvořit diagnostický JavaScriptový skript pro kontrolu struktury stránek v konzoli prohlížeče a ověřit chování načítání obrázků (`loading="lazy"`) a žánrového filtrování interpretů.
+- **Výstup AI:** Testovací checklist pro nové podstránky (`ucinkujici.html`, `degustace.html`, `sceny.html`), auditní skript pro konzoli DevTools (kontrola `scrollWidth`, počtu `<h1>`, načtení a `alt` atributů obrázků, přístupnosti tlačítek a dat z `data.json`), doplňkový skript pro kontrolu atributu `loading="lazy"` a vysvětlení mapování žánru *R&B* do kategorie *Jazz, soul a blues* v modulu `web/js/zanry.js`.
+- **Převzato / upraveno:** Převzaty diagnostické skripty pro konzoli prohlížeče a struktura testovacích kontrol; poznatek k žánrovému filtru byl zaevidován jako neblokující UX zjištění `UX-007`.
+- **Ověření a limity:** Oba skripty byly reálně spuštěny v konzoli prohlížeče (`F12`) nad projektem běžícím přes VS Code Live Server (ověřeno 60 položek programu, 60 účinkujících, 10 regionů, 2 scény, `0` rozbitých obrázků po odscrollování i `0` chybějících `alt` textů). Následně proběhl kompletní ruční průchod všemi 4 klíčovými scénáři, kontrola responzivity (`320–1440 px`) a ovládání klávesnicí.
+
+### AI-035 – Sestavení testovacího protokolu a dokumentace 4. milníku (`progress-04.md`)
+
+- **Datum:** 1. 12. 2026
+- **Autor:** Josef (testování a dokumentace)
+- **Nástroj:** Gemini (Google)
+- **Oblast:** Projektová a testovací dokumentace
+- **Zadání / účel:** Zpracovat výsledky testování review-ready verze do protokolu `docs/testing.md` (`TEST-011` až `TEST-015`) a vytvořit odevzdávací dokument `docs/progress-04.md` v souladu s požadavky zadání cvičení 5.
+- **Výstup AI:** Strukturovaný zápis sekce 11 do `docs/testing.md` a kompletní dokument `docs/progress-04.md` obsahující aktuální stav webu, známé nedostatky (včetně `UX-007` a ilustračního charakteru fotografií), přehled provedených testů i způsob ověření výstupů AI.
+- **Převzato / upraveno:** Převzata struktura obou dokumentů; veškeré závěry a stavy byly zapsány výhradně podle reálných výsledků ověřených v prohlížeči a skutečného stavu souborů v repozitáři.
+- **Ověření a limity:** Kontrola návaznosti ID testů (`TEST-011` až `TEST-015`) na předchozí záznamy v `docs/testing.md` a ověření shody s požadavky v oddílu 12.6 `web/README.md`.
+### AI-036 – Závěrečná revize dokumentace a oprava UX-007
+
+- **Datum:** 1. 12. 2026
+- **Autor:** Koordinátor projektu
+- **Nástroj:** ChatGPT (OpenAI)
+- **Prompt:** „tady zip, dodělej co je potřeba a pošli, pepa již doplnil AIusage“
+- **Účel:** Navázat na týmové testy, opravit název žánrového filtru a aktualizovat stav milníku.
+- **Výstup a převzetí:** Změna názvu ve sdíleném `zanry.js`, formátování `progress-04.md`, doplnění DEC-045, příprava TEST-016 a aktualizace obou README. Záznamy Josefa AI-034 a AI-035 zachovány.
+- **Ověření a limity:** Kontrola sdíleného modulu a zachování ID `jazz`, syntaxe JavaScriptu a shody datových souborů. Ruční výsledky TEST-016 nebyly předjímány; původ a licence jednotlivých obrázků zůstávají k doložení.
+
+### AI-037 – Závěrečný regresní test a oprava UX-008
+- **Datum a autor:** 1. 12. 2026, koordinátor projektu.
+- **Nástroj:** ChatGPT (OpenAI).
+- **Účel:** Navrhnout a průběžně evidovat TEST-016, konzultovat nalezenou vizuální chybu a aktualizovat dokumentaci.
+- **Prompty (výběr přesných uživatelských zadání):** „tak pojďme na finální test“; „tady máme něco co nesedí, koukej na to ohraničení těch lístků, dole to ohraničení není u sto zvířat a sofian medjmedj“ (se snímkem obrazovky); „TEST-016, krok 10: Všech 10 kontrol OK. Uzavři TEST-016 a připrav aktualizaci dokumentace čtvrtého milníku včetně oprav UX-007 a UX-008.“
+- **Výstup a převzetí:** Deset postupných testovacích kroků, návrh úpravy CSS masek, evidence UX-008 a DEC-046, výsledky TEST-016 a aktualizace obou README. Chybně formulovaný krok o kliknutí na termín interpreta byl nahrazen ověřením tlačítka „Zobrazit v programu“.
+- **Ověření:** Koordinátor ručně provedl a potvrdil všech 92 kontrol po opravě; AI sama prohlížečové testy neprovedla. Kontrast byl posouzen vizuálně. Příčina UX-008 je pravděpodobná, nikoli nezávisle prokázaná.
+
 ## 3. Souhrn dosavadní práce
 
 | Oblast | Dosavadní výsledek |
@@ -508,6 +589,7 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 | Dokumentace prototypu | Připraveny podklady pro `prototype/README.md` a `prototype/wireframe.md` |
 | Implementace funkčního prototypu (z evidence týmu) | Tým deklaruje HTML/CSS/JS stránky, dynamické načítání JSON, program, osobní program a doporučovač; formální výsledky testů se doplní |
 | Příprava čtvrtého milníku | Šest orientačních mockupů, společné týmové zadání a plán kontroly review-ready verze |
+| PR review a úprava katalogu | Kontrola předané implementace, odstranění stránkování a aktualizace evidence; ruční regresní test TEST-016 uzavřen 92/92 OK |
 
 ## 4. Zhodnocení využití AI
 
