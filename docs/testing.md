@@ -196,3 +196,34 @@ Scénáře `TEST-003` až `TEST-008` jsou **OK podle testování Josefa (Pepy)**
 | TEST-010 | Před 4. milníkem – doporučovač | **16/16 OK** | Ruční průchod koordinátora, 29. 11. 2026 |
 
 **Nově provedené kontroly: 29/29 OK.** Původní čísla TEST-001 až TEST-008 zůstávají beze změny. Redesign karet koncertů a degustací není součástí tohoto testování; je předán týmu jako samostatný návrhový úkol.
+
+## 11. Testování 4. milníku – Review-ready verze `web/` (1. 12. 2026)
+
+### 11.1 Prostředí, rozsah a metoda ověření
+* **Testovaná verze:** Složka `web/` (review-ready verze připravená pro cvičení 5 a nezávislý cross-review) spuštěná přes lokální HTTP server (VS Code Live Server, `http://127.0.0.1:5500/web/index.html`).
+* **Metoda:** Konzolový audit DOM, obrázků a datové vrstvy (`F12`), kontrola načítání s atributem `loading="lazy"`, emulace mobilních a desktopových šířek (`320`, `390`, `768`, `1440 px`), ovládání klávesnicí a manuální průchod všemi 4 klíčovými uživatelskými scénáři.
+* **Tester:** Josef.
+
+### 11.2 Přehled testovacích případů 4. milníku
+
+| ID | Oblast / Scénář | Ověřované chování a kontrolované soubory | Výsledek |
+| :--- | :--- | :--- | :--- |
+| **TEST-011** | Stránka Účinkující (`ucinkujici.html`) – Scénář 2 | Zobrazení všech 60 interpretů z `data.json`, ověření všech 60 slugových obrázků (včetně `loading="lazy"` po odscrollování), fulltextové vyhledávání podle jména (např. *Wohnout*) i prázdný stav, zobrazení detailu interpreta a přechod na událost v programu. Zjištěn neblokující UX poznatek `UX-007` (zařazení *R&B* pod filtr *Jazz, soul a blues*). | **OK** *(s poznámkou UX-007)* |
+| **TEST-012** | Stránka Degustace a regiony (`degustace.html`) – Scénář 1 | Přepínání mezi sekcemi regionů (10 položek) a degustací (30 položek `degustace_s_zivou_hudbou`), rozlišení opakovaných degustací stejného regionu podle ID (např. *Údolí Loiry* 12:00 vs. 21:00), zobrazení detailu (víno, sýr, důvod párování) a přechod do programu. | **OK** |
+| **TEST-013** | Stránka Scény (`sceny.html`) | Zobrazení obou scén (*Hlavní hudební scéna*, *Degustační scéna*) s popisem, umístěním, obrázky (`hlavni-hudebni-scena.jpg`, `degustacni-scena.jpg`), vypočteným počtem událostí z `data.program` a funkčním odkazem na vyfiltrovaný program scény. | **OK** |
+| **TEST-014** | Navigace, zpětné odkazy a synchronizace oblíbených (Scénáře 3 a 4) | Odstranění zástupné stránky `pripravujeme.html` a odkazů „BRZY“, aktivní stav položky menu na všech 7 stránkách (včetně `index.html#info`), zpětné odkazy z `program.html` a `doporucovac.html` na detaily účinkujících/regionů/scén, živý doporučovač, synchronizace srdíček a počítadla v `localStorage` po `F5`. | **OK** |
+| **TEST-015** | Responzivita (`320–1440 px`), přístupnost a integrita dat | Kontrola bez vodorovného přetékání na šířkách `320`, `390`, `725`, `768` a `1440 px`, rozložení scén (mobil obrázek nad textem, desktop obrázek vedle textu), ovládání klávesnicí (`Tab`, `Enter`/`Mezerník`), viditelný `:focus`, `1` prvek `<h1>` na stránku, `0` rozbitých obrázků, `0` prvků bez `alt` či popisku a shoda `web/data.json` s kořenovým `data.json` (57 384 B). | **OK** |
+
+### 11.3 Výstup diagnostického auditu z konzole prohlížeče (`F12`)
+```text
+Stránka: program.html (725px)
+1. Vodorovné přetékání: OK
+2. Počet <h1> nadpisů: 1 (má být 1)
+3. Obrázky: celkem 65 | rozbité: 0 | bez alt: 0
+4. Tlačítka bez popisku: 0
+5. data.json: OK (program: 60, účinkující: 60, regiony: 10, scény: 2)
+```
+*(Poznámka: Shodný konzolový audit prošel bez chyb i na úvodní stránce, v doporučovači, osobním programu i na nových stránkách `ucinkujici.html`, `degustace.html` a `sceny.html`, kde bylo doplňkovým příkazem ověřeno korektní fungování atributu `loading="lazy"`.)*
+
+### 11.4 Zjištěný neblokující poznatek z testování 4. milníku
+* **`UX-007` (Žánrový filtr na stránce `ucinkujici.html`):** Při výběru kategorie *„Jazz, soul a blues“* se ve výsledcích zobrazují i interpreti s žánrem *pop / R&B* (např. Ben Cristovao), protože modul `js/zanry.js` mapuje R&B do této sdružené skupiny, aniž by to bylo uvedeno v názvu filtru. Jde o drobný obsahově-názvoslovný detail, který nebrání průchodu scénáři.
