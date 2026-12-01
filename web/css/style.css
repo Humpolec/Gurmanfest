@@ -891,11 +891,20 @@ main:focus {
   background: #fffaf3;
   border: 1px solid #d6c9b5;
   border-radius: 6px;
-  /* Skutecne pruhledne vykusy funguji i uvnitr detailu a doporucovace. */
-  -webkit-mask: radial-gradient(circle at calc(var(--sirka-ustrizku) + 1px) 0, transparent var(--vykus), #000 calc(var(--vykus) + 0.6px)) top / 100% 51% no-repeat,
-                radial-gradient(circle at calc(var(--sirka-ustrizku) + 1px) 100%, transparent var(--vykus), #000 calc(var(--vykus) + 0.6px)) bottom / 100% 51% no-repeat;
-  mask: radial-gradient(circle at calc(var(--sirka-ustrizku) + 1px) 0, transparent var(--vykus), #000 calc(var(--vykus) + 0.6px)) top / 100% 51% no-repeat,
-        radial-gradient(circle at calc(var(--sirka-ustrizku) + 1px) 100%, transparent var(--vykus), #000 calc(var(--vykus) + 0.6px)) bottom / 100% 51% no-repeat;
+  /* Dve masky pres cely border-box; prunik zachova oba vykusy
+     bez zaokrouhlovani rozmeru dilcich masek. */
+  -webkit-mask-image: radial-gradient(circle at calc(var(--sirka-ustrizku) + 1px) 0, transparent var(--vykus), #000 calc(var(--vykus) + 0.6px)),
+                      radial-gradient(circle at calc(var(--sirka-ustrizku) + 1px) 100%, transparent var(--vykus), #000 calc(var(--vykus) + 0.6px));
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(circle at calc(var(--sirka-ustrizku) + 1px) 0, transparent var(--vykus), #000 calc(var(--vykus) + 0.6px)),
+              radial-gradient(circle at calc(var(--sirka-ustrizku) + 1px) 100%, transparent var(--vykus), #000 calc(var(--vykus) + 0.6px));
+  mask-origin: border-box;
+  mask-clip: border-box;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
 }
 
 .akce.degustace {

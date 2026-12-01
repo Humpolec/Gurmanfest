@@ -4,7 +4,7 @@ const HUDEBNI_KATEGORIE = [
   { id: 'rock', nazev: 'Rock a alternativa' },
   { id: 'rap', nazev: 'Rap a hip-hop' },
   { id: 'folk', nazev: 'Folk a tradicni hudba' },
-  { id: 'jazz', nazev: 'Jazz, soul a blues' },
+  { id: 'jazz', nazev: 'Jazz, soul, blues a R&B' },
   { id: 'tanecni', nazev: 'Funk, tanecni a elektronicka hudba' }
 ];
 

@@ -105,15 +105,18 @@ Přesné termíny odevzdání se řídí oficiálním zadáním a pokyny vyučuj
 
 - [x] Analýza aktuálního stavu a požadavků cvičení 5.
 - [x] Příprava orientačních mockupů tří zbývajících stránek pro mobil a desktop.
-- [ ] Společná týmová dohoda o postupu a organizaci práce.
-- [ ] Dokončení stránky Účinkující.
-- [ ] Dokončení stránky Degustace a regiony.
-- [ ] Dokončení stránky Scény.
-- [ ] Doplnění reprezentativních obrázků a evidence jejich původu.
-- [ ] Sjednocení navigace, obsahu, dat a vzhledu všech stránek.
-- [ ] Ověření mobilní a desktopové verze, přístupnosti a interaktivity.
-- [ ] Ověření všech čtyř klíčových scénářů podle specifikace (minimum zadání: dva) a odstranění blokujících chyb.
-- [ ] Aktualizace dokumentace a vytvoření `docs/progress-04.md`.
+- [x] Společná týmová dohoda o postupu a organizaci práce.
+- [x] Dokončení stránky Účinkující.
+- [x] Dokončení stránky Degustace a regiony.
+- [x] Dokončení stránky Scény.
+- [x] Doplnění ilustračních obrázků.
+- [ ] Doložení původu a licencí jednotlivých obrazových podkladů.
+- [x] Sjednocení navigace, obsahu, dat a vzhledu všech stránek.
+- [x] Základní kontrola mobilu, desktopu, přístupnosti a interaktivity (TEST-011–015).
+- [x] Závěrečné regresní ověření TEST-016 (92/92 OK; UX-007 a UX-008 opraveny a ověřeny; kontrast posouzen vizuálně).
+- [ ] Samostatné měření kontrastu a úplná kontrola WCAG 2.0 AA.
+- [x] Ověření všech čtyř klíčových scénářů podle specifikace (minimum zadání: dva) a odstranění blokujících chyb.
+- [x] Aktualizace dokumentace a vytvoření `docs/progress-04.md`.
 - [ ] Týmová kontrola a příprava review-ready verze.
 - [ ] Předání `web/` a `project-specification.md` druhému týmu na review.
 - [ ] Odevzdání čtvrtého milníku (případně prezentace).
@@ -142,7 +145,7 @@ Gurmánfest/
 │   ├── testing.md
 │   ├── progress-02.md
 │   ├── progress-03.md
-│   ├── progress-04.md      # vzniká ve 4. milníku
+│   ├── progress-04.md      # evidence 4. milníku
 │   └── design/            # mockupy 4. milníku
 │
 └── .github/

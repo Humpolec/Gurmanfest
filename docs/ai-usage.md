@@ -549,6 +549,24 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Výstup AI:** Strukturovaný zápis sekce 11 do `docs/testing.md` a kompletní dokument `docs/progress-04.md` obsahující aktuální stav webu, známé nedostatky (včetně `UX-007` a ilustračního charakteru fotografií), přehled provedených testů i způsob ověření výstupů AI.
 - **Převzato / upraveno:** Převzata struktura obou dokumentů; veškeré závěry a stavy byly zapsány výhradně podle reálných výsledků ověřených v prohlížeči a skutečného stavu souborů v repozitáři.
 - **Ověření a limity:** Kontrola návaznosti ID testů (`TEST-011` až `TEST-015`) na předchozí záznamy v `docs/testing.md` a ověření shody s požadavky v oddílu 12.6 `web/README.md`.
+### AI-036 – Závěrečná revize dokumentace a oprava UX-007
+
+- **Datum:** 1. 12. 2026
+- **Autor:** Koordinátor projektu
+- **Nástroj:** ChatGPT (OpenAI)
+- **Prompt:** „tady zip, dodělej co je potřeba a pošli, pepa již doplnil AIusage“
+- **Účel:** Navázat na týmové testy, opravit název žánrového filtru a aktualizovat stav milníku.
+- **Výstup a převzetí:** Změna názvu ve sdíleném `zanry.js`, formátování `progress-04.md`, doplnění DEC-045, příprava TEST-016 a aktualizace obou README. Záznamy Josefa AI-034 a AI-035 zachovány.
+- **Ověření a limity:** Kontrola sdíleného modulu a zachování ID `jazz`, syntaxe JavaScriptu a shody datových souborů. Ruční výsledky TEST-016 nebyly předjímány; původ a licence jednotlivých obrázků zůstávají k doložení.
+
+### AI-037 – Závěrečný regresní test a oprava UX-008
+- **Datum a autor:** 1. 12. 2026, koordinátor projektu.
+- **Nástroj:** ChatGPT (OpenAI).
+- **Účel:** Navrhnout a průběžně evidovat TEST-016, konzultovat nalezenou vizuální chybu a aktualizovat dokumentaci.
+- **Prompty (výběr přesných uživatelských zadání):** „tak pojďme na finální test“; „tady máme něco co nesedí, koukej na to ohraničení těch lístků, dole to ohraničení není u sto zvířat a sofian medjmedj“ (se snímkem obrazovky); „TEST-016, krok 10: Všech 10 kontrol OK. Uzavři TEST-016 a připrav aktualizaci dokumentace čtvrtého milníku včetně oprav UX-007 a UX-008.“
+- **Výstup a převzetí:** Deset postupných testovacích kroků, návrh úpravy CSS masek, evidence UX-008 a DEC-046, výsledky TEST-016 a aktualizace obou README. Chybně formulovaný krok o kliknutí na termín interpreta byl nahrazen ověřením tlačítka „Zobrazit v programu“.
+- **Ověření:** Koordinátor ručně provedl a potvrdil všech 92 kontrol po opravě; AI sama prohlížečové testy neprovedla. Kontrast byl posouzen vizuálně. Příčina UX-008 je pravděpodobná, nikoli nezávisle prokázaná.
+
 ## 3. Souhrn dosavadní práce
 
 | Oblast | Dosavadní výsledek |
@@ -571,7 +589,7 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 | Dokumentace prototypu | Připraveny podklady pro `prototype/README.md` a `prototype/wireframe.md` |
 | Implementace funkčního prototypu (z evidence týmu) | Tým deklaruje HTML/CSS/JS stránky, dynamické načítání JSON, program, osobní program a doporučovač; formální výsledky testů se doplní |
 | Příprava čtvrtého milníku | Šest orientačních mockupů, společné týmové zadání a plán kontroly review-ready verze |
-| PR review a úprava katalogu | Kontrola předané implementace, odstranění stránkování a aktualizace evidence; ruční regresní testy zbývají |
+| PR review a úprava katalogu | Kontrola předané implementace, odstranění stránkování a aktualizace evidence; ruční regresní test TEST-016 uzavřen 92/92 OK |
 
 ## 4. Zhodnocení využití AI
 

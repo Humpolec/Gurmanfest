@@ -227,3 +227,40 @@ Stránka: program.html (725px)
 
 ### 11.4 Zjištěný neblokující poznatek z testování 4. milníku
 * **`UX-007` (Žánrový filtr na stránce `ucinkujici.html`):** Při výběru kategorie *„Jazz, soul a blues“* se ve výsledcích zobrazují i interpreti s žánrem *pop / R&B* (např. Ben Cristovao), protože modul `js/zanry.js` mapuje R&B do této sdružené skupiny, aniž by to bylo uvedeno v názvu filtru. Jde o drobný obsahově-názvoslovný detail, který nebrání průchodu scénáři.
+
+**Následná oprava UX-007 (1. 12. 2026):** Ve společném `web/js/zanry.js` byl název změněn na „Jazz, soul, blues a R&B“. ID a mapování žánrů zůstaly stejné. Staticky ověřeno sdílení modulu stránkami Program, Účinkující a Doporučovač. Výsledek původního TEST-011 se nemění; ruční potvrzení opravy proběhlo úspěšně v TEST-016, kroku 10.
+
+### 11.5 TEST-016 – Závěrečná regresní kontrola
+
+**Datum:** 1. 12. 2026  
+**Tester:** koordinátor projektu  
+**Prostředí:** vývojový web `web/` přes Live Server; manuální kontrola v prohlížeči a emulace šířek. Přesná verze prohlížeče nebyla zaznamenána.  
+**Výsledek:** **92/92 OK po opravě UX-008 – uzavřeno.**
+
+| Krok | Ověřené chování | Výsledek |
+|---|---|---|
+| 1 | Program: barvy ústřižků, výkusy, perforace, zarovnání, úplnost údajů, oválná tlačítka a rozložení. | **7/7 OK** |
+| 2 | Můj program: shodný design a údaje, uložený stav srdíček, rozložení a zachování událostí po F5. | **8/8 OK** |
+| 3 | Doporučovač: design obou typů akcí, údaje, odkazy, tlačítka a automatická aktualizace; po opravě UX-008. | **8/8 OK** po opravě |
+| 4 | Program, Můj program a Doporučovač: šířky 320, 390, 768, 1024 a 1440 px, přetékání, zalamování, výkusy, perforace, okraje, tlačítka, čitelnost a úplnost obsahu. | **9/9 OK** |
+| 5 | Srdíčka: přidání a odebrání, synchronizace mezi stránkami, počítadlo, F5, prevence duplicit, mobilní ovládání a prázdný stav. | **10/10 OK** |
+| 6 | Účinkující: všech 60 položek bez stránkování, hledání, žánr, kombinace filtrů, nulový výsledek, F5, navigace a reset. | **10/10 OK** |
+| 7 | Degustace: všech 30 položek, region a den, kombinace filtrů, F5, navigace, rozlišení opakovaných degustací, uložení a reset. | **10/10 OK** |
+| 8 | Kotvy a odkazy mezi programem, katalogy a doporučovačem; tlačítko „Zobrazit v programu“ v detailu interpreta, předvyplněné hledání, opakované přechody, historie Zpět/Vpřed, aktivní filtry, viditelnost cíle a mobil. | **12/12 OK** |
+| 9 | Typografie: Playfair Display na fotografii, tučný Source Sans 3 v textu, jednotnost, zalamování, zachování dalších prvků a nadpisů vstupenek, mobil 320 a 390 px. | **8/8 OK** |
+| 10 | UX-007: nový název ve všech třech filtrech, Ben Cristovao a Dan Bárta, ostatní žánry, kombinace, F5, reset a mobil 320 a 390 px. | **10/10 OK** |
+| **Celkem** | **10 kroků** | **92/92 OK** |
+
+### 11.6 UX-008 – Chybějící spodní ohraničení vstupenek
+
+- **Nález:** V kroku 3 chyběla spodní linka u koncertů Sofian Medjmedj a Sto zvířat v doporučovači; doloženo snímkem obrazovky. Krok byl dočasně neuzavřen (7/8 OK).
+- **Pravděpodobná příčina:** Původní CSS maskování výkusů při určitých rozměrech karty.
+- **Oprava:** V `web/css/style.css` byly upraveny masky tak, aby pokrývaly celou kartu; výkusy, perforace a funkce zůstaly zachovány (DEC-046).
+- **Retest:** Tester potvrdil opravu původního projevu; krok 3 uzavřen 8/8 OK. Krok 4 potvrdil kompletní okraje i při změnách šířky.
+- **Stav:** Opraveno a ověřeno.
+
+### 11.7 Závěr a omezení
+
+UX-007 byl ověřen v kroku 10 (10/10 OK), UX-008 v krocích 3 a 4. V rozsahu TEST-016 nezůstala blokující chyba. Celkový počet 92 zahrnuje konečné výsledky kontrol, nikoli opakované pokusy navíc. TEST-011 až TEST-015 zůstávají zachovány jako původní týmové výsledky.
+
+ChatGPT připravil kroky, pomohl diagnostikovat UX-008, navrhl CSS opravu a sestavil evidenci (AI-037). Vlastní ovládání a potvrzení všech výsledků provedl koordinátor. Kontrast byl hodnocen vizuálně, nikoli měřením WCAG; nejde o úplný audit přístupnosti. Nezávislé cross-review, doložení původu obrazových podkladů a případný offline export zůstávají samostatnými úkoly.
