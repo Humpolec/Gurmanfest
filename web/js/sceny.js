@@ -14,14 +14,28 @@ let cislaSlovy = ['nula', 'jedna', 'dvě', 'tři', 'čtyři', 'pět'];
 nactiData().then(function (data) {
   vypisPerex(data);
   vypisSceny(data);
-  if (location.hash != '') {
-    let cil = document.querySelector(location.hash);
-    if (cil) cil.scrollIntoView();
-  }
+  ukazScenu();
 }).catch(function () {
   seznam.innerHTML = '<ul>' + chybaDat() + '</ul>';
 });
 
+
+/* KOTVA SCENY – az po vykresleni dat, take pri zmene hashe */
+let casZvyrazneni;
+function ukazScenu() {
+  clearTimeout(casZvyrazneni);
+  seznam.querySelectorAll('.scena-cil').forEach(function (karta) {
+    karta.classList.remove('scena-cil');
+  });
+  let cil = document.getElementById(location.hash.slice(1));
+  if (!cil || !cil.classList.contains('scena') || !seznam.contains(cil)) return;
+  cil.classList.add('scena-cil');
+  cil.scrollIntoView({ block: 'start' });
+  casZvyrazneni = setTimeout(function () {
+    cil.classList.remove('scena-cil');
+  }, 2400);
+}
+window.addEventListener('hashchange', ukazScenu);
 
 /* PEREX */
 function vypisPerex(data) {

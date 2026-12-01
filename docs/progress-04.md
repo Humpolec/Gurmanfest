@@ -111,3 +111,5 @@ Veškeré využití nástrojů umělé inteligence v průběhu 4. milníku je tr
 - Evidence AI: původní záznamy AI-034 a AI-035 zachovány; závěrečná úprava AI-036 a regresní test s CSS opravou AI-037.
 - TEST-016 uzavřen: 92/92 OK po opravě UX-008 (DEC-046). Kontrast ověřen vizuálně, bez měření. Dosavadní kontrola přístupnosti není úplným auditem WCAG 2.0 AA.
 - Předání druhému týmu, schválení PR a merge dosud nejsou potvrzeny. Offline export se ověří samostatně, pokud jej vyžaduje odevzdání.
+
+- **Následná úprava UX-009 (DEC-047, AI-038):** Klikací názvy koncertů a dočasné zvýraznění cílových scén implementovány. TEST-017 čeká na ruční ověření před exportem.

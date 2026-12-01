@@ -1254,6 +1254,10 @@ main:focus {
   color: inherit;
 }
 
+.akce-text h3 a:hover {
+  color: #7a1f2b;
+}
+
 
 /* REGIONY */
 
@@ -1360,6 +1364,15 @@ main:focus {
   border: 1px solid #e4d6c1;
   border-radius: 8px;
   box-shadow: 0 4px 14px rgba(43, 29, 23, 0.08);
+}
+
+.scena {
+  scroll-margin-top: 16px; /* navic ke globalnimu scroll-padding */
+}
+
+.scena.scena-cil {
+  outline: 2px solid #7a1f2b;
+  outline-offset: 3px;
 }
 
 .scena-foto {

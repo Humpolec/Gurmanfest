@@ -114,6 +114,7 @@ Přesné termíny odevzdání se řídí oficiálním zadáním a pokyny vyučuj
 - [x] Sjednocení navigace, obsahu, dat a vzhledu všech stránek.
 - [x] Základní kontrola mobilu, desktopu, přístupnosti a interaktivity (TEST-011–015).
 - [x] Závěrečné regresní ověření TEST-016 (92/92 OK; UX-007 a UX-008 opraveny a ověřeny; kontrast posouzen vizuálně).
+- [ ] Cílený retest UX-009 (TEST-017): odkazy z nadpisů koncertů a zvýraznění cílové scény.
 - [ ] Samostatné měření kontrastu a úplná kontrola WCAG 2.0 AA.
 - [x] Ověření všech čtyř klíčových scénářů podle specifikace (minimum zadání: dva) a odstranění blokujících chyb.
 - [x] Aktualizace dokumentace a vytvoření `docs/progress-04.md`.

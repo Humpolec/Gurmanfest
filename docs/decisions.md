@@ -341,8 +341,15 @@
 - **Důvod:** V doporučovači chyběl spodní okraj u koncertů Sofian Medjmedj a Sto zvířat; pravděpodobnou příčinou bylo maskování při určitých rozměrech.
 - **Dopad:** Zachování průhledných výkusů, perforace a funkcionality bez zásahu do JavaScriptu. Tester potvrdil opravu i responzivitu.
 
+### DEC-047 – Sjednocení navigace z programových vstupenek (UX-009)
+- **Datum:** 1. 12. 2026
+- **Stav:** Implementováno, čeká na TEST-017.
+- **Rozhodnutí:** Pro koncert s jedním interpretem vytvořit odkaz z nadpisu na jeho detail. Zachovat odkazy degustací a doplňující informace. Cílovou scénu po načtení nebo změně hashe dočasně zvýraznit a zohlednit odsazení od navigace.
+- **Důvod:** Nekonzistentní klikatelnost nadpisů a nejednoznačný cíl při omezeném posunu u konce stránky.
+- **Dopad:** Společná komponenta `htmlAkce()`, `sceny.js` a CSS; data, filtry a oblíbené beze změny. U případné budoucí akce s více interprety zůstane nadpis textem a jednotlivé odkazy v popisu.
+
 ## Pravidla další evidence
 
-Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-047`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
+Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-048`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
 
 **Související soubory:** `project-specification.md`, `data.json`, `README.md`.

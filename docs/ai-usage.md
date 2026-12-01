@@ -567,6 +567,13 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Výstup a převzetí:** Deset postupných testovacích kroků, návrh úpravy CSS masek, evidence UX-008 a DEC-046, výsledky TEST-016 a aktualizace obou README. Chybně formulovaný krok o kliknutí na termín interpreta byl nahrazen ověřením tlačítka „Zobrazit v programu“.
 - **Ověření:** Koordinátor ručně provedl a potvrdil všech 92 kontrol po opravě; AI sama prohlížečové testy neprovedla. Kontrast byl posouzen vizuálně. Příčina UX-008 je pravděpodobná, nikoli nezávisle prokázaná.
 
+### AI-038 – Sjednocení odkazů a zvýraznění scén
+- **Datum a autor:** 1. 12. 2026, koordinátor projektu.
+- **Nástroj:** ChatGPT (OpenAI).
+- **Prompt:** „na udoli loiry se dá kliknout, na jelena ne“ (se snímkem obrazovky); „udělej“.
+- **Výstup:** Úprava společné komponenty, obsluhy kotev scén a CSS, evidence UX-009, DEC-047 a návrh TEST-017.
+- **Ověření a limity:** Kontrola syntaxe a generovaných odkazů nad JSON; ruční ověření posunu, zvýraznění a historie v prohlížeči čeká.
+
 ## 3. Souhrn dosavadní práce
 
 | Oblast | Dosavadní výsledek |

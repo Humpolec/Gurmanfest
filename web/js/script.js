@@ -323,7 +323,9 @@ function htmlAkce(data, akce, tlacitko) {
 
   if (akce.typ == 'koncert') {
     html += '<span class="label label-red">Koncert</span>';
-    html += '<h3>' + akce.nazev.replace('Koncert: ', '') + '</h3>';
+    let nazev = akce.nazev.replace('Koncert: ', '');
+    let interpret = akce.ucinkujiciIds.length == 1 ? najdi(data.ucinkujici, akce.ucinkujiciIds[0]) : null;
+    html += '<h3>' + (interpret ? '<a href="ucinkujici.html#' + interpret.id + '">' + nazev + '</a>' : nazev) + '</h3>';
     html += '<p>' + odkazSceny + ' · ' + ucinkujici.join(', ') + '</p>';
   } else {
     let parovani = najdi(data.parovani, akce.parovaniId);

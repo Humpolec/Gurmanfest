@@ -264,3 +264,20 @@ Stránka: program.html (725px)
 UX-007 byl ověřen v kroku 10 (10/10 OK), UX-008 v krocích 3 a 4. V rozsahu TEST-016 nezůstala blokující chyba. Celkový počet 92 zahrnuje konečné výsledky kontrol, nikoli opakované pokusy navíc. TEST-011 až TEST-015 zůstávají zachovány jako původní týmové výsledky.
 
 ChatGPT připravil kroky, pomohl diagnostikovat UX-008, navrhl CSS opravu a sestavil evidenci (AI-037). Vlastní ovládání a potvrzení všech výsledků provedl koordinátor. Kontrast byl hodnocen vizuálně, nikoli měřením WCAG; nejde o úplný audit přístupnosti. Nezávislé cross-review, doložení původu obrazových podkladů a případný offline export zůstávají samostatnými úkoly.
+
+### 11.8 UX-009 – Sjednocení navigace z programových vstupenek
+
+Po uzavření TEST-016 koordinátor upozornil na neklikací nadpis koncertu Jelen oproti klikacímu názvu regionu Údolí Loiry a na nejednoznačný cíl odkazu na scénu. Odkazy v doplňujících informacích byly zachovány. U scény může být posun omezen koncem stránky.
+
+**Oprava:** `htmlAkce()` odkazuje nadpis koncertu s jediným interpretem na jeho detail; po vykreslení scény a při změně hashe se cílová karta posune a zvýrazní na 2,4 s. Stav: implementováno, ruční retest čeká.
+
+### 11.9 TEST-017 – Cílený retest UX-009
+
+| Krok | Kontrola | Výsledek |
+|---|---|---|
+| 1 | Nadpis Jelen a další koncerty vedou na správný detail interpreta; nadpis degustace stále vede na region. | Čeká |
+| 2 | Odkazy na obě scény zvýrazní správnou kartu, která není zakrytá navigací; zvýraznění zmizí. | Čeká |
+| 3 | Opakovaný přechod, Zpět/Vpřed a otevření Scén z menu bez hashe. | Čeká |
+| 4 | Stejné odkazy v Mém programu, doporučovači a detailu interpreta; ovládání klávesnicí a mobil 390 px. | Čeká |
+
+Výsledky TEST-016 zůstávají historickým záznamem; nová změna vyžaduje samostatné ruční ověření.
