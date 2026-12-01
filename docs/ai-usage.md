@@ -528,6 +528,27 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Výstup AI:** Varianty vizuálního návrhu, úprava společné komponenty `.akce` ve `web/css/style.css`, změna pořadí data a času v `htmlAkce()` ve `web/js/script.js` a evidence DEC-044. Výkusy využívají CSS masky, nikoli obrázky.
 - **Ověření a limity:** Kontrola syntaxe všech JS souborů pomocí `node --check`; kontrola volání společné komponenty. Pokus o test v Chromium zablokovala politika prostředí (ERR_BLOCKED_BY_ADMINISTRATOR), proto není potvrzen vizuální výsledek ani regresní funkčnost v prohlížeči. Tým ověří v Live Serveru.
 
+### AI-034 – Konzolový audit, diagnostika lazy loadingu a kontrola logiky filtrů ve 4. milníku
+
+- **Datum:** 1. 12. 2026
+- **Autor:** Josef (testování a dokumentace)
+- **Nástroj:** Gemini (Google)
+- **Oblast:** Testování review-ready verze, diagnostika DOM a analýza JS logiky
+- **Zadání / účel:** Připravit testovací plán pro 4. milník podle README, vytvořit diagnostický JavaScriptový skript pro kontrolu struktury stránek v konzoli prohlížeče a ověřit chování načítání obrázků (`loading="lazy"`) a žánrového filtrování interpretů.
+- **Výstup AI:** Testovací checklist pro nové podstránky (`ucinkujici.html`, `degustace.html`, `sceny.html`), auditní skript pro konzoli DevTools (kontrola `scrollWidth`, počtu `<h1>`, načtení a `alt` atributů obrázků, přístupnosti tlačítek a dat z `data.json`), doplňkový skript pro kontrolu atributu `loading="lazy"` a vysvětlení mapování žánru *R&B* do kategorie *Jazz, soul a blues* v modulu `web/js/zanry.js`.
+- **Převzato / upraveno:** Převzaty diagnostické skripty pro konzoli prohlížeče a struktura testovacích kontrol; poznatek k žánrovému filtru byl zaevidován jako neblokující UX zjištění `UX-007`.
+- **Ověření a limity:** Oba skripty byly reálně spuštěny v konzoli prohlížeče (`F12`) nad projektem běžícím přes VS Code Live Server (ověřeno 60 položek programu, 60 účinkujících, 10 regionů, 2 scény, `0` rozbitých obrázků po odscrollování i `0` chybějících `alt` textů). Následně proběhl kompletní ruční průchod všemi 4 klíčovými scénáři, kontrola responzivity (`320–1440 px`) a ovládání klávesnicí.
+
+### AI-035 – Sestavení testovacího protokolu a dokumentace 4. milníku (`progress-04.md`)
+
+- **Datum:** 1. 12. 2026
+- **Autor:** Josef (testování a dokumentace)
+- **Nástroj:** Gemini (Google)
+- **Oblast:** Projektová a testovací dokumentace
+- **Zadání / účel:** Zpracovat výsledky testování review-ready verze do protokolu `docs/testing.md` (`TEST-011` až `TEST-015`) a vytvořit odevzdávací dokument `docs/progress-04.md` v souladu s požadavky zadání cvičení 5.
+- **Výstup AI:** Strukturovaný zápis sekce 11 do `docs/testing.md` a kompletní dokument `docs/progress-04.md` obsahující aktuální stav webu, známé nedostatky (včetně `UX-007` a ilustračního charakteru fotografií), přehled provedených testů i způsob ověření výstupů AI.
+- **Převzato / upraveno:** Převzata struktura obou dokumentů; veškeré závěry a stavy byly zapsány výhradně podle reálných výsledků ověřených v prohlížeči a skutečného stavu souborů v repozitáři.
+- **Ověření a limity:** Kontrola návaznosti ID testů (`TEST-011` až `TEST-015`) na předchozí záznamy v `docs/testing.md` a ověření shody s požadavky v oddílu 12.6 `web/README.md`.
 ## 3. Souhrn dosavadní práce
 
 | Oblast | Dosavadní výsledek |
