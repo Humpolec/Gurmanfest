@@ -47,18 +47,22 @@ function vykresli() {
     html += '<h2 class="den-nadpis">' + den.nazev + '<span>' + hezkyDen(den.datum) + ' 2027</span></h2>';
     html += '<ul class="akce-seznam">';
     for (let j = 0; j < akceDne.length; j++) {
-      html += htmlAkce(data, akceDne[j], 'odebrat');
+      html += htmlAkce(data, akceDne[j], 'ulozit');
     }
     html += '</ul>';
   }
   seznam.innerHTML = html;
 
-  /* ODEBRAT */
-  let tlacitka = document.querySelectorAll('.odebrat');
-  for (let i = 0; i < tlacitka.length; i++) {
-    tlacitka[i].onclick = function () {
-      prepniVProgramu(this.dataset.id);
-      vykresli();
-    };
-  }
+  nastavSrdicka(function () {
+    const index = Array.from(seznam.querySelectorAll('.heart')).indexOf(document.activeElement);
+    vykresli();
+    const zbyvajici = seznam.querySelectorAll('.heart');
+    if (index >= 0 && zbyvajici.length) zbyvajici[Math.min(index, zbyvajici.length - 1)].focus();
+    else if (index >= 0) seznam.querySelector('a')?.focus();
+  });
 }
+
+/* Synchronizace seznamu pri zmene v jine karte. */
+window.addEventListener('storage', function (e) {
+  if (data && (e.key === 'mujProgram' || e.key === null)) vykresli();
+});

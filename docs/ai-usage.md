@@ -572,7 +572,22 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Nástroj:** ChatGPT (OpenAI).
 - **Prompt:** „na udoli loiry se dá kliknout, na jelena ne“ (se snímkem obrazovky); „udělej“.
 - **Výstup:** Úprava společné komponenty, obsluhy kotev scén a CSS, evidence UX-009, DEC-047 a návrh TEST-017.
-- **Ověření a limity:** Kontrola syntaxe a generovaných odkazů nad JSON; ruční ověření posunu, zvýraznění a historie v prohlížeči čeká.
+- **Ověření a limity:** Kontrola syntaxe a generovaných odkazů nad JSON; ruční ověření posunu, zvýraznění a historie potvrdil koordinátor (TEST-017, 4/4 OK).
+
+### AI-039 – Interní kontrola a sjednocení navigace a osobního programu
+- **Datum a autor:** 2. 12. 2026, koordinátor projektu.
+- **Nástroj:** ChatGPT (OpenAI).
+- **Prompt:** „zkus takhle zkontrolovat vš ještě jednou“, „oprav vše“.
+- **Výstup:** Oprava stavu `aria-pressed`, jednotná tlačítka v Mém programu, synchronizace seznamu mezi kartami, přesné odkazy degustací podle ID a odkazy z úvodu. Doplnění DEC-048, UX-010 a TEST-018.
+- **Ověření:** `node --check` všech aktivních JS; test se simulovaným DOM/úložištěm ověřil generování 60 programových karet, přepnutí textu a `aria-pressed` a přesný výběr všech 30 degustací podle ID. Koordinátor následně potvrdil ruční kontroly TEST-017 a TEST-018 (4/4 a 5/5 OK). Nejde o úplný audit WCAG.
+
+### AI-040 – Uzavření cílených retestů a aktualizace dokumentace
+
+- **Datum a autor:** 2. 12. 2026, koordinátor projektu.
+- **Nástroj:** ChatGPT (OpenAI).
+- **Prompty:** „TEST-018: Všech 5 kontrol OK. Uzavři UX-010.“; „17 byl taky dobrej“; „tak ještě teda zapíšeme testy a vše potřebné“.
+- **Výstup:** Uzavření TEST-017 a TEST-018, aktualizace stavů UX-009 a UX-010, DEC-047 a DEC-048, AI-038 a AI-039, progress-04 a obou README.
+- **Ověření a limity:** Výsledky vycházejí ze souhrnného potvrzení koordinátora, nikoli z nového testování AI. Kontrola návaznosti dokumentace a číslování; bez změn implementace. Úplný audit WCAG a offline export nejsou tímto potvrzeny.
 
 ## 3. Souhrn dosavadní práce
 
@@ -596,7 +611,7 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 | Dokumentace prototypu | Připraveny podklady pro `prototype/README.md` a `prototype/wireframe.md` |
 | Implementace funkčního prototypu (z evidence týmu) | Tým deklaruje HTML/CSS/JS stránky, dynamické načítání JSON, program, osobní program a doporučovač; formální výsledky testů se doplní |
 | Příprava čtvrtého milníku | Šest orientačních mockupů, společné týmové zadání a plán kontroly review-ready verze |
-| PR review a úprava katalogu | Kontrola předané implementace, odstranění stránkování a aktualizace evidence; ruční regresní test TEST-016 uzavřen 92/92 OK |
+| PR review a úprava katalogu | Kontrola předané implementace, odstranění stránkování a aktualizace evidence; ruční regresní test TEST-016 uzavřen 92/92 OK; TEST-017 a TEST-018 uzavřeny 4/4 a 5/5 OK |
 
 ## 4. Zhodnocení využití AI
 

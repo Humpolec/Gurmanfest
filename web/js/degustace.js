@@ -186,7 +186,6 @@ function htmlDegustace(akce) {
     let u = najdi(data.ucinkujici, akce.ucinkujiciIds[i]);
     hudba.push('<a href="ucinkujici.html#' + u.id + '">' + u.nazev + '</a> (' + u.zanr + ')');
   }
-  let prvni = najdi(data.ucinkujici, akce.ucinkujiciIds[0]);
 
   let html = '<li class="event degustace-karta">';
   html += '<div class="event-photo grad-wine">';
@@ -203,7 +202,7 @@ function htmlDegustace(akce) {
   html += '<li><img src="images/icons/wine.svg" alt=""><span>' + vino.nazev + ' + ' + syr.nazev + ' (<a href="#region-' + region.id + '">' + region.nazev + '</a>)</span></li>';
   html += '<li><img src="images/icons/music.svg" alt=""><span>hraje ' + hudba.join(', ') + '</span></li>';
   html += '</ul>';
-  html += '<a href="program.html?hledat=' + encodeURIComponent(prvni.nazev) + '" class="btn btn-red btn-small">Zobrazit v programu</a>';
+  html += '<a href="program.html?akce=' + encodeURIComponent(akce.id) + '" class="btn btn-red btn-small">Zobrazit v programu</a>';
   html += '<button type="button" class="heart" data-id="' + akce.id + '" aria-label="Uložit do mého programu: degustace ' + region.nazev + ', ' + hezkyDen(akce.den) + ' ' + akce.zacatek + '"><img src="images/icons/heart.svg" alt=""></button>';
   html += '</div>';
   html += '</li>';

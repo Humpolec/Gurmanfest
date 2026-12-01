@@ -97,17 +97,17 @@ function vypisAkce(data) {
     html += '<div class="event-text">';
     if (akce.typ == 'koncert') {
       html += '<span class="label label-red">Koncert</span>';
-      html += '<h3>' + umelec.nazev + '</h3>';
+      html += '<h3><a href="ucinkujici.html#' + umelec.id + '">' + umelec.nazev + '</a></h3>';
     } else {
       let parovani = najdi(data.parovani, akce.parovaniId);
       let region = najdi(data.regiony, parovani.regionId);
       html += '<span class="label label-gold">Degustace</span>';
-      html += '<h3>' + region.nazev + '</h3>';
+      html += '<h3><a href="degustace.html#region-' + region.id + '">' + region.nazev + '</a></h3>';
     }
 
     html += '<ul class="event-info">';
     html += '<li><img src="images/icons/calendar.svg" alt="">' + hezkyDen(akce.den) + ' · ' + akce.zacatek + '–' + akce.konec + '</li>';
-    html += '<li><img src="images/icons/pin.svg" alt="">' + scena.nazev + '</li>';
+    html += '<li><img src="images/icons/pin.svg" alt=""><a href="sceny.html#' + scena.id + '">' + scena.nazev + '</a></li>';
     if (akce.typ == 'koncert') {
       html += '<li><img src="images/icons/music.svg" alt="">' + umelec.zanr + '</li>';
     } else {
@@ -115,7 +115,7 @@ function vypisAkce(data) {
       let vino = najdi(data.vina, parovani.vinoId);
       let syr = najdi(data.syry, parovani.syrId);
       html += '<li><img src="images/icons/wine.svg" alt="">' + vino.nazev + ' + ' + syr.nazev + '</li>';
-      html += '<li><img src="images/icons/music.svg" alt="">hraje ' + umelec.nazev + '</li>';
+      html += '<li><img src="images/icons/music.svg" alt="">hraje <a href="ucinkujici.html#' + umelec.id + '">' + umelec.nazev + '</a></li>';
     }
     html += '</ul>';
 

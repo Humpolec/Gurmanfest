@@ -252,7 +252,8 @@ function ukazPocet() {
 
 ukazPocet();
 
-window.addEventListener('storage', function () {
+window.addEventListener('storage', function (e) {
+  if (e.key !== null && e.key !== 'mujProgram') return;
   ukazPocet();
   nastavSrdicka();
 });
@@ -272,18 +273,11 @@ function prekresliSrdicko(tlacitko) {
     img.src = 'images/icons/heart.svg';
   }
 
-  if (text && ulozeno) {
-    text.textContent = 'V mém programu';
-  } else if (text) {
-    text.textContent = 'Do mého programu';
-  } else if (ulozeno) {
-    tlacitko.setAttribute('aria-pressed', 'true');
-  } else {
-    tlacitko.setAttribute('aria-pressed', 'false');
-  }
+  if (text) text.textContent = ulozeno ? 'V mém programu' : 'Do mého programu';
+  tlacitko.setAttribute('aria-pressed', String(ulozeno));
 }
 
-function nastavSrdicka() {
+function nastavSrdicka(poZmene) {
   let srdicka = document.querySelectorAll('.heart');
   for (let i = 0; i < srdicka.length; i++) {
     prekresliSrdicko(srdicka[i]);
@@ -293,6 +287,7 @@ function nastavSrdicka() {
       for (let j = 0; j < stejna.length; j++) {
         prekresliSrdicko(stejna[j]);
       }
+      if (typeof poZmene === 'function') poZmene(this.dataset.id);
     };
   }
 }
@@ -339,11 +334,7 @@ function htmlAkce(data, akce, tlacitko) {
   }
   html += '</div>';
 
-  if (tlacitko == 'odebrat') {
-    html += '<button type="button" class="odebrat" data-id="' + akce.id + '">Odebrat</button>';
-  } else {
-    html += '<button type="button" class="heart heart-text" data-id="' + akce.id + '"><img src="images/icons/heart.svg" alt=""><span>Do mého programu</span></button>';
-  }
+  html += '<button type="button" class="heart heart-text" data-id="' + akce.id + '" aria-pressed="false"><img src="images/icons/heart.svg" alt=""><span>Do mého programu</span></button>';
 
   html += '</li>';
   return html;

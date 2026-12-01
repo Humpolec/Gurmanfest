@@ -969,8 +969,7 @@ main:focus {
   color: #6b5a4e;
 }
 
-.akce .heart-text,
-.akce .odebrat {
+.akce .heart-text {
   grid-column: 2;
   grid-row: 2;
   justify-self: start;
@@ -989,7 +988,7 @@ main:focus {
   .akce-cas strong { font-size: 19px; }
   .akce-text { padding: 12px 10px 0; }
   .akce-text h3 { font-size: 18px; }
-  .akce .heart-text, .akce .odebrat {
+  .akce .heart-text {
     margin: 10px 10px 12px;
     max-width: calc(100% - 20px);
     padding-inline: 10px;
@@ -1016,25 +1015,6 @@ main:focus {
 .heart-text img {
   width: 16px;
 }
-
-.odebrat {
-  min-height: 44px;
-  padding: 6px 14px;
-  border: 1px solid #7a1f2b;
-  border-radius: 20px;
-  background: white;
-  color: #7a1f2b;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.odebrat:hover {
-  background: #7a1f2b;
-  color: white;
-}
-
 
 /* DOPORUCOVAC */
 
@@ -1250,10 +1230,12 @@ main:focus {
   text-underline-offset: 2px;
 }
 
+.event-text h3 a,
 .akce-text h3 a {
   color: inherit;
 }
 
+.event-text h3 a:hover,
 .akce-text h3 a:hover {
   color: #7a1f2b;
 }

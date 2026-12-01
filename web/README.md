@@ -121,7 +121,7 @@ Dokončit tři obsahové stránky tak, aby jiný tým mohl nezávisle projít we
 | Účinkující | `ucinkujici.html`, `js/ucinkujici.js` | Celý tým | Implementováno |
 | Degustace a regiony | `degustace.html`, `js/degustace.js` | Celý tým | Implementováno |
 | Scény | `sceny.html`, `js/sceny.js` | Celý tým | Implementováno |
-| Integrace, testování a dokumentace | společné soubory, `../docs/` | Celý tým | TEST-011–015 OK; TEST-016 92/92 OK; merge zbývá |
+| Integrace, testování a dokumentace | společné soubory, `../docs/` | Celý tým | TEST-011–015 OK; TEST-016–018 101/101 OK; merge zbývá |
 
 ### Vizuální návrhy
 
@@ -182,12 +182,13 @@ Návrhy jsou orientační, vycházejí ze současného HTML/CSS, dostupných obr
 - [x] Aktualizovat `../docs/testing.md` s jednoznačnými, dosud nepoužitými ID testů; nové ID přidělit až po kontrole existujících záznamů.
 - [x] Zapsat rozhodnutí a AI evidenci.
 - [x] Dokončit regresní ověření TEST-016 (92/92 OK, UX-007 a UX-008 uzavřeny).
-- [ ] Cílený retest UX-009 (TEST-017): odkazy z nadpisů koncertů a zvýraznění cílové scény.
+- [x] Cílený retest UX-009 (TEST-017, 4/4 OK): odkazy z nadpisů koncertů a zvýraznění cílové scény.
+- [x] Cílený retest UX-010 (TEST-018, 5/5 OK): stav srdíček, přesné odkazy degustací, odkazy z úvodu a synchronizace osobního programu mezi kartami.
 - [ ] Doložit zdroje obrázků.
 - [ ] Každý autor vytvoří PR do `develop`, popíše změny, provedené testy a zbývající nedostatky; jiný člen jej zkontroluje.
 - [ ] Po integraci znovu otestovat celý web; připravit aktualizovaný offline export a ověřit spuštění dvojklikem, pokud je požadován. Vývojovou verzi nadále testovat přes HTTP.
 
-**Stav k 1. 12. 2026:** TEST-011–015 prošly podle týmového protokolu. TEST-016 uzavřen 92/92 OK po opravě UX-008; UX-007 i UX-008 ověřeny. Kontrast posouzen vizuálně, úplné měření WCAG zbývá. Nezaškrtnuté kontroly nejsou prohlášeny za dokončené.
+**Stav k 2. 12. 2026:** TEST-011–015 prošly podle týmového protokolu. TEST-016 uzavřen 92/92 OK po opravě UX-008; TEST-017 a TEST-018 uzavřeny (4/4 a 5/5 OK); UX-007 až UX-010 ověřeny. Celkem TEST-016–018: 101/101 OK. Kontrast posouzen vizuálně, úplné měření WCAG zbývá. Nezaškrtnuté kontroly nejsou prohlášeny za dokončené.
 
 ### 12.6 Odevzdání cvičení 5
 

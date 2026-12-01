@@ -1,5 +1,6 @@
 /* PROGRAM */
 let data = null;
+let vybranaAkce = null;
 
 let filtr = document.getElementById('filtr');
 let filtrDen = document.getElementById('filtr-den');
@@ -19,7 +20,11 @@ nactiData().then(function (d) {
 
   /* PARAMETRY Z ODKAZU */
   let parametry = new URLSearchParams(location.search);
-  if (parametry.get('hledat') || parametry.get('scena') || parametry.get('den')) {
+  const idAkce = parametry.get('akce');
+  if (idAkce && data.program.some(a => a.id === idAkce)) {
+    vybranaAkce = idAkce;
+    for (const pole of polickaFiltru) pole.value = '';
+  } else if (parametry.get('hledat') || parametry.get('scena') || parametry.get('den')) {
     filtrDen.value = '';
     filtrScena.value = '';
     filtrZanr.value = '';
@@ -86,6 +91,12 @@ function obnovFiltr() {
 
 /* FILTR */
 function aktualizujFiltr() {
+  if (vybranaAkce) {
+    vybranaAkce = null;
+    const url = new URL(location.href);
+    url.searchParams.delete('akce');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
   aktualizujMoznosti();
   ulozFiltr();
   vykresli();
@@ -107,6 +118,7 @@ filtr.onreset = function () {
 
 /* KONTROLA FILTRU */
 function odpovidaFiltru(akce, vynechat = '') {
+  if (vybranaAkce && akce.id !== vybranaAkce) return false;
   if (vynechat !== 'filtr-den' && filtrDen.value != '' && akce.den != filtrDen.value) return false;
   if (vynechat !== 'filtr-scena' && filtrScena.value != '' && akce.scenaId != filtrScena.value) return false;
 
@@ -137,6 +149,10 @@ function odpovidaFiltru(akce, vynechat = '') {
 function aktualizujMoznosti() {
   if (!data) return;
   const pole = [filtrDen, filtrScena, filtrZanr];
+  if (vybranaAkce) {
+    for (const select of pole) for (const opt of select.options) opt.disabled = false;
+    return;
+  }
   // Starsi nebo neplatnou kombinaci ulozenou pred aktualizaci opravime.
   if (!data.program.some(a => odpovidaFiltru(a, 'filtr-hledat'))) {
     for (const opravovane of [filtrZanr, filtrScena, filtrDen]) {
@@ -190,7 +206,10 @@ function vykresli() {
     html = '<p class="zprava">Nic jsme nenašli. Zkus zrušit některý filtr.</p>';
   }
 
+  if (vybranaAkce) html = '<p class="zprava">Zobrazena konkrétní událost z odkazu. <button type="button" id="zobrazit-vse" class="btn btn-red btn-small">Zobrazit celý program</button></p>' + html;
   seznam.innerHTML = html;
+  const zobrazitVse = document.getElementById('zobrazit-vse');
+  if (zobrazitVse) zobrazitVse.onclick = function () { filtr.reset(); };
   pocet.textContent = 'Nalezeno: ' + celkem + ' ' + slovoUdalost(celkem);
   nastavSrdicka();
 }

@@ -269,15 +269,43 @@ ChatGPT připravil kroky, pomohl diagnostikovat UX-008, navrhl CSS opravu a sest
 
 Po uzavření TEST-016 koordinátor upozornil na neklikací nadpis koncertu Jelen oproti klikacímu názvu regionu Údolí Loiry a na nejednoznačný cíl odkazu na scénu. Odkazy v doplňujících informacích byly zachovány. U scény může být posun omezen koncem stránky.
 
-**Oprava:** `htmlAkce()` odkazuje nadpis koncertu s jediným interpretem na jeho detail; po vykreslení scény a při změně hashe se cílová karta posune a zvýrazní na 2,4 s. Stav: implementováno, ruční retest čeká.
+**Oprava:** `htmlAkce()` odkazuje nadpis koncertu s jediným interpretem na jeho detail; po vykreslení scény a při změně hashe se cílová karta posune a zvýrazní na 2,4 s. Stav: opraveno a ověřeno v TEST-017 (4/4 OK).
 
 ### 11.9 TEST-017 – Cílený retest UX-009
 
 | Krok | Kontrola | Výsledek |
 |---|---|---|
-| 1 | Nadpis Jelen a další koncerty vedou na správný detail interpreta; nadpis degustace stále vede na region. | Čeká |
-| 2 | Odkazy na obě scény zvýrazní správnou kartu, která není zakrytá navigací; zvýraznění zmizí. | Čeká |
-| 3 | Opakovaný přechod, Zpět/Vpřed a otevření Scén z menu bez hashe. | Čeká |
-| 4 | Stejné odkazy v Mém programu, doporučovači a detailu interpreta; ovládání klávesnicí a mobil 390 px. | Čeká |
+| 1 | Nadpis Jelen a další koncerty vedou na správný detail interpreta; nadpis degustace stále vede na region. | OK |
+| 2 | Odkazy na obě scény zvýrazní správnou kartu, která není zakrytá navigací; zvýraznění zmizí. | OK |
+| 3 | Opakovaný přechod, Zpět/Vpřed a otevření Scén z menu bez hashe. | OK |
+| 4 | Stejné odkazy v Mém programu, doporučovači a detailu interpreta; ovládání klávesnicí a mobil 390 px. | OK |
 
-Výsledky TEST-016 zůstávají historickým záznamem; nová změna vyžaduje samostatné ruční ověření.
+**Výsledek: 4/4 OK – uzavřeno.** Koordinátor potvrdil úspěšnost všech čtyř kontrol. Výsledky TEST-016 zůstávají historickým záznamem.
+
+
+### 11.10 UX-010 – Následná kontrola společných komponent
+
+Interní kontrola odhalila neaktualizovaný atribut `aria-pressed` u textových srdíček, nepřesné odkazy konkrétních degustací podle interpreta, neklikací názvy a scény na úvodu, neobnovený seznam Mého programu při změně v jiné kartě a odlišné tlačítko Odebrat. Všechny položky byly upraveny (DEC-048, AI-039); ruční ověření potvrzeno v TEST-018 (5/5 OK).
+
+### 11.11 TEST-018 – Cílená kontrola UX-010
+
+| Krok | Kontrola | Výsledek |
+|---|---|---|
+| 1 | Srdíčka s textem i bez textu: `aria-pressed` odpovídá uloženému stavu před/po kliknutí, po F5 a po navigaci. | OK |
+| 2 | Z konkrétní degustace otevřít Program; zobrazena právě jedna správná událost (Loira 12:00 vs. 21:00), i po F5 a při původně aktivních filtrech; Zobrazit celý program, změna filtru a reset režim ukončí. | OK |
+| 3 | Vybrané akce na úvodu: nadpisy koncertů/degustací, scény a hudební doprovod vedou na správné detaily. | OK |
+| 4 | Dvě karty stejného HTTP originu: přidání i odebrání události a vyprázdnění seznamu aktualizují Můj program, počet a srdíčka bez F5. | OK |
+| 5 | Můj program: oválná aktivní srdíčka, odebrání jednotlivých i poslední události, ovládání klávesnicí, smysluplný fokus a mobil 320/390 px. | OK |
+
+Technická kontrola: syntaxe všech JS OK, simulovaný test 60 karet, změn stavu srdíčka a přesného ID filtru všech 30 degustací OK. **Výsledek: 5/5 OK – uzavřeno.** Koordinátor potvrdil všech pět kontrol; UX-010 je opraveno a ověřeno. Historický výsledek TEST-016 92/92 se nemění.
+
+### 11.12 Souhrn uzavření interních testů
+
+| Test | Výsledek | Stav |
+|---|---:|---|
+| TEST-016 | 92/92 OK | Uzavřeno po opravě UX-008 |
+| TEST-017 | 4/4 OK | Uzavřeno, UX-009 ověřeno |
+| TEST-018 | 5/5 OK | Uzavřeno, UX-010 ověřeno |
+| **Celkem** | **101/101 OK** | **Uzavřeno** |
+
+Výsledky TEST-017 a TEST-018 byly potvrzeny koordinátorem souhrnně v návaznosti na předložené checklisty. ChatGPT sestavil evidenci, neprovedl nové nezávislé testy v prohlížeči (AI-040). Počet 101 se vztahuje pouze k TEST-016 až TEST-018; zahrnuje konečné výsledky po opravách. UX-007 až UX-010 jsou opraveny a ověřeny v rozsahu uvedených testů. Úplný audit WCAG, původ a licence obrázků, offline export a nezávislý cross-review zůstávají samostatnými úkoly. Další volné ID: TEST-019, UX-011.

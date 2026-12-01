@@ -343,13 +343,20 @@
 
 ### DEC-047 – Sjednocení navigace z programových vstupenek (UX-009)
 - **Datum:** 1. 12. 2026
-- **Stav:** Implementováno, čeká na TEST-017.
+- **Stav:** Implementováno a ověřeno (TEST-017, 4/4 OK).
 - **Rozhodnutí:** Pro koncert s jedním interpretem vytvořit odkaz z nadpisu na jeho detail. Zachovat odkazy degustací a doplňující informace. Cílovou scénu po načtení nebo změně hashe dočasně zvýraznit a zohlednit odsazení od navigace.
 - **Důvod:** Nekonzistentní klikatelnost nadpisů a nejednoznačný cíl při omezeném posunu u konce stránky.
 - **Dopad:** Společná komponenta `htmlAkce()`, `sceny.js` a CSS; data, filtry a oblíbené beze změny. U případné budoucí akce s více interprety zůstane nadpis textem a jednotlivé odkazy v popisu.
 
+### DEC-048 – Sjednocení ovládání a přesné navigace po interním auditu (UX-010)
+- **Datum:** 2. 12. 2026
+- **Stav:** Implementováno a ověřeno (TEST-018, 5/5 OK).
+- **Rozhodnutí:** Aktualizovat `aria-pressed` nezávisle na textu srdíčka; použít stejnou oválnou komponentu i v Mém programu, po odebrání obnovit seznam a zachovat dostupný fokus. Při změně `mujProgram` v jiné kartě obnovit seznam. Z konkrétní degustace odkazovat na Program parametrem `akce` s jednoznačným ID; režim je viditelně označen, lze jej zrušit změnou filtru nebo resetem. Na úvodu propojit nadpisy a názvy scén a hudebního doprovodu s detaily.
+- **Důvod:** Přístupnost, konzistence a odolnost vůči opakovaným názvům či změnám dat.
+- **Dopad:** Zachované klíče úložiště, obsah a vzhled vstupenek. Synchronizace mezi kartami předpokládá společný HTTP origin a dostupné localStorage. Ruční kontrolu navigace a ovládání potvrdil koordinátor.
+
 ## Pravidla další evidence
 
-Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-048`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
+Při významné změně konceptu, datového modelu, navigace nebo funkce pokračovat dalším volným ID (aktuálně od `DEC-049`). Původní rozhodnutí nemažte: při jeho nahrazení změňte stav na **Nahrazeno** a uveďte ID nového rozhodnutí.
 
 **Související soubory:** `project-specification.md`, `data.json`, `README.md`.

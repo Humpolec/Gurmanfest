@@ -6,7 +6,7 @@
 
 **Fáze:** Cvičení 5 – Review-ready verze a podklad pro nezávislý cross-review
 
-**Datum:** 1. 12. 2026
+**Datum:** 1. 12. 2026 (aktualizace 2. 12. 2026)
 
 ## 1. Aktuální stav (Review-ready verze)
 
@@ -48,11 +48,15 @@ Web bez blokujících chyb umožňuje projít všechny 4 klíčové scénáře z
 
 ## 2. Známé nedostatky a omezení
 
-V interních testech TEST-011 až TEST-016 nebyly zjištěny blokující funkční chyby. Pro transparentnost při nezávislém cross-review evidujeme následující drobné nedostatky a technická omezení:
+V interních testech TEST-011 až TEST-018 nebyly zjištěny blokující funkční chyby. Pro transparentnost při nezávislém cross-review evidujeme následující drobné nedostatky a technická omezení:
 
 - **UX-007 – opraveno a ověřeno:** Kategorie byla přejmenována na „Jazz, soul, blues a R&B“ ve společném modulu `web/js/zanry.js`. ID `jazz` a mapování zůstávají beze změny. Ověřeno v prohlížeči v TEST-016, kroku 10.
 
 - **UX-008 – opraveno a ověřeno:** Chybějící spodní okraj některých vstupenek v doporučovači odstranila úprava CSS masek. Retest v krocích 3 a 4 potvrdil opravu.
+
+- **UX-009 – opraveno a ověřeno:** Klikací nadpisy koncertů a zvýraznění cílových scén (TEST-017).
+
+- **UX-010 – opraveno a ověřeno:** Přístupnost a sjednocení srdíček, přesné odkazy degustací, odkazy z úvodu a synchronizace mezi kartami (TEST-018).
 
 - **Ilustrační charakter obrazových podkladů (drobný):** Všechny fotografie interpretů (60 souborů), regionů (10 souborů) i vizualizace obou fiktivních scén ve `web/images/` jsou ilustrační podklady, nikoli autentické portréty konkrétních umělců či reálných míst. Část interpretů sdílí stejný ilustrační snímek.
 
@@ -60,7 +64,7 @@ V interních testech TEST-011 až TEST-016 nebyly zjištěny blokující funkčn
 
 ## 3. Co jsme testovali a jak
 
-Testování proběhlo lokálně přes VS Code Live Server (`http://127.0.0.1:5500/web/index.html`) kombinací diagnostického JavaScriptového auditu v konzoli prohlížeče (F12), emulace různých šířek obrazovky (Ctrl + Shift + M), ovládání klávesnicí a manuálního průchodu scénáři. Podrobné záznamy jsou vedeny v `docs/testing.md` (TEST-011 až TEST-016).
+Testování proběhlo lokálně přes VS Code Live Server (`http://127.0.0.1:5500/web/index.html`) kombinací diagnostického JavaScriptového auditu v konzoli prohlížeče (F12), emulace různých šířek obrazovky (Ctrl + Shift + M), ovládání klávesnicí a manuálního průchodu scénáři. Podrobné záznamy jsou vedeny v `docs/testing.md` (TEST-011 až TEST-018).
 
 ### 3.1 Automatizovaný audit DOM, obrázků a dat v konzoli (F12)
 
@@ -88,6 +92,10 @@ Na všech 7 stránkách webu byl spuštěn konzolový auditní skript ověřují
 
 Koordinátor dne 1. 12. 2026 ručně provedl deset kroků s výsledkem **92/92 OK po opravě UX-008**. Ověřil vstupenky na třech stránkách, šířky 320–1440 px, osobní program, perzistenci filtrů, kotvy, typografii a pojmenování žánrů. UX-007 i UX-008 jsou uzavřeny.
 
+### 3.4 Cílené retesty (TEST-017 a TEST-018)
+
+Koordinátor potvrdil TEST-017 (4/4 OK) a TEST-018 (5/5 OK). Celkový výsledek TEST-016 až TEST-018 je **101/101 OK**. UX-007 až UX-010 jsou uzavřeny. Záznam byl aktualizován s podporou AI (AI-040); nejde o nové nezávislé testování.
+
 ## 4. Použití AI a ověření AI výstupů
 
 Veškeré využití nástrojů umělé inteligence v průběhu 4. milníku je transparentně evidováno v `docs/ai-usage.md`:
@@ -112,4 +120,6 @@ Veškeré využití nástrojů umělé inteligence v průběhu 4. milníku je tr
 - TEST-016 uzavřen: 92/92 OK po opravě UX-008 (DEC-046). Kontrast ověřen vizuálně, bez měření. Dosavadní kontrola přístupnosti není úplným auditem WCAG 2.0 AA.
 - Předání druhému týmu, schválení PR a merge dosud nejsou potvrzeny. Offline export se ověří samostatně, pokud jej vyžaduje odevzdání.
 
-- **Následná úprava UX-009 (DEC-047, AI-038):** Klikací názvy koncertů a dočasné zvýraznění cílových scén implementovány. TEST-017 čeká na ruční ověření před exportem.
+- **Následná úprava UX-009 (DEC-047, AI-038):** Klikací názvy koncertů a dočasné zvýraznění cílových scén implementovány. TEST-017 uzavřen 4/4 OK; UX-009 ověřeno.
+
+- **Následná úprava UX-010 (DEC-048, AI-039):** Implementováno sjednocení srdíček včetně `aria-pressed`, synchronizace seznamu mezi kartami, přesné odkazy konkrétních degustací podle ID a klikací odkazy z úvodu. Technická kontrola syntaxe a simulované logiky prošla; ruční TEST-018 uzavřen 5/5 OK; UX-010 ověřeno.
