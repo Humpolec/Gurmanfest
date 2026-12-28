@@ -319,7 +319,8 @@ Výsledky TEST-017 a TEST-018 byly potvrzeny koordinátorem souhrnně v návazno
 
 ### 11.13 TEST-019 – Cross-review a oprava posunu (UX-011 až UX-015)
 
-28. 12. 2026 · **Uzavřeno po opravě UX-015.** Technické kontroly prošly. Koordinátor potvrdil všechny čtyři body závěrečného ručního ověření.
+- **Datum:** 28. 12. 2026
+- **Výsledek:** **Uzavřeno po opravě UX-015.** Technické kontroly prošly. Koordinátor potvrdil všechny čtyři body závěrečného ručního ověření.
 
 | Kontrola | Výsledek |
 |---|---|
@@ -371,7 +372,8 @@ V simulaci v Node.js prošlo 140 přechodů historií (120 u účinkujících a 
 
 ### 11.14 TEST-020 – Ukončeno po odstranění doplňkového vyhledávání
 
-28. 12. 2026 · Koordinátor potvrdil krok 1 ze 3. Hledání na úvodu reagovalo při psaní, Wohnout vrátil jednu akci a vymazání obnovilo původní karty. U dotazu „pop“ se zobrazil omezený náhled s počtem výsledků a Enter otevřel úplný výpis.
+- **Datum:** 28. 12. 2026
+- **Výsledek:** Koordinátor potvrdil krok 1 ze 3. Hledání na úvodu reagovalo při psaní, Wohnout vrátil jednu akci a vymazání obnovilo původní karty. U dotazu „pop“ se zobrazil omezený náhled s počtem výsledků a Enter otevřel úplný výpis.
 
 Po rozhodnutí DEC-055 jsme kroky 2 a 3 dále nehodnotili. Test se nevykazuje jako úspěšně dokončený. Po odebrání této varianty jsme obnovili web z TEST-019.
 
@@ -379,7 +381,8 @@ Po rozhodnutí DEC-055 jsme kroky 2 a 3 dále nehodnotili. Test se nevykazuje ja
 
 ### 11.15 TEST-021 – Struktura karet regionů
 
-28. 12. 2026 · **10/10 karet OK** · DEC-056
+- **Datum:** 28. 12. 2026
+- **Výsledek:** **10/10 karet OK** · DEC-056
 
 Po změně obalu nadpisu ze `span` na `div` jsme v Node.js spustili funkci `vypisRegiony()` nad daty projektu. U všech deseti karet jsme pomocí HTML parseru porovnali název v `h3`, zemi, odkaz na detail a identifikátor filtru s daty regionu. Žádný nadpis nezůstal uvnitř `span`.
 

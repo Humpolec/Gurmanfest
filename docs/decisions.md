@@ -358,8 +358,11 @@
 <a id="dec-049"></a>
 
 ### DEC-049 – Vyhodnocení [přijatého cross-review](../review/received-review.md)
-
-28. 12. 2026 · Všechny tři připomínky zapracovány. Rozsah ověření uvádí [TEST-019](testing.md#test-019).
+- **Datum:** 28. 12. 2026
+- **Stav:** Všechny tři připomínky zapracovány a ověřeny v [TEST-019](testing.md#test-019).
+- **Rozhodnutí:** Zvýraznit detaily, doplnit fotografie a upravit texty párování.
+- **Důvod:** Druhý tým při průchodu webem zaznamenal tři nedostatky uvedené v tabulce.
+- **Dopad:** Změny se týkají účinkujících, regionů a doporučovače.
 
 | Nález | Rozhodnutí a důvod |
 |---|---|
@@ -368,44 +371,53 @@
 | UX-013 · Drobný · Jižní Morava | V obou kopiích dat vysvětlit párování vína a sýra bez poznámky o farmě. V detailu i doporučovači připojit odrůdu jen tehdy, když ji název neobsahuje. Týká se i vín Bourgogne Pinot Noir, Gewürztraminer Alsace a La Mancha Tempranillo. |
 
 ### DEC-050 – Okamžité otevření detailu účinkujícího (UX-014)
-
-28. 12. 2026 · Navazuje na UX-011 a DEC-049.
-
-Koordinátor při výběru interpreta pozoroval, že se stránka někdy posunula jen o kousek. První úprava řešila mobilní zařízení. Po hlášení stejného projevu na desktopu jsme sjednotili chování pro všechny šířky. Přesná příčina přerušení nebyla prokázána.
-
-Po vykreslení obsahu přejde fokus na nadpis bez vlastního posunu. Sekce se poté zarovná k hornímu okraji přes `scrollIntoView({ block: 'start', behavior: 'instant' })`. Odsazení pod navigací určuje CSS. Rámeček se nadále krátce zvýrazní, pokud uživatel nepreferuje omezený pohyb. V tomto kroku se změna týkala pouze účinkujících. Pozdější sjednocení popisuje DEC-052.
-
-Ověření je součástí [TEST-019](testing.md#test-019).
+- **Datum:** 28. 12. 2026
+- **Stav:** Implementováno a ověřeno v [TEST-019](testing.md#test-019).
+- **Rozhodnutí:** Po vykreslení přesunout fokus na nadpis bez posunu a zarovnat sekci pomocí `scrollIntoView({ block: 'start', behavior: 'instant' })`.
+- **Důvod:** Koordinátor zaznamenal nedokončený posun při výběru interpreta na mobilu a později i na desktopu. Přesná příčina nebyla prokázána.
+- **Dopad:** Původní opravu pro mobil jsme rozšířili na všechny šířky. Odsazení pod navigací určuje CSS. Rámeček se krátce zvýrazní při povolených animacích. Na DEC-049 a UX-011 navazuje také DEC-052.
 
 ### DEC-051 – Návrat na detail přes Zpět a Vpřed (UX-015)
-
-28. 12. 2026 · Implementováno a ověřeno v [TEST-019](testing.md#test-019).
-
-Při návratu historií se obnovil správný obsah, ale nadpis zůstal mimo viditelnou část stránky. Na stránkách Účinkující a Degustace a regiony proto po události `popstate` znovu vykreslíme detail. V následujícím `requestAnimationFrame` přesuneme fokus na nadpis a zarovnáme detail pod navigaci. Pokud už nadpis není součástí stránky nebo je sekce skrytá, posun se přeskočí. Návrat k seznamu tak nevyvolá další přesun na zavřený detail.
+- **Datum:** 28. 12. 2026
+- **Stav:** Implementováno a ověřeno v [TEST-019](testing.md#test-019).
+- **Rozhodnutí:** Po události `popstate` znovu vykreslit detail. V následujícím `requestAnimationFrame` přesunout fokus na nadpis a zarovnat detail pod navigaci.
+- **Důvod:** Při návratu historií se obnovil správný obsah, ale nadpis zůstal mimo viditelnou část stránky.
+- **Dopad:** Úprava platí pro účinkující i regiony. Pokud už nadpis na stránce není nebo je sekce skrytá, posun se přeskočí. Návrat do seznamu tak neotevře zavřený detail.
 
 ### DEC-052 – Jednotné přesuny a zvýraznění cíle
-
-28. 12. 2026 · Rozšíření DEC-049 a DEC-050. Ověřeno v závěrečném retestu TEST-019.
-
-Při výběru vzdálené položky má návštěvník hned vidět, kam se dostal. Odkazy v rámci stránky proto přesouvají zobrazení okamžitě. Detaily účinkujících, regionů a cílové scény používají stejné vínové zvýraznění po dobu 1,5 sekundy. Při zapnutém omezení pohybu se rámeček neanimuje. Karty při najetí myší zůstávají na místě a reagují změnou obrysu.
+- **Datum:** 28. 12. 2026
+- **Stav:** Ověřeno v závěrečném retestu TEST-019.
+- **Rozhodnutí:** Sjednotit okamžité přesuny v rámci stránky a vínové zvýraznění detailů a scén na 1,5 sekundy.
+- **Důvod:** Po výběru vzdálené položky má návštěvník hned vidět, kam se dostal.
+- **Dopad:** Rozšíření DEC-049 a DEC-050 na regiony a scény. Při omezení pohybu se rámeček neanimuje. Karty při najetí myší mění obrys a zůstávají na místě.
 
 ### DEC-053 – Samostatná stránka výsledků vyhledávání
-
-28. 12. 2026 · **Nahrazeno rozhodnutím DEC-055.**
-
-Finální zadání výslovně požaduje vyhledávací pole a stránku výsledků. Z úvodu vede formulář GET na `vysledky.html?q=…`. V patičce všech stránek je odkaz Vyhledávání. Výsledky využívají stávající karty programu a srdíčka. Hledání toleruje vynechanou diakritiku a nemění uložené filtry. Samostatnou stránku interních výsledků označujeme `noindex`, aby vyhledávače neindexovaly různé varianty dotazu. Ostatní úpravy z návrhu auditu nebyly převzaty.
+- **Datum:** 28. 12. 2026
+- **Stav:** Nahrazeno rozhodnutím DEC-055.
+- **Rozhodnutí:** Přidat formulář na úvod a odkaz do patičky všech stránek. Formulář odesílal dotaz metodou GET na `vysledky.html?q=…`.
+- **Důvod:** Finální zadání požaduje vyhledávací pole a stránku výsledků.
+- **Dopad:** Výsledky využívaly stávající karty programu a srdíčka. Hledání tolerovalo vynechanou diakritiku a zachovalo uložené filtry. Stránka měla značku `noindex`, aby vyhledávače neindexovaly různé varianty dotazu. Ostatní úpravy z návrhu auditu nebyly převzaty.
 
 ### DEC-054 – Hledání při psaní
-
-28. 12. 2026 · **Nahrazeno rozhodnutím DEC-055.** Hledání reaguje na vstup stejně jako filtry programu. Na úvodu se zobrazí nejvýše čtyři akce, aby náhled nevytlačil ostatní sekce. Všechny výsledky jsou dostupné přes Enter nebo tlačítko. Na stránce výsledků se parametr q mění přes replaceState bez ukládání každého znaku do historie.
+- **Datum:** 28. 12. 2026
+- **Stav:** Nahrazeno rozhodnutím DEC-055.
+- **Rozhodnutí:** Zobrazovat shody už při psaní stejně jako u filtrů programu.
+- **Důvod:** Návštěvník tak viděl výsledky bez potvrzení každé změny dotazu.
+- **Dopad:** Na úvodu se zobrazily nejvýše čtyři akce. Enter nebo tlačítko otevřely všechny výsledky. Parametr `q` se měnil přes `replaceState` bez ukládání každého znaku do historie.
 
 ### DEC-055 – Zachování vyhledávání v Programu a Účinkujících
-
-28. 12. 2026 · Po prvním kroku TEST-020 koordinátor rozhodl odstranit další pole na úvodu, odkazy v patičkách a samostatné výsledky. Stávající stránky zobrazují shody přímo pod filtry. Odkazy z detailů vedou do filtrovaného programu. Zadání uvádí stránku s výsledky, proto záleží na tom, zda vyučující přijme tuto podobu výpisu. Závěrečná dokumentace zůstává rozšířená.
+- **Datum:** 28. 12. 2026
+- **Stav:** Platné. Nahrazuje DEC-053 a DEC-054.
+- **Rozhodnutí:** Po prvním kroku TEST-020 odstranit pole na úvodu, odkazy v patičkách a samostatnou stránku výsledků.
+- **Důvod:** Stávající stránky už zobrazují shody přímo pod filtry.
+- **Dopad:** Odkazy z detailů vedou do filtrovaného programu. Přijetí této podoby stránky s výsledky závisí na posouzení vyučujícího. Rozšířená závěrečná dokumentace zůstává zachována.
 
 ### DEC-056 – Sémantika karet regionů
-
-28. 12. 2026 · V šabloně regionů jsme nahradili obal `span` prvkem `div`, protože nadpis `h3` nemůže být potomkem `span`. Zachovali jsme třídu `tile-text`, nadpis i odkazy. [TEST-021](testing.md#test-021) ověřil všech deset karet.
+- **Datum:** 28. 12. 2026
+- **Stav:** Ověřeno v [TEST-021](testing.md#test-021) u všech deseti karet.
+- **Rozhodnutí:** Nahradit obal nadpisu v šabloně regionů prvkem `div`.
+- **Důvod:** Nadpis `h3` nemůže být potomkem prvku `span`.
+- **Dopad:** Třída `tile-text`, nadpis i odkazy zůstaly zachované.
 
 ## Pravidla další evidence
 
