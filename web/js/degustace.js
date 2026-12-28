@@ -149,7 +149,7 @@ function vypisRegiony() {
     html += '<li class="region-karta">';
     html += '<a href="#region-' + region.id + '" class="tile ' + barvyRegionu[i % 4] + '">';
     html += fotka(region.nazev);
-    html += '<span class="tile-text"><h3>' + region.nazev + '</h3><span>' + region.zeme + '</span></span>';
+    html += '<div class="tile-text"><h3>' + region.nazev + '</h3><span>' + region.zeme + '</span></div>';
     html += '<span class="sr-only">, detail regionu</span>';
     html += '</a>';
     html += '<div class="region-info">';
@@ -262,12 +262,13 @@ function ukazDetail() {
 
   let html = '<div class="container"><div class="detail-box">';
   html += '<div class="detail-hlava">';
+  html += fotka(region.nazev);
   html += '<h2 id="detail-nadpis" tabindex="-1">' + region.nazev + ' (' + region.zeme + ')</h2>';
   html += '<a href="#regiony" class="btn btn-border btn-small">Zavřít detail</a>';
   html += '</div>';
   html += '<p class="detail-text">' + region.charakteristika + '</p>';
   html += '<ul class="detail-fakta">';
-  html += '<li><strong>Víno:</strong> ' + vino.nazev + ' (' + vino.odruda + ')</li>';
+  html += '<li><strong>Víno:</strong> ' + nazevVina(vino) + '</li>';
   html += '<li><strong>Sýr:</strong> ' + syr.nazev + '</li>';
   html += '<li><strong>Proč to funguje:</strong> ' + parovani.procFunguje + '</li>';
   html += '<li><strong>Doporučená hudba:</strong> ' + parovani.doporucenaHudba + '</li>';
@@ -286,7 +287,7 @@ function ukazDetail() {
   detail.hidden = false;
   nastavSrdicka();
   document.getElementById('detail-nadpis').focus({ preventScroll: true });
-  detail.scrollIntoView();
+  detail.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 nastavKotvy(ukazDetail);

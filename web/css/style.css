@@ -5,7 +5,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 60px;
 }
 
@@ -85,17 +85,6 @@ main:focus {
   border: 0;
 }
 
-/* MENE POHYBU */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  * {
-    transition: none !important;
-  }
-}
-
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -119,7 +108,6 @@ main:focus {
   text-decoration: none;
   text-align: center;
   cursor: pointer;
-  transition: 0.2s;
 }
 
 .btn-small {
@@ -667,12 +655,11 @@ main:focus {
   overflow: hidden;
   color: white;
   text-decoration: none;
-  transition: 0.2s;
 }
 
-.tile:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(43, 29, 23, 0.15);
+.tile:hover:not(:focus-visible) {
+  outline: 2px solid #7a1f2b;
+  outline-offset: -2px;
 }
 
 .tile-text {
@@ -1193,13 +1180,36 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   margin-bottom: 12px;
 }
 
+.detail-hlava .foto {
+  position: static;
+  width: clamp(72px, 17vw, 164px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+}
+
 .detail-hlava h2 {
-  font-size: 26px;
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(20px, 4vw, 28px);
+  color: #7a1f2b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail-box,
+  .scena.scena-cil {
+    animation: zvyrazneni-cile 1.5s ease-out;
+  }
+
+  @keyframes zvyrazneni-cile {
+    0%, 55% { box-shadow: 0 0 0 3px #7a1f2b; }
+  }
 }
 
 .detail-hlava h2:focus {
@@ -1261,11 +1271,6 @@ main:focus {
 .region-karta .tile {
   aspect-ratio: 16 / 10;
   border-radius: 0;
-}
-
-.region-karta .tile:hover {
-  transform: none;
-  box-shadow: none;
 }
 
 .tile-text h3 {
@@ -1350,11 +1355,6 @@ main:focus {
 
 .scena {
   scroll-margin-top: 16px; /* navic ke globalnimu scroll-padding */
-}
-
-.scena.scena-cil {
-  outline: 2px solid #7a1f2b;
-  outline-offset: 3px;
 }
 
 .scena-foto {

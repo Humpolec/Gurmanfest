@@ -1,4 +1,8 @@
-# Gurmánfest – testování funkčního prototypu (milník 2)
+# Gurmánfest – protokol testování
+
+Aktuální záznam je [TEST-021](#test-021). Starší záznamy uvádějí výsledky platné pro jednotlivé verze.
+
+## Výchozí testování prototypu (milník 2)
 
 **Projekt:** Gurmánfest – Web Design 2026/2027  
 **Datum evidence:** 1. 11. 2026  
@@ -308,4 +312,77 @@ Technická kontrola: syntaxe všech JS OK, simulovaný test 60 karet, změn stav
 | TEST-018 | 5/5 OK | Uzavřeno, UX-010 ověřeno |
 | **Celkem** | **101/101 OK** | **Uzavřeno** |
 
-Výsledky TEST-017 a TEST-018 byly potvrzeny koordinátorem souhrnně v návaznosti na předložené checklisty. ChatGPT sestavil evidenci, neprovedl nové nezávislé testy v prohlížeči (AI-040). Počet 101 se vztahuje pouze k TEST-016 až TEST-018; zahrnuje konečné výsledky po opravách. UX-007 až UX-010 jsou opraveny a ověřeny v rozsahu uvedených testů. Úplný audit WCAG, původ a licence obrázků, offline export a nezávislý cross-review zůstávají samostatnými úkoly. Další volné ID: TEST-019, UX-011.
+Výsledky TEST-017 a TEST-018 byly potvrzeny koordinátorem souhrnně v návaznosti na předložené checklisty. ChatGPT sestavil evidenci, neprovedl nové nezávislé testy v prohlížeči (AI-040). Počet 101 se vztahuje pouze k TEST-016 až TEST-018; zahrnuje konečné výsledky po opravách. UX-007 až UX-010 jsou opraveny a ověřeny v rozsahu uvedených testů. Úplný audit WCAG, původ a licence obrázků, offline export a nezávislý cross-review zůstávají samostatnými úkoly. Následující záznam navazuje na tuto sérii.
+
+
+<a id="test-019"></a>
+
+### 11.13 TEST-019 – Cross-review a oprava posunu (UX-011 až UX-015)
+
+28. 12. 2026 · **Uzavřeno po opravě UX-015.** Technické kontroly prošly. Koordinátor potvrdil všechny čtyři body závěrečného ručního ověření.
+
+| Kontrola | Výsledek |
+|---|---|
+| Syntaxe všech souborů v `web/js/` a shoda obou kopií `data.json` | OK |
+| Simulace DOM v Node.js pro 60 účinkujících a 10 regionů | OK. Každý detail obsahoval správný název a odkaz na existující soubor fotografie. Počet volání fokusu a posunu odpovídal počtu detailů. Zavření v obou sekcích detail skrylo. |
+| Výpis vína v 10 regionech a výchozí výpis 20 doporučení | OK. Odrůda se v detailu neopakuje, u Jižní Moravy se správně zobrazí i v doporučovači. Poznámka o farmě ve výpisu není. |
+| Posun po opravě UX-014 | OK v simulaci. U všech 60 detailů jsme ověřili požadavek na okamžitý posun po nastavení fokusu. Simulace neměří skutečnou polohu stránky. |
+| Statická kontrola sedmi HTML stránek | OK. Každá obsahuje právě jeden hlavní nadpis, prvek main, titulek a meta popis. ID jsou v rámci stránky jedinečná. Lokální cesty v HTML vedou na existující soubory. |
+| Datové vazby | OK. U 60 akcí existují cílové scény, interpreti a párování. U deseti párů sedí region vína i sýra. Každý z 20 tipů propojuje odpovídající degustaci s následujícím koncertem ve stejný den. |
+
+**UX-014 · Přerušený posun**  
+Koordinátor pozoroval občasné zastavení posunu na mobilu i desktopu. Oprava je popsaná v DEC-050. Jde o dodatečný interní nález, nikoliv čtvrtou připomínku druhého týmu.
+
+**První ruční průchod po opravě UX-014 · 28. 12. 2026**
+
+Výsledky vycházejí z pozorování koordinátora v prohlížeči. Pomocná stránka `TEST-019.html` se při tomto průchodu nepoužila.
+
+| Krok | Pozorování | Výsledek |
+|---|---|---|
+| 1 · Účinkující | Na desktopu i při šířkách 320 a 390 px se po opakovaném výběru interpretů z různých částí seznamu posun vždy dokončil. Název, fotografie i krátké zvýraznění odpovídaly výběru. Navigace nezakrývala detail, obsah nepřetékal a zavření fungovalo. | OK · UX-014 ověřeno |
+| 2 · Regiony | Při přepínání mezi Burgundskem, Jižní Moravou a dalšími regiony se změnily názvy i fotografie. Posun, zvýraznění a zavření fungovaly bez přetečení obsahu. Obrázek otevírá detail, tlačítko „Degustace regionu“ vede na filtrovaný seznam. Rozdíl v chování je záměrný. | OK |
+| 3 · Klávesnice a historie | Výběr pomocí Tab a otevření přes Enter fungovaly. Alt + šipka vlevo obnovila obsah předchozího detailu, ale stránka zůstala posunutá mimo jeho začátek. | Původně částečně · po opravě UX-015 OK |
+| 4 · Doporučovač | Odkaz na Jižní Moravu otevřel správný detail. Popis párování souhlasil na obou stránkách, odrůda se neopakovala a poznámka o farmě se nezobrazila. | OK |
+
+**Doplňková kontrola ke kroku 3 · omezení pohybu**
+
+**OK** · Koordinátor potvrdil, že při nastavení `prefers-reduced-motion: reduce` zůstal rámeček bez animace u detailu účinkujícího i regionu.
+
+**UX-015 · Poloha stránky po návratu historií · opraveno a ověřeno**
+
+Po otevření dvou různých detailů a návratu přes Alt + šipku vlevo se zobrazil obsah prvního detailu, ale uživatel viděl prostřední část stránky. Pozorování se týká polohy zobrazení. Samo o sobě nedokládá ztrátu klávesnicového fokusu.
+
+Po změně historie web znovu vykreslí detail a před dalším vykreslením stránky zarovná jeho začátek pod navigaci. Pokud už uživatel detail zavřel nebo mezitím vybral jiný, předchozí požadavek na posun se přeskočí.
+
+**Závěrečný retest · 28. 12. 2026**
+
+V simulaci v Node.js prošlo 140 přechodů historií (120 u účinkujících a 20 u regionů). Koordinátor následně potvrdil výsledky těchto čtyř kontrol v prohlížeči.
+
+| Oblast | Pozorování po úpravě | Výsledek |
+|---|---|---|
+| Účinkující | Zpět i Vpřed obnovily správný detail. Nadpis byl viditelný pod navigací. | OK |
+| Degustace a regiony | Po výběru obrázku i při procházení historie se zobrazil správný region. Přesun byl okamžitý a rámeček se krátce zvýraznil. | OK |
+| Scény | Odkaz z programu vedl přímo na správnou scénu. Zvýraznění odpovídalo detailům účinkujících a regionů. | OK |
+| Jednotné chování | Navigace fungovala na mobilu i desktopu. Stránka přecházela na cíl bez plynulého rolování, karty při najetí neposkakovaly a při omezení pohybu se rámečky neanimovaly. | OK |
+
+**Výsledek TEST-019 · 4/4 kontroly závěrečného retestu OK.** Nálezy z cross-review UX-011 až UX-013 i interní nálezy UX-014 a UX-015 jsou v rozsahu provedených kontrol uzavřené.
+
+<a id="test-020"></a>
+
+### 11.14 TEST-020 – Ukončeno po odstranění doplňkového vyhledávání
+
+28. 12. 2026 · Koordinátor potvrdil krok 1 ze 3. Hledání na úvodu reagovalo při psaní, Wohnout vrátil jednu akci a vymazání obnovilo původní karty. U dotazu „pop“ se zobrazil omezený náhled s počtem výsledků a Enter otevřel úplný výpis.
+
+Po rozhodnutí DEC-055 jsme kroky 2 a 3 dále nehodnotili. Test se nevykazuje jako úspěšně dokončený. Po odebrání této varianty jsme obnovili web z TEST-019.
+
+<a id="test-021"></a>
+
+### 11.15 TEST-021 – Struktura karet regionů
+
+28. 12. 2026 · **10/10 karet OK** · DEC-056
+
+Po změně obalu nadpisu ze `span` na `div` jsme v Node.js spustili funkci `vypisRegiony()` nad daty projektu. U všech deseti karet jsme pomocí HTML parseru porovnali název v `h3`, zemi, odkaz na detail a identifikátor filtru s daty regionu. Žádný nadpis nezůstal uvnitř `span`.
+
+Prošla také kontrola syntaxe a simulace 140 přechodů historií. Tento test neposuzoval vzhled v prohlížeči ani úplnou validitu webu.
+
+Další volná ID jsou TEST-022 a UX-016.

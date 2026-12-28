@@ -233,6 +233,7 @@ function ukazDetail() {
 
   let html = '<div class="container"><div class="detail-box">';
   html += '<div class="detail-hlava">';
+  html += fotka(umelec.nazev);
   html += '<h2 id="detail-nadpis" tabindex="-1">' + umelec.nazev + '</h2>';
   html += '<a href="#seznam" class="btn btn-border btn-small">Zavřít detail</a>';
   html += '</div>';
@@ -256,7 +257,7 @@ function ukazDetail() {
   detail.hidden = false;
   nastavSrdicka();
   document.getElementById('detail-nadpis').focus({ preventScroll: true });
-  detail.scrollIntoView();
+  detail.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 nastavKotvy(ukazDetail);

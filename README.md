@@ -29,7 +29,8 @@ Aktuální vývojová verze webu je ve složce `web/`. Spouští se přes **Live
 ### Hlavní funkce webu
 
 - Kompletní festivalový program.
-- Filtrování podle dne, scény a typu události.
+- Filtrování podle dne, scény a žánru, vyhledávání podle textu.
+- Doporučovač propojující degustaci s pozdějším koncertem.
 - Seznam účinkujících a jejich profily.
 - Přehled degustací podle geografických regionů.
 - Informace o vínech a sýrech.
@@ -57,9 +58,9 @@ Projekt bude postupně realizován podle milníků stanovených v zadání před
 | Cvičení 2 | Projektová specifikace a datová základna | Hotovo |
 | Cvičení 3 | Interaktivní prototyp | Hotovo |
 | Cvičení 4 | Implementace webu | Hotovo |
-| Cvičení 5 | Review-ready verze | Rozpracováno |
-| Cross-review | Oponentura a vyhodnocení | Čeká |
-| Finální odevzdání | Web a závěrečná dokumentace | Čeká |
+| Cvičení 5 | Review-ready verze | Předáno k hodnocení |
+| Cross-review | [Přijaté review](review/received-review.md) a [vyhodnocení](docs/decisions.md#dec-049) | Všechny 3 nálezy ověřeny v TEST-019 |
+| Finální odevzdání | Web a [závěrečná dokumentace](documentation.md) | Odevzdání nepotvrzeno |
 
 Přesné termíny odevzdání se řídí oficiálním zadáním a pokyny vyučujícího.
 
@@ -79,7 +80,7 @@ Přesné termíny odevzdání se řídí oficiálním zadáním a pokyny vyučuj
 - [x] Příprava prezentace.
 - [x] Odevzdání prvního milníku.
 
-### Milník 2 - Projektová Specifikace 
+### Milník 2 – Interaktivní prototyp 
 
 - [x] Návrh vzhledu a struktury.
 - [x] Prototyp klíčových stránek.
@@ -120,10 +121,19 @@ Přesné termíny odevzdání se řídí oficiálním zadáním a pokyny vyučuj
 - [x] Ověření všech čtyř klíčových scénářů podle specifikace (minimum zadání: dva) a odstranění blokujících chyb.
 - [x] Aktualizace dokumentace a vytvoření `docs/progress-04.md`.
 - [ ] Týmová kontrola a příprava review-ready verze.
-- [ ] Předání `web/` a `project-specification.md` druhému týmu na review.
+- [x] Předání `web/` a `project-specification.md` druhému týmu na review.
 - [ ] Odevzdání čtvrtého milníku (případně prezentace).
 
 Podrobné zadání práce je v [`web/README.md`](web/README.md). Vizuální návrhy jsou v [`docs/design/`](docs/design/).
+
+### Po přijetí cross-review
+
+- [x] Vyhodnocení tří nálezů a úprava obou detailů i doporučovače (DEC-049).
+- [x] Okamžitý posun na detail účinkujícího na mobilu i desktopu (DEC-050).
+- [x] Technická část [TEST-019](docs/testing.md#test-019) a [závěrečná dokumentace](documentation.md).
+- [x] Oprava návratu historií a sjednocení animací (DEC-051 a DEC-052). Závěrečný retest TEST-019 prošel ve všech čtyřech bodech.
+
+Vyhledávání zůstává v Programu a Účinkujících. [TEST-020](docs/testing.md#test-020) byl ukončen po stažení doplňkové varianty.
 
 ## 5. Struktura projektu
 
@@ -140,6 +150,7 @@ Gurmánfest/
 ├── web/                    # aktuální implementace (Live Server)
 │   └── README.md
 ├── review/
+│   └── received-review.md
 │
 ├── docs/
 │   ├── ai-usage.md

@@ -1,6 +1,6 @@
 # Gurmánfest – web (4. milník a další vývoj)
 
-**Stav:** Pracovní funkční implementace po 3. milníku. Aktuální úkoly pro review-ready verzi jsou v oddílu 12. Oddíly věnované 3. milníku jsou ponechány jako historický plán, nikoli aktuální checklist. Dřívější individuální odpovědnosti z oddílů 7–10 pro milník 4 neplatí.
+**Stav k 28. 12. 2026** · Všechny tři připomínky druhého týmu jsou zapracované. Detail účinkujícího se otevírá okamžitě na všech zařízeních. Po opravě návratu historií a sjednocení animací koordinátor potvrdil všechny čtyři kontroly závěrečného retestu. TEST-019 je uzavřený (UX-011 až UX-015). Viz [TEST-019](../docs/testing.md#test-019) a [závěrečná dokumentace](../documentation.md). Checklisty 3. a 4. milníku zachycují tehdejší postup.
 
 ## 1. Účel složky
 
@@ -23,7 +23,7 @@
 | `program.html` | festivalový program a filtrování |
 | `muj-program.html` | osobní program návštěvníka |
 | `doporucovac.html` | doporučování vína, sýra a hudebního programu |
-| `pripravujeme.html` | zástupná stránka nedokončených sekcí |
+| `ucinkujici.html`, `degustace.html`, `sceny.html` | katalogy, detaily a scény |
 | `css/style.css` | společné styly a responzivita |
 | `js/script.js` | sdílená navigace, práce s daty a oblíbenými (ověřit při zásahu do kódu) |
 | `js/home.js`, `program.js`, `muj-program.js`, `doporucovac.js` | skripty příslušných stránek |

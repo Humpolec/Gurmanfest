@@ -6,11 +6,11 @@
 
 **Fáze:** Cvičení 5 – Review-ready verze a podklad pro nezávislý cross-review
 
-**Datum:** 1. 12. 2026 (aktualizace 2. 12. 2026)
+**Datum:** 1. 12. 2026 (aktualizace 28. 12. 2026)
 
 ## 1. Aktuální stav (Review-ready verze)
 
-Aktivní vývojová složka `web/` byla dopracována do kompletní review-ready verze připravené pro nezávislé hodnocení jiným týmem (cross-review) na cvičení 5. Původní složka `prototype/` zůstává nedotčená jako historický archiv 2. milníku a datový soubor `web/data.json` (57 384 B) je plně synchronizován s kořenovým `data.json`.
+Aktivní vývojová složka `web/` byla dopracována do kompletní review-ready verze připravené pro nezávislé hodnocení jiným týmem (cross-review) na cvičení 5. Původní složka `prototype/` zůstává nedotčená jako historický archiv 2. milníku a datový soubor `web/data.json` je plně synchronizován s kořenovým `data.json`.
 
 ### 1.1 Kompletní přehled stránek ve složce web/
 
@@ -78,7 +78,7 @@ Na všech 7 stránkách webu byl spuštěn konzolový auditní skript ověřují
 
 - **Přístupnost ovládacích prvků:** 0 tlačítek `<button>` bez textového popisku nebo `aria-label`; u tlačítek oblíbených ověřen stavový atribut `aria-pressed`.
 
-- **Datová integrita (`data.json`):** Bezchybné načtení všech 60 položek programu, 60 účinkujících, 10 regionů a 2 scén; ověřena také shoda `web/data.json` s kořenovým `data.json` (57 384 B).
+- **Datová integrita (`data.json`):** Bezchybné načtení všech 60 položek programu, 60 účinkujících, 10 regionů a 2 scén; ověřena také shoda `web/data.json` s kořenovým `data.json`.
 
 ### 3.2 Manuální funkční, responzivní a přístupnostní kontrola
 
@@ -118,8 +118,15 @@ Veškeré využití nástrojů umělé inteligence v průběhu 4. milníku je tr
 - UX-007: přejmenování společné kategorie žánru (DEC-045).
 - Evidence AI: původní záznamy AI-034 a AI-035 zachovány; závěrečná úprava AI-036 a regresní test s CSS opravou AI-037.
 - TEST-016 uzavřen: 92/92 OK po opravě UX-008 (DEC-046). Kontrast ověřen vizuálně, bez měření. Dosavadní kontrola přístupnosti není úplným auditem WCAG 2.0 AA.
-- Předání druhému týmu, schválení PR a merge dosud nejsou potvrzeny. Offline export se ověří samostatně, pokud jej vyžaduje odevzdání.
+- Druhý tým web posoudil. Schválení PR a merge nemáme potvrzené. Offline export se ověří samostatně, pokud jej vyžaduje odevzdání.
 
 - **Následná úprava UX-009 (DEC-047, AI-038):** Klikací názvy koncertů a dočasné zvýraznění cílových scén implementovány. TEST-017 uzavřen 4/4 OK; UX-009 ověřeno.
 
 - **Následná úprava UX-010 (DEC-048, AI-039):** Implementováno sjednocení srdíček včetně `aria-pressed`, synchronizace seznamu mezi kartami, přesné odkazy konkrétních degustací podle ID a klikací odkazy z úvodu. Technická kontrola syntaxe a simulované logiky prošla; ruční TEST-018 uzavřen 5/5 OK; UX-010 ověřeno.
+
+
+## 6. Výsledek nezávislého hodnocení
+
+Druhý tým dokončil všechny čtyři scénáře. [Posudek](../review/received-review.md) obsahuje jeden významný a dva drobné nálezy. Doplnili jsme fotografie a zvýraznění detailů, upravili popis Jižní Moravy a odstranili opakování odrůd z detailu i doporučovače. Po dodatečném hlášení UX-014 jsme sjednotili okamžitý přesun na detail účinkujícího na všech zařízeních.
+
+[TEST-019](testing.md#test-019) · Po opravě návratu historií a sjednocení animací koordinátor potvrdil všechny čtyři kontroly závěrečného retestu. TEST-019 je uzavřený (UX-011 až UX-015).

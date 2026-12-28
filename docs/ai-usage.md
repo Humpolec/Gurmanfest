@@ -589,6 +589,38 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 - **Výstup:** Uzavření TEST-017 a TEST-018, aktualizace stavů UX-009 a UX-010, DEC-047 a DEC-048, AI-038 a AI-039, progress-04 a obou README.
 - **Ověření a limity:** Výsledky vycházejí ze souhrnného potvrzení koordinátora, nikoli z nového testování AI. Kontrola návaznosti dokumentace a číslování; bez změn implementace. Úplný audit WCAG a offline export nejsou tímto potvrzeny.
 
+### AI-041 – Zapracování přijatého cross-review
+
+28. 12. 2026 · ChatGPT porovnal tři nálezy s kódem a daty, navrhl řešení a upravil hlavičky detailů, výpis odrůd i text párování Jižní Moravy. Doplnil DEC-049 a TEST-019. Automatická kontrola proběhla v Node.js se simulací DOM. Následné ruční ověření popisuje AI-044.
+
+### AI-042 – Oprava posunu a závěrečné ověření
+
+28. 12. 2026 · Na základě hlášení koordinátora ChatGPT upravil posun nejprve na mobilu a poté na všech zařízeních. Zkontroloval JavaScript, simuloval přepínání detailů v Node.js, prověřil HTML a datové vazby, připravil pomocnou testovací stránku a sestavil závěrečnou dokumentaci. Vzdálený prohlížeč se k lokálnímu serveru nepřipojil. Výsledky simulace jsou v TEST-019 vedené odděleně od kontrol v prohlížeči.
+
+### AI-043 – Oprava navigace historií a sjednocení animací
+
+28. 12. 2026 · Koordinátor při ručním testu zjistil, že po návratu historií není vidět začátek detailu. ChatGPT upravil obsluhu `popstate` a na žádost koordinátora sjednotil přesuny a zvýraznění cílů podle DEC-051 a DEC-052. V Node.js ověřil 140 simulovaných přechodů historií, z toho 120 u účinkujících a 20 u regionů. Simulace ověřila volání funkcí, skutečnou polohu stránky posoudil koordinátor v prohlížeči.
+
+### AI-044 – Vyhodnocení TEST-019 a aktualizace dokumentace
+
+28. 12. 2026 · ChatGPT připravil postup ručního ověření a podle výsledků sdělených koordinátorem zapsal první průchod, nález UX-015 a závěrečný retest. Koordinátor potvrdil všechny čtyři kontroly včetně návratu historií a omezení pohybu. Pomocnou HTML stránku při ručním průchodu nepoužil. ChatGPT následně sjednotil stav [TEST-019](testing.md#test-019) v dokumentaci projektu.
+
+### AI-045 – Porovnání se zadáním a doplnění hledání
+
+28. 12. 2026 · ChatGPT porovnal zadání s verzí po TEST-019, připravil návrh auditu a dohledal podklady pro SEO, AEO a GEO. Koordinátor zvolil užší rozsah. Z návrhu byly převzaty vyhledávací pole, samostatné výsledky a dokumentace. Úpravy překryvů, navigace klávesnicí a načítání dat z disku nebyly zahrnuty. ChatGPT ověřil kód a simuloval dotazy v Node.js. Ruční kontrola nové funkce je oddělená v [TEST-020](testing.md#test-020).
+
+### AI-046 – Živé vyhledávání
+
+28. 12. 2026 · ChatGPT upravil vyhledávání podle požadavku koordinátora. Obě stránky používají stejnou funkci pro filtrování v paměti. Při simulaci ověřil přepisování dotazu, návrat původních karet, přenos přes URL a vymazání výsledků. První krok TEST-020 prošel. Další průchod ukončilo rozhodnutí DEC-055.
+
+### AI-047 – Odstranění doplňkového vyhledávání
+
+28. 12. 2026 · ChatGPT obnovil soubory webu po TEST-019, porovnal je s archivovanou verzí a upravil dokumentaci. Záznamy o zkoušené variantě zůstávají v historii rozhodnutí a testů.
+
+### AI-048 – Kontrola šablony regionů
+
+28. 12. 2026 · ChatGPT opravil neplatné vnoření nadpisu v `web/js/degustace.js`, zkontroloval generované HTML proti datům deseti regionů a zaznamenal výsledek do TEST-021. Ověření proběhlo bez vizuálního průchodu v prohlížeči.
+
 ## 3. Souhrn dosavadní práce
 
 | Oblast | Dosavadní výsledek |
@@ -612,6 +644,7 @@ AI slouží jako podpůrný nástroj při návrhu projektu, tvorbě dokumentace 
 | Implementace funkčního prototypu (z evidence týmu) | Tým deklaruje HTML/CSS/JS stránky, dynamické načítání JSON, program, osobní program a doporučovač; formální výsledky testů se doplní |
 | Příprava čtvrtého milníku | Šest orientačních mockupů, společné týmové zadání a plán kontroly review-ready verze |
 | PR review a úprava katalogu | Kontrola předané implementace, odstranění stránkování a aktualizace evidence; ruční regresní test TEST-016 uzavřen 92/92 OK; TEST-017 a TEST-018 uzavřeny 4/4 a 5/5 OK |
+| Cross-review a následné opravy | AI-041 až AI-044 pokrývají zapracování tří připomínek, opravy dvou interních nálezů a vyhodnocení TEST-019. |
 
 ## 4. Zhodnocení využití AI
 

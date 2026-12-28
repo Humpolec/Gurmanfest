@@ -21,19 +21,14 @@ nactiData().then(function (data) {
 
 
 /* KOTVA SCENY – az po vykresleni dat, take pri zmene hashe */
-let casZvyrazneni;
 function ukazScenu() {
-  clearTimeout(casZvyrazneni);
   seznam.querySelectorAll('.scena-cil').forEach(function (karta) {
     karta.classList.remove('scena-cil');
   });
   let cil = document.getElementById(location.hash.slice(1));
   if (!cil || !cil.classList.contains('scena') || !seznam.contains(cil)) return;
   cil.classList.add('scena-cil');
-  cil.scrollIntoView({ block: 'start' });
-  casZvyrazneni = setTimeout(function () {
-    cil.classList.remove('scena-cil');
-  }, 2400);
+  cil.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 window.addEventListener('hashchange', ukazScenu);
 

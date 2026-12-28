@@ -109,6 +109,14 @@ function fotka(nazev, lazy = false) {
 }
 
 
+function nazevVina(vino) {
+  const odruda = (vino.odruda || '').trim();
+  if (!odruda || vino.nazev.toLowerCase().includes(odruda.toLowerCase())) {
+    return vino.nazev;
+  }
+  return vino.nazev + ' (' + odruda + ')';
+}
+
 /* KOTVY NA STRANCE (ucinkujici, degustace)
    stranka se nejdriv prekresli (detail) a az potom se na misto doskroluje */
 function nastavKotvy(ukaz) {
@@ -122,14 +130,27 @@ function nastavKotvy(ukaz) {
     }
     ukaz();
   });
-  window.addEventListener('popstate', ukaz);
+  window.addEventListener('popstate', function () {
+    ukaz();
+    const sekce = document.getElementById('detail');
+    if (!sekce || sekce.hidden) return;
+
+    // Prohlizec muze po popstate obnovit pozici ulozenou uprostred seznamu.
+    // Pri navratu na detail jej zarovname az pred dalsim vykreslenim.
+    const nadpis = document.getElementById('detail-nadpis');
+    requestAnimationFrame(function () {
+      if (!nadpis || !nadpis.isConnected || sekce.hidden) return;
+      nadpis.focus({ preventScroll: true });
+      sekce.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  });
 }
 
 function skocNaKotvu() {
   if (location.hash == '') return;
   let cil = document.getElementById(location.hash.replace('#', ''));
   if (cil) {
-    cil.scrollIntoView();
+    cil.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 }
 

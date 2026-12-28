@@ -166,7 +166,7 @@ function vykresli() {
     html += '<p class="tip-proc">' + tip.proc + '</p>';
     html += '<div class="tip-parovani">';
     html += '<strong><a href="degustace.html#region-' + region.id + '">' + region.nazev + '</a> (' + region.zeme + ')</strong>';
-    html += vino.nazev + ' (' + vino.odruda + ') + ' + syr.nazev + '<br>';
+    html += nazevVina(vino) + ' + ' + syr.nazev + '<br>';
     html += parovani.procFunguje;
     html += '</div>';
     html += '<ul class="akce-seznam">';
